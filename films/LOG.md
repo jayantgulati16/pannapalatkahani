@@ -138,3 +138,4 @@
 - 2026-11-29 ~11:35 IST (Jayant, live in session_01HULGca41vsuRcmbLc8R5qN): "Haan continue" → CONTINUE after week 1 (daily runs make episodes again). He sees only ONE session (this one); his "Approve" = Ep 15 comic approval (the other session had already rendered + scheduled Ep 15 at ~11:48 IST; nothing redone here).
 - Ep 11 on YouTube 2026-11-29 18:30 IST, video id UPkTAO33kgA, https://youtube.com/shorts/UPkTAO33kgA
 - Ep 9 on Facebook 2026-11-29 19:30 IST, FB video id 1199149599522160
+- Ep 12 posted on Instagram 2026-11-29 19:31 IST (ख़ामोशी की क़ीमत भाग 1, reel-ep12), media id 18081709691724243 (permalink not in stats yet). Ep 11 permalink: https://www.instagram.com/reel/DgSa7I2SOXI/
