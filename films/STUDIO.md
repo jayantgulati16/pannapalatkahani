@@ -64,6 +64,7 @@ RENDER IN CHUNKS: the 3D page grows in memory and crashes Chromium after ~300 fr
 `node core/render/video.mjs films/ep-… --workers 2 --size 1080x1920 --q "t0=A&t1=B" --out /tmp/…/c_A.mp4` (main.js reads t0/t1),
 then concat (ffmpeg concat demuxer) + mux with mixn.wav in the usual final encode. If a slice still crashes, render it with
 still.mjs --range A:B:0.041667 (one browser) and encode the jpgs at 24 fps.
+RELIABLE WAY (Ep 15): render the WHOLE film as still batches of 162 frames, two batches at a time (`still.mjs --range a:b:0.0416667` with a = 6.75·i), then re-render the missing last frame of each batch (the range loop drifts and drops it — compare names against (k/24).toFixed(2)), rename to seq/%04d.jpg and encode with the audio. ~22 min for 95 s.
 
 ## Each morning (run starts ~09:05 IST; topic options reach Jayant ~09:30 — he sleeps till then)
 1. **Trend research (WebSearch, 4–6 searches):** what India is talking about today — festivals/observances, cricket/sports results,
