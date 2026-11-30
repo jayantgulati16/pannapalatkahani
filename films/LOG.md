@@ -139,3 +139,4 @@
 - Ep 11 on YouTube 2026-11-29 18:30 IST, video id UPkTAO33kgA, https://youtube.com/shorts/UPkTAO33kgA
 - Ep 9 on Facebook 2026-11-29 19:30 IST, FB video id 1199149599522160
 - Ep 12 posted on Instagram 2026-11-29 19:31 IST (ख़ामोशी की क़ीमत भाग 1, reel-ep12), media id 18081709691724243 (permalink not in stats yet). Ep 11 permalink: https://www.instagram.com/reel/DgSa7I2SOXI/
+- 2026-11-30 09:09 IST run: Ep 14 (1 Dec) already scheduled → comments only, no topics (Ep 15 for 2 Dec also done; next topic needed = Ep 16 for 3 Dec, the 2 Dec run). Instagram: all comments replied (Ep 9–12 have 0). YouTube: all 12 threads have a channel reply. Stats (cached): Ep 10 2,203 views (skip 22%, avg 33.2 s), Ep 11 1,318 (skip 20%), Ep 12 1,198 at ~14 h (skip 40%, avg 22.7 s, 5 shares). Ep 12 permalink: https://www.instagram.com/reel/DgU_y2JuySG/ (dashboard updated).
