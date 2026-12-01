@@ -147,3 +147,4 @@
 - 2026-12-01 09:15 IST run: Ep 15 (2 Dec) already scheduled (IG trig_014oeLgUCEeafoMZK1m4ZXxm enabled) → comments only, no topics. Next topic needed = Ep 16 for 3 Dec (the 2 Dec run). Instagram (cached): all comments replied, Ep 9–13 have 0. YouTube: 1 new comment on Ep 12 (QqLC8rTrwYo, "😮😮😮", thread UgzBcVQjFK7KzzPq8T54AaABAg) — Zapier reply DENIED again by the session permission check; still pending. Ep 13 permalink: https://www.instagram.com/reel/DgXknsiBesu/ (dashboard updated). IG stats (cached): Ep 9 383 (skip 52%), Ep 10 2,207, Ep 11 1,320, Ep 12 1,230 (5 shares), Ep 13 413 at ~14 h (skip 32%, avg 25.3 s).
 - Ep 13 on YouTube 2026-12-01 18:30 IST, video id PiXJ-MWdgWk, https://youtube.com/shorts/PiXJ-MWdgWk
 - Ep 11 on Facebook 2026-12-01 19:31 IST, FB video id 1709047800817773
+- Ep 14 posted on Instagram 2026-12-01 19:32 IST (आख़िरी मेट्रो भाग 1, first 3D episode, reel-ep14 v2), media id 18141537268725560 (permalink not in stats yet).
