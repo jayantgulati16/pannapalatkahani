@@ -5,3 +5,4 @@ Keep every file's source + licence here. Never add CC BY-NC / ND / "personal use
 | file | what | length | source | licence | sent by |
 |---|---|---|---|---|---|
 | rain-and-thunders__humanoide9000__324588.mp3 | steady heavy rain with rolling thunder; loud thunder near 3.0, 9.3, 12.8, 15.8, 23.0, 31.3, 34.0, 38.3, 40.8, 48.3, 51.8, 58.5, 61.8, 65.8, 73.8 s | 87.4 s, 48 kHz stereo, 128 kbps | https://freesound.org/s/324588/ (humanoide9000) | CC0 1.0 (checked: shows under Freesound's CC0 filter) | Jayant, 2 Dec 2026 |
+| heartbeat-80bpm__loudernoises__332819.flac | clean heartbeat, lub-dub pairs at 80 bpm (one beat every 0.75 s, ~45 beats, starts at 0.0 s); speed up with atempo/resample for panic | 30.0 s, 44.1 kHz mono (stored as lossless FLAC) | https://freesound.org/s/332819/ (loudernoises) | CC0 1.0 (checked: shows under Freesound's CC0 filter) | Jayant, 2 Dec 2026 |
