@@ -1,13 +1,14 @@
-शादी का अनजान मेहमान (The Uninvited Guest) — Ep 16 — credits for third-party material
+दादाजी typing… (Grandpa is typing…) — Ep 17 — credits for third-party material
 
 Picture: made entirely in code (no image or video generator, no stock footage).
-  The pandal set and all characters are 3D models built in three.js (MIT licence); each frame is traced into outlines with the npr pass
+  The sets and characters are 3D models built in three.js (MIT licence); each frame is traced into outlines with the npr pass
   adapted from Lemo-Opuscar's crayon-world style (MIT licence) and drawn in our flat cartoon style.
+  The family-chat screen is our own design (no app's logo, name or layout).
 Font: Kalam by Indian Type Foundry — SIL Open Font License 1.1 (fonts/OFL-Kalam.txt), via @fontsource/kalam.
-Music: original score in code (wedding: oboe as shehnai, accordion as harmonium, dhol groove; creepy: drone, tremolo clusters, stingers, music box).
-  Oboe, bassoon, horn, trombone, tuba, contrabass, cellos, violins (incl. pizzicato, spiccato, tremolo), bass drum, tambourine, gong — VSCO 2 Community Edition (CC0 1.0).
-  Frame drum, conga, gran cassa, glockenspiel — VCSL (CC0 1.0).
-  Accordion, kalimba, glass — FreePats (CC0 1.0).
+Music: original score in code (the Dadaji lullaby, G minor → G major).
+  Contrabass, cellos, violas, violins (incl. pizzicato, tremolo), violin, harp, horn, bassoon, timpani, xylophone — VSCO 2 Community Edition (CC0 1.0).
+  Glockenspiel, gran cassa — VCSL (CC0 1.0). Kalimba, glass — FreePats (CC0 1.0).
   No piano or drum-kit samples are used, so no attribution is required.
-Sound effects and ambience (crowd, shutter, flicker, generator, heartbeat): synthesised in code.
-Voice: Google Gemini text-to-speech (gemini-3.8-flash-tts; voices Sulafat, Achird, Kore, Iapetus, Algenib, Alnilam), generated with Jayant's API key.
+Sound effects: synthesised in code (typing, message ping, vibration, wind, door creak/slam, table bang, cup rattle, rolling pin, clock, steps, crickets),
+  plus a real heartbeat recording: "heartbeat-80bpm-limited.wav" by loudernoises, Freesound 332819, CC0 1.0 (films/sounds).
+Voice: Google Gemini text-to-speech (gemini-3.8-flash-tts; voices Sulafat, Leda, Orus, Despina, Aoede, Vindemiatrix), generated with Jayant's API key.
