@@ -69,6 +69,17 @@ LOOK 2 in films/ep-20261204/p_main.js (?look=2): blinks, flip-kick shakes, dutch
 Finding: with our FLAT walls the blur barely shows (blurring a flat colour changes nothing); it pays off only with painted/textured
 backgrounds. Use blinks + camera rules from Ep 18 on; painted backgrounds + blur = a separate look upgrade (ask Jayant).
 
+## LOOK from Ep 18 (Jayant, 2 Dec: "aur detailing honi chahiye. Strong krna hai. Next episode banayege. Fir krege")
+Build Ep 18 (and on) with LOOK 3 made STRONGER, starting from films/ep-20261204 (?look=3 code: paintTextures, TEXN, blur, blinks,
+dutch roll, flip-kick shakes) and make it the default (no query flag):
+- textures more visible (soft-light alpha up, bigger plaster blotches, darker wood grain, visible tile grout, richer block prints);
+- SET DRESSING in every room: wall calendar, switchboard with switches, wall clock, almirah/cupboard, shelf with jars/books, curtains,
+  ceiling fan, framed photos, a mirror, door with a latch, floor rug, shoes by the door, potted plant; outdoors: water tank, wires, dish
+  antenna, laundry, neighbour houses with lit windows;
+- light pools (warm lamp/window light on walls and characters, cool moonlight), contact shadows under feet;
+- camera rules from 'Look + camera rules' (hold + slow push-in, ease-out bursts, few hard cuts, dutch tilt on scares).
+Show Jayant a still sheet of the new look with the character sheet before the comic.
+
 ## 3D episodes (from Ep 14, Jayant 28 Nov: "Perfect hai")
 Template: films/ep-20261201 (README.md). Our FLAT look (never crayon). film.js = head.js + face.part.js + body.js (`sh build.sh`).
 Film time vs story time: body.js KF table stretches each shot to fit its voice; SUBS are in film time.
