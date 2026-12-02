@@ -122,36 +122,36 @@ const headW = c => { c.head.updateWorldMatrix(true, false); return V(0, 0, 0).ap
 // ═══════════════════════ timeline (film time) ═══════════════════════
 // N narrator (Sulafat) · R Rinku · B Bua · F Fufa ji (groom's side) · U Uncle · P Papa
 export const SUBS = [
-  { t0: 0.2, t1: 2.0, text: 'हर फ़ोटो में ये आदमी है…', who: 'N', vo: 'n1', vt: 0.2, d: 1.8 },
-  { t0: 2.0, t1: 3.0, text: '…पर ये है कौन?', who: 'R', vo: 'r1', vt: 2.0, d: 1.0 },
-  { t0: 4.8, t1: 9.5, text: 'हल्दी में, मेहंदी में, जयमाला में… और नाम किसी को नहीं पता।', scr: 'हल्दी में, मेहंदी में, जयमाला में…|नाम किसी को नहीं पता।', who: 'N', vo: 'n2', vt: 4.8, d: 4.5 },
-  { t0: 10.1, t1: 11.9, text: 'बुआ, वो शॉल वाले अंकल कौन हैं?', who: 'R', vo: 'r2', vt: 10.1, d: 1.8 },
-  { t0: 12.0, t1: 13.5, text: 'लड़के वालों का होगा।', who: 'B', vo: 'b1', vt: 12.0, d: 1.4 },
-  { t0: 13.8, t1: 15.3, text: 'लड़की वालों का होगा!', who: 'F', vo: 'f1', vt: 13.8, d: 1.3 },
-  { t0: 21.1, t1: 23.5, text: 'ये… तीस साल पहले भी यहीं था?!', who: 'R', vo: 'r3', vt: 21.1, d: 2.3 },
-  { t0: 34.3, t1: 36.9, text: 'बेटा… पनीर बहुत अच्छा बना है।', who: 'U', vo: 'u1', vt: 34.3, d: 2.5 },
-  { t0: 37.2, t1: 40.3, text: 'अरे! ये तो मेरी शादी में भी खाना खा के गए थे!', scr: 'अरे! ये तो मेरी शादी में भी|खाना खा के गए थे!', who: 'P', vo: 'p1', vt: 37.2, d: 3.0 },
-  { t0: 40.5, t1: 42.5, text: 'पर आप तीस साल में बदले क्यों नहीं?', who: 'R', vo: 'r4', vt: 40.5, d: 2.0 },
-  { t0: 42.8, t1: 46.0, text: 'शादी का खाना, बेटा… जवान रखता है।', who: 'U', vo: 'u2', vt: 42.8, d: 3.0 },
-  { t0: 46.4, t1: 49.6, text: 'कुछ मेहमान बुलाए नहीं जाते… बस आ जाते हैं।', scr: 'कुछ मेहमान बुलाए नहीं जाते…|बस आ जाते हैं।', who: 'N', vo: 'n3', vt: 46.4, d: 3.0 },
-  { t0: 51.1, t1: 55.0, text: 'अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!', scr: '', who: 'N', vo: 'n4', vt: 51.1, d: 3.6 },
+  { t0: 0.15, t1: 2.3, text: 'हर फ़ोटो में ये आदमी है…', who: 'N', vo: 'n1', vt: 0.15, d: 2.15 },
+  { t0: 2.35, t1: 3.4, text: '…पर ये है कौन?', who: 'R', vo: 'r1', vt: 2.35, d: 0.95 },
+  { t0: 5.0, t1: 10.7, text: 'हल्दी में, मेहंदी में, जयमाला में… और नाम किसी को नहीं पता।', scr: 'हल्दी में, मेहंदी में, जयमाला में…|नाम किसी को नहीं पता।', who: 'N', vo: 'n2', vt: 5.0, d: 5.67 },
+  { t0: 10.9, t1: 13.1, text: 'बुआ, वो शॉल वाले अंकल कौन हैं?', who: 'R', vo: 'r2', vt: 10.9, d: 2.16 },
+  { t0: 13.15, t1: 14.75, text: 'लड़के वालों का होगा।', who: 'B', vo: 'b1', vt: 13.15, d: 1.55 },
+  { t0: 14.9, t1: 16.5, text: 'लड़की वालों का होगा!', who: 'F', vo: 'f1', vt: 14.9, d: 1.54 },
+  { t0: 22.3, t1: 24.85, text: 'ये… तीस साल पहले भी यहीं था?!', who: 'R', vo: 'r3', vt: 22.3, d: 2.48 },
+  { t0: 35.7, t1: 39.5, text: 'बेटा… पनीर बहुत अच्छा बना है।', who: 'U', vo: 'u1', vt: 35.7, d: 3.74 },
+  { t0: 39.8, t1: 43.7, text: 'अरे! ये तो मेरी शादी में भी खाना खा के गए थे!', scr: 'अरे! ये तो मेरी शादी में भी|खाना खा के गए थे!', who: 'P', vo: 'p1', vt: 39.8, d: 3.87 },
+  { t0: 43.9, t1: 46.0, text: 'पर आप तीस साल में बदले क्यों नहीं?', who: 'R', vo: 'r4', vt: 43.9, d: 2.06 },
+  { t0: 46.3, t1: 50.9, text: 'शादी का खाना, बेटा… जवान रखता है।', who: 'U', vo: 'u2', vt: 46.3, d: 4.51 },
+  { t0: 51.4, t1: 56.3, text: 'कुछ मेहमान बुलाए नहीं जाते… बस आ जाते हैं।', scr: 'कुछ मेहमान बुलाए नहीं जाते…|बस आ जाते हैं।', who: 'N', vo: 'n3', vt: 51.4, d: 4.81 },
+  { t0: 56.5, t1: 60.5, text: 'अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!', scr: '', who: 'N', vo: 'n4', vt: 56.5, d: 3.71 },
 ];
-export const DUR = 55.0;
-const T_TITLE = 3.1, T_PH = 4.6, T_D = 10.0, T_E = 13.6, T_F = 15.4, T_96 = 17.0, T_STING1 = 18.6, T_F3 = 21.0, T_G = 23.6, T_VANISH = 25.8, T_G2 = 26.2, T_DARK = 27.6, T_G3 = 28.6, T_G4 = 30.8, T_BEHIND = 32.4, T_STING2 = 33.0,
-  T_H = 34.0, T_H2 = 37.0, T_H3 = 40.4, T_H4 = 42.6, T_WINK1 = 45.4, T_71 = 46.2, T_LOOP = 49.2, END = 51.0;
+export const DUR = 60.5;
+const PHD = 2.0, T_TITLE = 3.4, T_PH = 4.9, T_D = 10.8, T_E = 14.8, T_F = 16.6, T_96 = 18.2, T_Z96 = 19.2, T_STING1 = 19.8, T_C96 = 20.4, T_F3 = 22.2, T_G = 25.0, T_VANISH = 27.2, T_G2 = 27.6, T_DARK = 29.0, T_G3 = 30.0, T_G4 = 32.2, T_BEHIND = 33.8, T_STING2 = 34.4,
+  T_H = 35.4, T_H2 = 39.6, T_H3 = 43.8, T_H4 = 46.1, T_WINK1 = 50.3, T_71 = 51.2, T_Z71 = 52.6, T_C71 = 53.6, T_LOOP = 54.6, END = 56.4;
 const talk = (t, ids) => SUBS.some(S => ids.includes(S.vo) && t > S.vt && t < S.vt + S.d - 0.1) && BOIL.step % 3 !== 0;
 const PHC = [0.05, 1.32, 1.7];   // the photographer's camera position for the stage photos
 // shots: set name, camera p0→p1, look l0→l1 (or lkC: look at a character's head), fov0→fov1, flags
 const SH = [
   { t: [0, T_TITLE], set: 'A', p: [PHC, PHC], lk: [[0.05, 1.3, -1.6], [0.05, 1.3, -1.6]], zoomU: [1.0, 2.8], fov: [44, 13], screen: 1 },
   { t: [T_TITLE, T_PH], set: 'B', p: [[-0.05, 1.5, 0.15], [-0.05, 1.5, 0.3]], lk: [[0.05, 1.45, 1.75], [0.05, 1.45, 1.75]], fov: [46, 44] },
-  { t: [T_PH, T_PH + 1.8], set: 'C1', tint: 'haldi', p: [PHC, PHC], lk: [[0.0, 1.25, -1.6], [0.0, 1.25, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
-  { t: [T_PH + 1.8, T_PH + 3.6], set: 'C2', tint: 'mehndi', p: [PHC, PHC], lk: [[0.0, 1.25, -1.6], [0.0, 1.25, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
-  { t: [T_PH + 3.6, T_D], set: 'C3', p: [PHC, PHC], lk: [[0.0, 1.35, -1.6], [0.0, 1.35, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
+  { t: [T_PH, T_PH + PHD], set: 'C1', tint: 'haldi', p: [PHC, PHC], lk: [[0.0, 1.25, -1.6], [0.0, 1.25, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
+  { t: [T_PH + PHD, T_PH + 2 * PHD], set: 'C2', tint: 'mehndi', p: [PHC, PHC], lk: [[0.0, 1.25, -1.6], [0.0, 1.25, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
+  { t: [T_PH + 2 * PHD, T_D], set: 'C3', p: [PHC, PHC], lk: [[0.0, 1.35, -1.6], [0.0, 1.35, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
   { t: [T_D, T_E], set: 'D', p: [[-2.85, 1.45, 4.4], [-2.85, 1.42, 4.15]], lk: [[-2.85, 1.35, 2.0], [-2.85, 1.35, 2.0]], fov: [44, 42] },
   { t: [T_E, T_F], set: 'E', p: [[2.25, 1.55, 2.35], [2.25, 1.55, 2.2]], lk: [[2.2, 1.45, 1.0], [2.2, 1.48, 1.0]], fov: [42, 40] },
   { t: [T_F, T_96], set: 'F1', p: [[-4.3, 1.65, 2.1], [-4.32, 1.6, 1.85]], lk: [[-4.4, 1.3, 0.3], [-4.4, 1.25, 0.3]], fov: [44, 42] },
-  { t: [T_96, T_F3], set: 'F2', sepia: 1, photo: '96', p: [PHC, PHC], lk: [[0.2, 1.35, -1.7], [0.2, 1.35, -1.7]], zoomU: [0.0, 1.0, 18.0, 19.4], fov: [40, 18], circ: 1 },
+  { t: [T_96, T_F3], set: 'F2', sepia: 1, photo: '96', p: [PHC, PHC], lk: [[0.2, 1.35, -1.7], [0.2, 1.35, -1.7]], zoomU: [0.0, 1.0, T_Z96, T_Z96 + 1.4], fov: [40, 18], circ: 1 },
   { t: [T_F3, T_G], set: 'F3', p: [[-4.38, 1.64, 1.25], [-4.38, 1.64, 1.1]], lkC: 'rinku', fov: [42, 36] },
   { t: [T_G, T_G2], set: 'G1', p: [[1.9, 1.75, 0.0], [1.95, 1.75, 2.2]], lk: [[2.2, 1.3, 4.6], [2.8, 1.3, 5.8]], fov: [48, 48] },
   { t: [T_G2, T_G3], set: 'G2', track: 1, fov: [44, 42] },
@@ -161,7 +161,7 @@ const SH = [
   { t: [T_H2, T_H3], set: 'H2', p: [[3.1, 1.55, 5.5], [3.0, 1.55, 5.35]], lk: [[1.15, 1.35, 3.65], [1.15, 1.35, 3.65]], fov: [44, 42] },
   { t: [T_H3, T_H4], set: 'H3', hideU: 1, p: [[1.42, 1.6, 3.15], [1.44, 1.6, 3.25]], lkC: 'rinku', fov: [42, 38] },
   { t: [T_H4, T_71], set: 'H4', hideR: 1, p: [[1.5, 1.62, 4.25], [1.5, 1.62, 4.12]], lkC: 'uncle', fov: [38, 34] },
-  { t: [T_71, T_LOOP], set: 'I1', sepia: 2, photo: '71', p: [PHC, PHC], lk: [[0.2, 1.35, -1.7], [0.2, 1.35, -1.7]], zoomU: [0.0, 1.0, 47.6, 48.8], fov: [40, 20], circ: 1 },
+  { t: [T_71, T_LOOP], set: 'I1', sepia: 2, photo: '71', p: [PHC, PHC], lk: [[0.2, 1.35, -1.7], [0.2, 1.35, -1.7]], zoomU: [0.0, 1.0, T_Z71, T_Z71 + 1.2], fov: [40, 20], circ: 1 },
   { t: [T_LOOP, 99], set: 'A', p: [PHC, PHC], lk: [[0.05, 1.3, -1.6], [0.05, 1.3, -1.6]], zoomU: [2.8, 2.8], fov: [13, 13], screen: 1, loop: 1 },
 ];
 const shotAt = t => SH.find(s => t >= s.t[0] && t < s.t[1]) || SH[SH.length - 1];
@@ -360,7 +360,7 @@ export function frame(comp, t) {
     for (const s of SH) if (s.screen && Math.abs(t - s.t[0]) < 0.12 && s.t[0] > 0) fl(s.t[0], 0.12, 0.9);   // shutter flash between photos
     if (t >= END) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 0, W, H); }
     g.restore(); }
-  if (S.circ) circleAt(C.uncle, S.set === 'F2' ? 19.2 : S.set === 'I1' ? 48.6 : S.t[0] + 0.5, t);
+  if (S.circ) circleAt(C.uncle, S.set === 'F2' ? T_C96 : S.set === 'I1' ? T_C71 : S.t[0] + 0.5, t);
   if (S.set === 'A' && !S.loop) circleAt(C.uncle, 1.4, t);
   if (S.screen) cameraScreen(t, S);
   if (S.photo) photoFrame(t, S);
@@ -378,8 +378,8 @@ export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
 SUBS.forEach(S => { if (S.vo) ev(S.vt, 'voice', { id: S.vo, who: S.who }); });
 ev(0, 'crowd', { dur: T_DARK }); ev(0, 'dhol', { dur: T_DARK }); ev(1.4, 'marker'); ev(T_TITLE, 'whoosh');
-for (const t of [T_PH, T_PH + 1.8, T_PH + 3.6]) ev(t, 'shutter');
-ev(T_F + 0.3, 'paper'); ev(T_96, 'whoosh'); ev(T_STING1, 'stinger'); ev(19.2, 'marker'); ev(T_G, 'heartbeat', { dur: T_H - T_G }); ev(T_VANISH, 'flicker');
+for (const t of [T_PH, T_PH + PHD, T_PH + 2 * PHD]) ev(t, 'shutter');
+ev(T_F + 0.3, 'paper'); ev(T_96, 'whoosh'); ev(T_STING1, 'stinger'); ev(T_C96, 'marker'); ev(T_G, 'heartbeat', { dur: T_H - T_G }); ev(T_VANISH, 'flicker');
 ev(T_DARK, 'powerdown'); ev(T_G3, 'flicker'); ev(T_G4 + 0.6, 'flicker'); ev(T_BEHIND, 'breath'); ev(T_STING2, 'stinger');
-ev(T_H, 'powerup'); ev(T_H, 'crowd', { dur: DUR - T_H }); ev(T_H + 2.4, 'shehnai'); ev(T_H4 + 0.4, 'pop'); ev(T_WINK1, 'ting'); ev(T_71, 'whoosh'); ev(48.6, 'marker'); ev(T_LOOP + 0.6, 'ting'); ev(END, 'write', { dur: 1.6 });
-[['A', 0], ['B', T_TITLE], ['C', T_PH], ['D', T_D], ['E', T_E], ['F', T_F], ['F2', T_96], ['F3', T_F3], ['G', T_G], ['G3', T_G3], ['G4', T_G4], ['H', T_H], ['H2', T_H2], ['H4', T_H4], ['I', T_71], ['L', T_LOOP], ['Z', END]].forEach(([id, t]) => ev(t, 'cue', { id }));
+ev(T_H, 'powerup'); ev(T_H, 'crowd', { dur: DUR - T_H }); ev(T_H + 2.4, 'shehnai'); ev(T_H4 + 0.4, 'pop'); ev(T_WINK1, 'ting'); ev(T_71, 'whoosh'); ev(T_C71, 'marker'); ev(T_LOOP + 0.6, 'ting'); ev(END, 'write', { dur: 1.6 });
+[['A', 0], ['B', T_TITLE], ['C', T_PH], ['D', T_D], ['E', T_E], ['F', T_F], ['F2', T_96], ['F3', T_F3], ['G', T_G], ['G3', T_G3], ['G4', T_G4], ['H', T_H], ['H2', T_H2], ['H4', T_H4], ['I', T_71], ['L', T_LOOP], ['Z', END], ['S1', T_STING1], ['S2', T_STING2], ['DK', T_DARK], ['W', T_WINK1], ['C71', T_C71]].forEach(([id, t]) => ev(t, 'cue', { id }));

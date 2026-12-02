@@ -1,5 +1,5 @@
 #!/bin/sh
-# Gemini TTS lines for Ep 15 "आख़िरी मेट्रो (भाग 2)" (key in /root/.gemini_key or $GEMINI_API_KEY, never committed). Usage: sh make_voice.sh [id ...]
+# Gemini TTS lines for Ep 16 "शादी का अनजान मेहमान" (key in /root/.gemini_key or $GEMINI_API_KEY, never committed). Usage: sh make_voice.sh [id ...]
 T=/home/claude/tools/gemini_tts.py; M=${M:-gemini-3.8-flash-tts}
 cd "$(dirname "$0")"
 say() { # id voice profile notes text
@@ -13,22 +13,24 @@ $5"
   python3 $T "$1.wav" "$2" $M "$P" || { sleep 20; python3 $T "$1.wav" "$2" $M "$P"; }
   sleep 6
 }
-NAR="Narrator: a hushed Hindi horror storyteller, late at night in an empty metro, slow and chilling, every word clear"
-ROH="Rohan: a 28-year-old office worker, exhausted after a long day"
-AMMA="Amma: a frail old Indian woman in a white saree, soft, sad and strangely calm, like a voice from far away"
+NAR="Narrator: a playful-spooky Hindi storyteller at a big Indian wedding, mysterious, every word clear"
+RIN="Rinku: a 15-year-old Indian boy, the bride's younger brother, curious, a self-made detective"
+BUA="Bua: a 50-year-old Indian aunty, loud, confident, knows-it-all, a little dismissive"
+FUF="Fufa ji: a 55-year-old uncle from the groom's side, loud, jolly, shrugging it off"
+UNC="Uncle: a 75-year-old mysterious old man in a black shawl, slow, calm, a little eerie but sweet, enjoying his food"
+PAP="Papa: the bride's father, 55, warm, laughing loudly as he suddenly remembers"
 ARGS="$*"
 ok() { [ -z "$ARGS" ] && return 0; for w in $ARGS; do [ "$w" = "$1" ] && return 0; done; return 1; }
-BIT="Bittu: a 25-year-old young man, lonely on his birthday night, who suddenly finds his late mother's tiffin"
-ok n1 && say n1 Sulafat "$NAR" "Style: mysterious recap, quiet. Pace: medium." "पिछले भाग में… आख़िरी मेट्रो में एक अम्मा… जो उतर नहीं सकती थीं।"
-ok m1 && say m1 Gacrux "$AMMA" "Style: gentle, reassuring, soft and slow, with love. Pace: slow." "डरो मत बेटा… आज मेरे बेटे का जन्मदिन है।"
-ok m2 && say m2 Gacrux "$AMMA" "Style: tender, a mother's pride. Pace: slow." "मैं उसके लिए उसकी पसंद की खीर लाई थी।"
-ok n2 && say n2 Sulafat "$NAR" "Style: sad storytelling, remembering. Pace: medium-slow." "पाँच साल पहले… बिट्टू के जन्मदिन की रात… अम्मा इसी मेट्रो से खीर लेकर आ रही थीं।"
-ok n3 && say n3 Sulafat "$NAR" "Style: heavy, sad, quiet. Pace: slow." "स्टेशन के बाहर एक हादसा हुआ… और वो कभी बिट्टू तक पहुँच नहीं पाईं।"
-ok m3 && say m3 Gacrux "$AMMA" "Style: sad, pleading, holding back tears. Pace: slow." "हर साल वो उसी प्लेटफ़ॉर्म पर मेरा इंतज़ार करता है… ये टिफ़िन उसे दे देना बेटा।"
-ok n4 && say n4 Sulafat "$NAR" "Style: soft, sad. Pace: medium-slow." "अगले स्टेशन पर… एक लड़का अकेला बैठा था… हाथ में एक छोटा सा केक।"
-ok n5 && say n5 Sulafat "$NAR" "Style: quiet wonder, a little eerie. Pace: medium-slow." "रोहन मुड़ा… अम्मा जा चुकी थीं। सीट पर बस वो टिफ़िन रखा था… अभी भी गरम।"
-ok b1 && say b1 Achird "$BIT" "Style: shocked, voice breaking, almost whispering. Pace: slow." "ये… ये तो माँ का टिफ़िन है… इस पर मेरा नाम…"
-ok b2 && say b2 Achird "$BIT" "Style: crying softly, emotional, a broken smile. Pace: slow." "बिल्कुल माँ के हाथ जैसी ख़ुशबू है।"
-ok r1 && say r1 Enceladus "$ROH" "Style: emotional, soft, a lump in the throat, calling his own mother. Pace: slow." "माँ… खाना खाया? कल घर आ रहा हूँ।"
-ok n6 && say n6 Sulafat "$NAR" "Style: warm, gentle, the moral of the story. Pace: slow." "कुछ लोग स्टेशन पर नहीं उतरते… वो हमारे दिल में रह जाते हैं।"
-ok n7 && say n7 Sulafat "$NAR" "Style: warm, inviting. Pace: medium." "अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!"
+ok n1 && say n1 Sulafat "$NAR" "Style: creepy hook, a hushed mystery. Pace: medium." "हर फ़ोटो में ये आदमी है…"
+ok r1 && say r1 Achird "$RIN" "Style: puzzled, suspicious, quick. Pace: medium-fast." "…पर ये है कौन?"
+ok n2 && say n2 Sulafat "$NAR" "Style: mysterious, building suspense, listing. Pace: medium." "हल्दी में, मेहंदी में, जयमाला में… और नाम किसी को नहीं पता।"
+ok r2 && say r2 Achird "$RIN" "Style: curious, whispering to his aunt. Pronounce शॉल clearly as shawl. Pace: medium." "बुआ, वो शॉल वाले अंकल कौन हैं?"
+ok b1 && say b1 Kore "$BUA" "Style: dismissive, sure of herself, waving it off. Pace: medium." "लड़के वालों का होगा।"
+ok f1 && say f1 Iapetus "$FUF" "Style: loud, jolly, shrugging. Say ONLY these four words, nothing more. Pace: medium." "लड़की वालों का होगा!"
+ok r3 && say r3 Achird "$RIN" "Style: shocked, scared whisper rising to disbelief. Pace: medium." "ये… तीस साल पहले भी यहीं था?!"
+ok u1 && say u1 Algenib "$UNC" "Style: slow, calm, a contented old man, almost a whisper, then a smile. Pace: slow." "बेटा… पनीर बहुत अच्छा बना है।"
+ok p1 && say p1 Alnilam "$PAP" "Style: laughing, surprised, loud and happy. Pace: medium-fast." "अरे! ये तो मेरी शादी में भी खाना खा के गए थे!"
+ok r4 && say r4 Achird "$RIN" "Style: confused, a bit scared, honest question. Pace: medium." "पर आप तीस साल में बदले क्यों नहीं?"
+ok u2 && say u2 Algenib "$UNC" "Style: mischievous, wise, a little wink in the voice. Pace: slow." "शादी का खाना, बेटा… जवान रखता है।"
+ok n3 && say n3 Sulafat "$NAR" "Style: spooky and amused, the moral with a wink. Pace: slow." "कुछ मेहमान बुलाए नहीं जाते… बस आ जाते हैं।"
+ok n4 && say n4 Sulafat "$NAR" "Style: warm, inviting. Pace: medium." "अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!"
