@@ -1,0 +1,7 @@
+# Sound library (real recordings) — only CC0 or licences that allow commercial use without attribution
+Use in mix.py: `x, sr = sf.read(os.path.join(HERE, '../sounds/<file>'))` (mp3 reads via soundfile ≥1.1; else ffmpeg → wav first), resample to SR, place with add().
+Keep every file's source + licence here. Never add CC BY-NC / ND / "personal use" files (the channel is monetised).
+
+| file | what | length | source | licence | sent by |
+|---|---|---|---|---|---|
+| rain-and-thunders__humanoide9000__324588.mp3 | steady heavy rain with rolling thunder; loud thunder near 3.0, 9.3, 12.8, 15.8, 23.0, 31.3, 34.0, 38.3, 40.8, 48.3, 51.8, 58.5, 61.8, 65.8, 73.8 s | 87.4 s, 48 kHz stereo, 128 kbps | https://freesound.org/s/324588/ (humanoide9000) | CC0 1.0 (checked: shows under Freesound's CC0 filter) | Jayant, 2 Dec 2026 |

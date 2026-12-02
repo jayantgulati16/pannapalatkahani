@@ -141,6 +141,9 @@ Rows live in the studio dashboard store (datasets sched_ig, sched_yt):
 Every run: mark rows posted (+ link) for what went live, add/update the row whenever a post is scheduled or moved (ArtifactData update/set).
 YouTube cadence (Jayant, 20 Nov): one Short per day at 18:30 IST, ONE DAY AFTER the Instagram post (Ep 3 → 21 Nov, Ep 4 → 22, Ep 5 → 23, Ep 6 → 24 …). Channel bio says "Roz shaam 6:30 baje".
 
+## Real sound recordings (Jayant, 2 Dec)
+films/sounds/ holds real CC0 recordings Jayant sends (registry + licences in films/sounds/SOUNDS.md). Prefer them over synthesised foley when one fits (rain, thunder, crowd, dhol…). Only CC0 / no-attribution commercial licences; log every new file there. Links he was given: Freesound with the CC0 filter (…/search/?q=<word>&f=license:%22Creative+Commons+0%22), Openverse, Kenney, Pixabay, Sonniss GDC.
+
 ## Sponsor track (from day 4 on, once a day, 5 min)
 - Keep films/SPONSORS.md: a growing list of small Indian brands that fit (chai, stationery/crayons, gifting, cafés, kids' books, D2C snacks),
   with why they fit. When Jayant asks, or at the week-7 recap, give him a one-page media kit draft and a short Hinglish pitch DM/email
