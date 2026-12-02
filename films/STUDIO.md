@@ -72,6 +72,7 @@ RELIABLE WAY (Ep 15): render the WHOLE film as still batches of 162 frames, two 
 1. **Trend research (WebSearch, 4–6 searches):** what India is talking about today — festivals/observances, cricket/sports results,
    weather (monsoon, fog, heatwave, winter), viral harmless moments, big cultural days. Never: real people, politicians, politics,
    religion-sensitive conflict, tragedies/disasters/deaths, brands/logos, film/TV/game characters, song lyrics. Use only the mood of the trend.
+1a. **Hook check:** write ~5 hook lines per pitch and rank them with `python3 -I ~/.claude/skills/yt-script/hookscore.py hooks.txt` (Hindi/Hinglish-patched, 2 Dec; trust the rank more than the band). Show the winning hook's score in the pitch.
 1b. **Topic approval (Jayant picks):** send 3 options (2 if the day is thin), each: the trend in a few words + why it's trending
    (one source link), a 2-line story pitch with its hook and twist, and which characters. Mark your recommendation.
    SendUserMessage + PushNotification "Aaj ke 3 topic ready hain — ek chuno". STOP and wait for his pick (or his own topic / tweak).
