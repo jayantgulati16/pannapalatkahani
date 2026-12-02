@@ -28,39 +28,48 @@ function poseRig(Rg, mode, t) {
 export const SUBS = [];
 export const DUR = 6;
 const CAST = [
-  { id: 'rinku', name: 'रिंकू', role: 'दुल्हन का छोटा भाई · जासूस', line: 'पीला कुर्ता · हर बात की तह तक', head: 'rinku' },
-  { id: 'uncle', name: 'मेहमान अंकल', role: 'नाम? किसी को नहीं पता', line: 'काली शॉल · सफ़ेद मूँछ · गोल चश्मा · थाली', head: 'uncle' },
-  { id: 'papa', name: 'पापा', role: 'दुल्हन के पिताजी', line: 'मैरून जैकेट · शादी का सारा टेंशन', head: 'papa' },
-  { id: 'bua', name: 'बुआ', role: 'हर बात पर राय', line: 'रानी साड़ी · जूड़ा · बिंदी', head: 'bua' },
-  { id: 'bunty', name: 'बंटी', role: 'फ़ोटोग्राफ़र', line: 'उल्टी टोपी · कैमरा · "ज़ूम करो!"', head: 'bunty' },
-  { id: 'pooja', name: 'पूजा', role: 'दुल्हन', line: 'लाल लहँगा · मांग टीका', head: 'pooja' },
+  { id: 'rinku', name: 'रिंकू', role: 'दुल्हन का छोटा भाई · जासूस', line: '"इस आदमी को कोई नहीं जानता… मैं पता करूँगा!"', head: 'rinku' },
+  { id: 'uncle', name: 'मेहमान अंकल', role: 'नाम? किसी को नहीं पता', line: '"बेटा… पनीर बहुत अच्छा बना है।"', head: 'uncle' },
+  { id: 'papa', name: 'पापा', role: 'दुल्हन के पिताजी', line: 'साफ़ा · नेहरू जैकेट · हर मेहमान को नमस्ते', head: 'papa' },
+  { id: 'bua', name: 'बुआ', role: 'हर बात पर राय', line: '"लड़के वालों का होगा!"', head: 'bua' },
+  { id: 'bunty', name: 'बंटी', role: 'फ़ोटोग्राफ़र', line: '"हर फ़ोटो में… ये कौन है?"', head: 'bunty' },
+  { id: 'pooja', name: 'पूजा', role: 'दुल्हन', line: 'आज इसकी शादी है 💍', head: 'pooja' },
 ];
 let N, scene, cam, CH = {}, SEPIA = 0;
 const COLF = c => c;
 const XS = i => i * 4;
 function build() {
   scene = new THREE.Scene(); MAP = R;
-  boxm(scene, 'bdFloor', -3, -0.05, -3, 30, 0, 6); boxm(scene, 'bdWall', -3, 0, -1.4, 30, 5, -1.3);
-  const P_RK = { shirt: 'rkKurta', trou: 'rkPaj', skin: 'rkSkin', head: 'rkHead', hair: 'rkHair', shoe: 'shoe' };
+  pandal(scene, -3, 30, -1.4);
+  const P_RK = { shirt: 'rkKurta', trou: 'rkPaj', skin: 'rkSkin', head: 'rkHead', hair: 'rkHair', trim: 'rkTrim', shoe: 'jutti' };
   const P_U = { shirt: 'uKurta', trou: 'uKurta', skin: 'uSkin', head: 'uHead', hair: 'uHair', shawl: 'uShawl', shawlB: 'uShawlB', shoe: 'chappal' };
-  const P_P = { shirt: 'pKurta', trou: 'pKurta', skin: 'pSkin', head: 'pHead', hair: 'pHair', jacket: 'pJacket', shoe: 'shoe' };
-  const P_BT = { shirt: 'btShirt', trou: 'btTrou', skin: 'btSkin', head: 'btHead', hair: 'btHair', shoe: 'shoe' };
-  CH.rinku = person(G(scene, XS(0), 0, 0), P_RK, { kurta: 1, hair: 'side' });
-  CH.uncle = person(G(scene, XS(1), 0, 0), P_U, { kurta: 1, shawl: 1, hair: 'old' });
-  CH.papa = person(G(scene, XS(2), 0, 0), P_P, { kurta: 1, jacket: 1, belly: 1, hair: 'side' });
-  CH.bua = woman(G(scene, XS(3), 0, 0), { saree: 'bSaree', pallu: 'bPallu', skin: 'bwSkin', head: 'bwHead', hair: 'bwHair' }, { bun: 1, necklace: 1, bangles: 1 });
-  CH.bunty = person(G(scene, XS(4), 0, 0), P_BT, { hair: 'cap', cam: 1 });
-  CH.pooja = woman(G(scene, XS(5), 0, 0), { saree: 'pjLehenga', pallu: 'pjDupatta', skin: 'pjSkin', head: 'pjHead', hair: 'pjHair' }, { hood: 1, flare: 1, necklace: 1, bangles: 1 });
-  poseRig(CH.rinku, 'hips', 0); poseRig(CH.uncle, 'hold', 0); poseRig(CH.papa, 'stand', 0); poseRig(CH.bunty, 'hold', 0);
-  CH.uncle.root.updateMatrixWorld(true);
-  const th = thali(G(CH.uncle.root, 0, 1.03, 0.42)); CH.uncle.thali = th;
-  for (const [k, y] of [['rinku', 0.3], ['uncle', -0.25], ['papa', 0.25], ['bua', -0.3], ['bunty', 0.3], ['pooja', -0.2]]) CH[k].g.parent.rotation.y = y;
+  const P_P = { shirt: 'pKurta', trou: 'pKurta', skin: 'pSkin', head: 'pHead', hair: 'pHair', grey: 'pGrey', jacket: 'pJacket', shoe: 'jutti' };
+  const P_BT = { shirt: 'btShirt', trou: 'btTrou', skin: 'btSkin', head: 'btHead', hair: 'btHair', vest: 'btVest', shoe: 'shoe' };
+  CH.rinku = person(G(scene, XS(0), 0, 0), P_RK, { kurta: 1, hair: 'quiff', stole: 'rkTrim', thin: 1, hs: [0.95, 1.05, 0.95], handPose: { 1: 'open' } });
+  CH.uncle = person(G(scene, XS(1), 0, 0), P_U, { kurta: 1, shawl: 1, hair: 'old', hunch: 1, thin: 1, hs: [0.92, 1.1, 0.95] });
+  CH.papa = person(G(scene, XS(2), 0, 0), P_P, { kurta: 1, jacket: 1, belly: 1, wide: 1, safa: 1, hair: 'side', hs: [1.08, 0.97, 1.0], jaw: 1, handPose: { 1: 'open', '-1': 'open' } });
+  CH.bua = woman(G(scene, XS(3), 0, 0), { saree: 'bSaree', pallu: 'bPallu', skin: 'bwSkin', head: 'bwHead', hair: 'bwHair' }, { bun: 1, necklace: 1, bangles: 1, jhumka: 1, purse: 1, wide: 1, hs: [1.08, 1.0, 1.0] });
+  CH.bunty = person(G(scene, XS(4), 0, 0), P_BT, { hair: 'cap', vest: 1, cam: 1 });
+  CH.pooja = woman(G(scene, XS(5), 0, 0), { saree: 'pjLehenga', pallu: 'pjDupatta', skin: 'pjSkin', head: 'pjHead', hair: 'pjHair' }, { hood: 1, flare: 1, necklace: 1, bangles: 1, jhumka: 1 });
+  for (const k of ['rinku', 'uncle', 'papa', 'bunty']) poseRig(CH[k], 'stand', 0);
+  CH.uncle.tor.rotation.x = 0.16;
+  // Rinku: left hand on the hip, right arm pointing ("pakad liya!")
+  { const A = CH.rinku.arms; A[-1].sj.rotation.set(0.1, 0, -0.55); A[-1].ej.rotation.set(-0.3, 0, 1.7); A[1].sj.rotation.set(-1.35, 0.0, 0.2); A[1].ej.rotation.set(-0.15, 0, 0); }
+  // Uncle: both hands under the thali
+  { const A = CH.uncle.arms; for (const s of [-1, 1]) { A[s].sj.rotation.set(-0.55, 0, s * 0.05); A[s].ej.rotation.set(-0.95, 0, 0); } }
+  // Papa: namaste
+  { const A = CH.papa.arms; for (const s of [-1, 1]) { A[s].sj.rotation.set(-0.3, -s * 0.2, -s * 0.5); A[s].ej.rotation.set(-1.6, -s * 1.1, 0); } }
+  // Bunty: camera up at his eye
+  { const A = CH.bunty.arms; for (const s of [-1, 1]) { A[s].sj.rotation.set(-0.9, 0, s * 0.45); A[s].ej.rotation.set(-1.6, s * 0.5, 0); } }
+  CH.bunty.cam3.position.set(0.06, 1.6, 0.21);
+  const th = thali(G(CH.uncle.root, 0, 1.0, 0.36)); CH.uncle.thali = th;
+  for (const [k, y] of [['rinku', 0.3], ['uncle', -0.25], ['papa', 0.15], ['bua', -0.3], ['bunty', 0.35], ['pooja', -0.2]]) CH[k].g.parent.rotation.y = y;
   cam = new THREE.PerspectiveCamera(40, RW / RH, 0.03, 200);
   N = makeNPR();
 }
 const FACES = {
   rinku: { exp: { eyes: 'open', brows: 'angry', mouth: 'knowing' }, look: [0.4, 0], skin: '#d9a27f', iris: '#3a2414', brow: '#1b1412' },
-  uncle: { exp: { eyes: 'half', brows: 'calm', mouth: 'smile' }, look: [0, 0], skin: '#c98d68', iris: '#2a1c14', brow: '#e2ded6', old: 1, glasses: 1, mooch: '#f4f1ea' },
+  uncle: { exp: { eyes: 'half', brows: 'calm', mouth: 'knowing' }, look: [0, 0], skin: '#c98d68', iris: '#2a1c14', brow: '#e2ded6', old: 1, glasses: 1, mooch: '#f4f1ea' },
   papa: { exp: { eyes: 'open', brows: 'worried', mouth: 'flat' }, look: [-0.3, 0], skin: '#cf9a76', iris: '#2a1c14', brow: '#4a4540', mooch: '#4a4540' },
   bua: { exp: { eyes: 'half', brows: 'up', mouth: 'knowing' }, look: [0.5, 0], skin: '#d39c78', fem: 1, iris: '#2a1c14', brow: '#211816', bindi: 1 },
   bunty: { exp: { eyes: 'happy', brows: 'up', mouth: 'grin' }, look: [0, 0], skin: '#c98d68', iris: '#2a1c14', brow: '#17110f' },
@@ -77,7 +86,7 @@ export function frame(comp, t) {
   cam.updateProjectionMatrix(); scene.updateMatrixWorld(true);
   const Sh = shapes(snap(N, scene, cam), { minArea: 14 });
   [SC, FACE, FACER].forEach(clearGroup); [GLOW, FX, SUBK, SUBT].forEach(clear);
-  drawRegions(Sh);
+  drawRegions(Sh); glows(Sh, 1);
   for (const k in CH) faceOn(FACE, CH[k], { ...FACES[k], t: 0 }, 300 + 40 * CAST.findIndex(q => q.id === k));
   maskTo(FACE, Sh, CAST.map(q => q.head));
   // name card
