@@ -12,4 +12,8 @@ for l in freepats vcsl vsco2ce; do [ -d "core/audio/instruments/$l" ] || sh tool
 # the studio's films (template episode, comic maker, dp, STUDIO.md, LOG.md) go into the library's films/ folder
 mkdir -p films && cp -r "$STUDIO"/films/* films/
 cp "$STUDIO"/tools/* /home/claude/tools/
+# YouTube agent skills (Jake Schincariol, MIT) + the channel voice profile
+mkdir -p "$HOME/.claude/skills" "$HOME/.claude/youtube"
+for d in "$STUDIO"/skills/youtube-agent/skills/*; do rm -rf "$HOME/.claude/skills/$(basename "$d")"; cp -r "$d" "$HOME/.claude/skills/"; done
+cp "$STUDIO"/skills/youtube-agent/voice.panna-palat.md "$HOME/.claude/youtube/voice.md"
 echo "studio ready: $LIB/films (read films/STUDIO.md)"
