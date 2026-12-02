@@ -30,7 +30,7 @@ function faceOn(C, c, o, sd) {
   const a = tp([[0, 0]])[0], b = tp([[0, 40]])[0], px = Math.hypot(b[0] - a[0], b[1] - a[1]) / 40;
   if (px < 0.12) return;
   WMUL.k = clamp(px, 0.25, 3);
-  face(C, tp, { exp: o.exp, look: o.look || [0, 0], skinC: o.skin, fem: o.fem, iris: o.iris, t: o.t, tears: o.tears, blush: o.blush, browCol: o.brow }, sd);
+  face(C, tp, { exp: o.exp, look: o.look || [0, 0], skinC: o.skin, fem: o.fem, iris: o.iris, t: o.t, tears: o.tears, blush: o.blush, browCol: o.brow, wink: o.wink }, sd);
   if (o.old) for (const sg of [-1, 1]) { line(C.l, tp([[sg * 33, -6], [sg * 39, -9]]), { w: 2.5, col: '#9a6a52', seed: sd + 90 + sg }); line(C.l, tp([[sg * 33, 2], [sg * 39, 4]]), { w: 2.5, col: '#9a6a52', seed: sd + 92 + sg }); line(C.l, tp(smooth([[sg * 10, 18], [sg * 15, 26], [sg * 14, 33]], 4, false)), { w: 2.5, col: '#9a6a52', seed: sd + 94 + sg }); }
   if (o.glasses) { for (const sg of [-1, 1]) line(C.l, tp(handCircle(sg * 20, -2, 16, sd + 70 + sg, 0.06, 26)), { w: 3.5, col: '#6b5a4a', seed: sd + 72 + sg }); line(C.l, tp([[-4, -4], [4, -4]]), { w: 3, col: '#6b5a4a', seed: sd + 74 }); }
   if (o.mooch) part(C, tp(smooth([[-2, 17], [-12, 16], [-24, 22], [-30, 30], [-22, 27], [-12, 23], [0, 22], [12, 23], [22, 27], [30, 30], [24, 22], [12, 16], [2, 17]], 3)), { col: o.mooch, p: 1, gap: 3, w: 4, seed: sd + 80 }, { w: 3, col: K.ink, seed: sd + 81 });
@@ -72,8 +72,8 @@ function tag(x, y, txt, col = '#ffd76a', size = 40, bg) { const g = SUBT.g; g.sa
 function digits(L, str, x, y, size, col) { const g = L.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `700 ${size}px 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = col; g.shadowBlur = size * 0.35; g.fillStyle = col; g.fillText(str, x, y); g.restore(); }
 
 const SUBY = 1560;
-const SUBCOL = { N: K.white, R: '#bfe0ff', M: '#f6e7c9', B: '#ffd0a8' };
-const WHO = { R: 'रोहन', M: 'अम्मा', B: 'बिट्टू' };
+const SUBCOL = { N: K.white, R: '#ffe08a', B: '#ffb3d9', U: '#d9d4ff', P: '#ffc9a8', F: '#b8f0c8' };
+const WHO = { R: 'रिंकू', B: 'बुआ', U: 'अंकल', P: 'पापा', F: 'फूफा जी' };
 function subTo(t) {
   const S = SUBS.find(s => t >= s.t0 && t < s.t1); if (!S) return;
   const txt = S.scr ?? S.text; if (!txt) return;

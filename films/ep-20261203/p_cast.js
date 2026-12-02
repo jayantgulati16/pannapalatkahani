@@ -77,9 +77,9 @@ function person(p, P, o = {}) {
       for (const s of [-1, 1]) ball(hd, P.hair, s * 0.13, 0.02, 0.01, 0.035, 0.6, 1, 1); }
   }
   if (o.safa) {   // a safa: wrapped bands (saffron/red), a fan crest at the side, a tail down the back
-    for (let i = 0; i < 4; i++) { const b = add(M(new THREE.TorusGeometry(0.128 - i * 0.012, 0.03, 10, 26), i % 2 ? 'safa2' : 'safa'), 0, 0.06 + i * 0.035, -0.01, hd); b.rotation.x = Math.PI / 2 + 0.12; }
-    ball(hd, 'safa', 0, 0.1, -0.01, 0.12, 1, 0.55, 1);
-    const tail = boxm(hd, 'safa', -0.035, -0.36, -0.175, 0.035, 0.0, -0.158); tail.rotation.x = 0.1;
+    for (let i = 0; i < 4; i++) { const b = add(M(new THREE.TorusGeometry(0.128 - i * 0.012, 0.03, 10, 26), i % 2 ? (P.safa2 || 'safa2') : (P.safa || 'safa')), 0, 0.06 + i * 0.035, -0.01, hd); b.rotation.x = Math.PI / 2 + 0.12; }
+    ball(hd, P.safa || 'safa', 0, 0.1, -0.01, 0.12, 1, 0.55, 1);
+    const tail = boxm(hd, P.safa || 'safa', -0.035, -0.36, -0.175, 0.035, 0.0, -0.158); tail.rotation.x = 0.1;
   }
   for (const s of [-1, 1]) {
     const sj = G(tor, s * 0.21 * wd, 0.4, 0), sleeve = o.shawl ? P.shawl : P.shirt;
