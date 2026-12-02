@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { layer, clear, line, fill, dab, handCircle, smooth, CAM, BOIL, WMUL, STYLE, W, H } from './crayon.js';
 import { group, clearGroup, part, tube } from './rig.js';
-import { makeNPR, snap, shapes, region, mesh, REG, RW, RH } from './npr3.js';
+import { makeNPR, snap, shapes, region, mesh, REG, REGM, RW, RH } from './npr3.js';
 import { clamp, lerp, hash, ss, eio, eo, ei } from '/core/lib.js';
 STYLE.clean = true;
 CAM.x = W / 2; CAM.y = H / 2; CAM.s = 1;   // 2D world = screen pixels

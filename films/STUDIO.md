@@ -59,6 +59,16 @@ Template episode: films/baarish-wali-chitthi (Arjun + Meera, two balconies, pull
 - No crayon-magic plot device ("cryon seh bahr neklo"). Look can change per story; Ep 4 introduced "night pastel on black paper" (ep-20261121).
 - Gemini key: read GEMINI_API_KEY env var if present, else /root/.gemini_key; ask Jayant only if neither exists.
 
+## Look + camera rules learned from claude-animated-shorts (MIT skill, studied 2 Dec; its reference frames belong to another channel: never use or publish them)
+Measured on 20 viral 2D-in-3D cartoon shorts: voice from frame 1, narration fast and steady (~3.7 words/s, almost no pauses), camera
+HOLDS ~80 % of frames with a slow push-in, moves are short ease-out bursts (peak on the first frame, decay over 8–10 f), hard cuts are
+rare (continuous moves, whip pans, follow-an-object transitions, 6–8 f dissolves), low camera heights, dutch tilts 4–5° on drama,
+impact shakes flip sign every frame and decay over 7 f, characters blink every 0.5–2.3 s (4 f), lighting changes with story beats,
+background lens blur on close/medium shots (~1/3 of screen time), saturated colour with deep darks.
+LOOK 2 in films/ep-20261204/p_main.js (?look=2): blinks, flip-kick shakes, dutch roll on scary beats, background blur by region distance.
+Finding: with our FLAT walls the blur barely shows (blurring a flat colour changes nothing); it pays off only with painted/textured
+backgrounds. Use blinks + camera rules from Ep 18 on; painted backgrounds + blur = a separate look upgrade (ask Jayant).
+
 ## 3D episodes (from Ep 14, Jayant 28 Nov: "Perfect hai")
 Template: films/ep-20261201 (README.md). Our FLAT look (never crayon). film.js = head.js + face.part.js + body.js (`sh build.sh`).
 Film time vs story time: body.js KF table stretches each shot to fit its voice; SUBS are in film time.

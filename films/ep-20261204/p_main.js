@@ -50,6 +50,15 @@ const COLF = c => c;
 const placeAt = (p, x, z, yaw) => { const g = G(p, x, 0, z); g.rotation.y = yaw; return g; };
 function put(c, x, z, yaw, vis = true, y = 0) { const g = c.root || c.g.parent; g.position.set(x, y, z); g.rotation.y = yaw; c.g.visible = vis; }
 const headW = c => { c.head.updateWorldMatrix(true, false); return V(0, 0, 0).applyMatrix4(c.head.matrixWorld); };
+// ——— LOOK 2 (2 Dec look test, ideas from the claude-animated-shorts study notes): background lens blur on character
+// shots, blinks every 0.5–2.3 s, a dutch roll on scary beats, impact shakes that flip sign every frame and decay over 7 f ———
+const LOOK2 = Q.get('look') === '2';
+const _v = new THREE.Vector3();
+function regionDist(id) { const ms = REGM[id]; if (!ms) return 1e9; let d = 1e9; for (const m of ms) { if (!shown(m)) continue; m.getWorldPosition(_v); d = Math.min(d, _v.distanceTo(cam.position)); } return d; }
+function blinkAt(t, seed) { let t0 = hash(seed * 3.1) * 1.2, n = 0; while (t0 <= t) { if (t < t0 + 4 / 24) return true; t0 += 0.5 + 1.8 * hash(seed * 7.7 + n++); } return false; }
+let _tmpC = null;
+function blurLayer(L, px) { if (!_tmpC) { _tmpC = document.createElement('canvas'); _tmpC.width = W; _tmpC.height = H; } const tg = _tmpC.getContext('2d'); tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, W, H); tg.filter = `blur(${px}px)`; tg.drawImage(L.c, 0, 0); tg.filter = 'none'; const g = L.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.drawImage(_tmpC, 0, 0); g.restore(); }
+function drawSplit(Sh, keep) { const sub = {}; for (const id in Sh) if (keep(+id)) sub[id] = Sh[id]; drawRegions(sub); }
 function build() {
   scene = new THREE.Scene(); MAP = R;
   // Pinky's room at night
@@ -303,17 +312,26 @@ export function frame(comp, t) {
   if (S.track) { const h = headW(C.pinky); pos = [h.x + 0.15, 1.62, h.z - 1.3]; look = [h.x, h.y - 0.08, h.z]; }
   else { pos = S.p[0].map((v, i) => lerp(v, S.p[1][i], e)); look = S.lkC ? headW(C[S.lkC]).toArray().map((v, i) => v + (S.lkOff ? S.lkOff[i] : i === 1 ? -0.05 : 0)) : S.lk[0].map((v, i) => lerp(v, S.lk[1][i], e)); }
   const shk = (t0, d, a) => t > t0 && t < t0 + d ? a * (1 - pr(t, t0, t0 + d)) : 0, sa = shk(T_BANG, 0.4, 0.02) + shk(T_SLAM, 0.5, 0.03) + shk(T_MSG3, 0.4, 0.012);
-  pos = [pos[0] + sa * Math.sin(t * 61), pos[1] + sa * Math.cos(t * 53), pos[2]];
+  if (LOOK2) { const fr = Math.round(t * 24), flip = fr % 2 ? 1 : -1; pos = [pos[0] + sa * 0.9 * flip, pos[1] + sa * 0.6 * flip, pos[2]]; }
+  else pos = [pos[0] + sa * Math.sin(t * 61), pos[1] + sa * Math.cos(t * 53), pos[2]];
   cam.fov = fov; cam.updateProjectionMatrix(); cam.position.set(...pos); cam.lookAt(V(...look));
+  if (LOOK2 && ['D', 'F2', 'H3', 'H4'].includes(S.set)) cam.rotateZ((S.set === 'H3' ? -4.5 : 4) * Math.PI / 180);
   scene.updateMatrixWorld(true);
   const Sh = shapes(snap(N, scene, cam), { minArea: 14 });
   [SC, FACE, FACER].forEach(clearGroup); [GLOW, FX, SUBK, SUBT].forEach(clear);
-  drawRegions(Sh); glows(Sh, 1);
+  const dof = LOOK2 && (S.lkC || ['E4', 'H2', 'H5'].includes(S.set));
+  if (dof) {   // far regions first, blurred; then everything within ~1 m of the focus, sharp
+    const fd = cam.position.distanceTo(V(...look)) + 0.35, px = fov < 38 ? 9 : 7, far = {};
+    for (const id in Sh) far[id] = regionDist(+id) > fd;
+    drawSplit(Sh, id => far[id]); blurLayer(SC.f, px); blurLayer(SC.l, px); drawSplit(Sh, id => !far[id]);
+  } else drawRegions(Sh);
+  glows(Sh, 1);
   for (const ph of [PK_PHONE, DADI_PHONE, TABLE_PHONE]) phoneGlow(ph, 1);
   const Fc = faces(t, S);
   for (const k of ALL) {
     if (!shown(C[k].head)) continue;
-    clearGroup(FT); faceOn(FT, C[k], { ...LOOKS[k], ...Fc[k], exp: Fc[k].exp, t }, 300 + 40 * ALL.indexOf(k)); maskTo(FT, Sh, [HEADN[k]]);
+    let ex = Fc[k].exp; if (LOOK2 && ['open', 'pop', 'half', 'sad', 'teary'].includes(ex.eyes) && blinkAt(t, ALL.indexOf(k) + 1)) ex = { ...ex, eyes: 'closed' };
+    clearGroup(FT); faceOn(FT, C[k], { ...LOOKS[k], ...Fc[k], exp: ex, t }, 300 + 40 * ALL.indexOf(k)); maskTo(FT, Sh, [HEADN[k]]);
     for (const L of ['k', 'f', 'l']) { const g = FACE[L].g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(FT[L].c, 0, 0); g.restore(); }
   }
   { const g = FX.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
