@@ -1,168 +1,146 @@
 
-// ═══════════════════════ शादी का अनजान मेहमान (Ep 16, 3 Dec) — set, timeline, shots ═══════════════════════
-// One video, ~55 s. Creepy hook → horror chase → comedy payoff → last twist + loop.
-
-// ——— extra regions ———
-reg('floorB', '#d8c7a3', { ow: 0, shade: 0 }); reg('ceilF', '#5e1a28', { ow: 0, shade: 0 }); reg('fwall', '#f6e3c6', { ow: 3 });
-reg('chairW', '#f4f2ec', { ow: 3 }); reg('bow', '#c8233a', { ow: 2.5 }); reg('cloth', '#f7f5ef', { ow: 3 }); reg('skirt', '#c8233a', { ow: 3 });
-reg('gift1', '#2f8a7a', { ow: 3 }); reg('gift2', '#e2a23a', { ow: 3 }); reg('gift3', '#7a3e9a', { ow: 3 }); reg('album', '#6d1f2c', { ow: 3.5 }); reg('albumP', '#f3ead2', { ow: 2.5, shade: 0 });
-reg('gSher', '#f1d9a0', { ow: 4 }); reg('gSafa', '#e85a8c', { ow: 4 }); reg('gSafa2', '#f2b632', { ow: 3.5 }); reg('gSkin', '#d6a07c', { ow: 4 }); reg('gHead', '#d6a07c', { ow: 4.5, head: 'groom', shade: 0 }); reg('gHair', '#1a1210', { ow: 4 });
-reg('fKurta', '#3f8a5a', { ow: 4 }); reg('fSkin', '#c48a66', { ow: 4 }); reg('fHead', '#c48a66', { ow: 4.5, head: 'fufa', shade: 0 });
-reg('mLehenga', '#b02a52', { ow: 4 }); reg('mDup', '#e07a5a', { ow: 4 });
-reg('stage', '#f3e2b8', { ow: 3 });
-
-// ——— the pandal hall: x −6..6, z −3..7 ———
-const HX0 = -6, HX1 = 6, HZ0 = -3, HZ1 = 7;
-function wallStrip(p, len, ox, oz, yaw) {   // drapes + marigold swags + fairy lights; local +x along the wall, +z into the hall
-  const g = G(p, ox, 0, oz); g.rotation.y = yaw;
-  for (let x = 0, i = 0; x < len - 0.01; x += 0.5, i++) boxm(g, i % 2 ? 'drapeA' : 'drapeB', x, 0, -(i % 2 ? 0 : 0.06), x + 0.5, 4.2, 0.02 - (i % 2 ? 0 : 0.06));
-  for (let x = 0; x < len - 0.5; x += 1.6) {
-    for (let k = 0; k <= 12; k++) { const u = k / 12, y = 2.5 - 0.32 * Math.sin(u * Math.PI); ball(g, k % 3 === 1 ? 'genda2' : 'genda', x + u * 1.6, y, 0.12, 0.05); }
-    for (let k = 0; k < 6; k++) ball(g, k % 2 ? 'genda2' : 'genda', x, 2.45 - k * 0.11, 0.12, 0.045);
-  }
-  for (let x = 0; x < len; x += 0.25) ball(g, 'fairy', x, 2.75 - 0.08 * Math.sin(x * 2.3), 0.1, 0.018);
-  return g;
-}
-function chair(p, x, z, yaw = 0) {
-  const g = G(p, x, 0, z); g.rotation.y = yaw;
-  boxm(g, 'chairW', -0.22, 0.44, -0.22, 0.22, 0.5, 0.22); boxm(g, 'chairW', -0.22, 0.5, -0.24, 0.22, 1.0, -0.2);
-  for (const [a, b] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]]) boxm(g, 'chairW', a - 0.02, 0, b - 0.02, a + 0.02, 0.44, b + 0.02);
-  boxm(g, 'bow', -0.23, 0.72, -0.25, 0.23, 0.8, -0.19); ball(g, 'bow', 0, 0.76, -0.27, 0.06, 1.4, 0.8, 0.5);
-  return g;
-}
-function chafer(p, x, z) { const g = G(p, x, 0.8, z); cylm(g, 'steel', 0, 0.06, 0, 0.17, 0.15, 0.12, 22); const d = add(M(new THREE.SphereGeometry(0.16, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), 'steel'), 0, 0.12, 0, g); ball(g, 'steel', 0, 0.29, 0, 0.025); return g; }
-function hall(p) {
-  const g = G(p);
-  boxm(g, 'floorB', HX0, -0.06, HZ0, HX1, -0.01, HZ1); boxm(g, 'carpet', -0.8, -0.01, -1.0, 0.8, 0, HZ1);
-  boxm(g, 'ceilF', HX0, 4.2, HZ0, HX1, 4.3, HZ1);
-  wallStrip(g, HX1 - HX0, HX0, HZ0, 0); wallStrip(g, HX1 - HX0, HX1, HZ1, Math.PI);
-  wallStrip(g, HZ1 - HZ0, HX0, HZ1, Math.PI / 2); wallStrip(g, HZ1 - HZ0, HX1, HZ0, -Math.PI / 2);
-  // the photo spot: a flower wall (cream panel + hanging marigold strings) on a low stage
-  boxm(g, 'stage', -2.2, -0.01, -2.95, 2.2, 0.06, -1.1);
-  boxm(g, 'fwall', -1.9, 0.06, -2.94, 1.9, 2.9, -2.86);
-  for (let i = 0; i < 15; i++) { const x = -1.75 + i * 0.25; for (let k = 0; k < 15; k++) ball(g, (i + k) % 3 ? 'genda' : 'genda2', x, 2.8 - k * 0.15, -2.82, 0.055); }
-  for (let i = 0; i < 26; i++) { const a = Math.PI * i / 25; ball(g, i % 2 ? 'genda2' : 'genda', 1.95 * Math.cos(a), 2.9 + 0.5 * Math.sin(a), -2.84, 0.07); }
-  // chairs (rows on the left, a few scattered), the chair by the buffet where the shawl is found
-  for (const [x, z] of [[-4.6, 1.6], [-4.0, 1.6], [-3.4, 1.6], [-4.6, 2.5], [-4.0, 2.5], [-3.4, 2.5], [-2.2, 3.4], [3.6, 2.2], [4.2, 2.4], [0.9, 5.3], [3.1, 4.7]]) chair(g, x, z, 0);
-  chair(g, 2.4, 5.0, Math.PI);
-  // the buffet along the front wall
-  boxm(g, 'skirt', 1.4, 0, 6.0, 4.8, 0.74, 6.62); boxm(g, 'cloth', 1.35, 0.74, 5.95, 4.85, 0.8, 6.67);
-  for (const x of [1.8, 2.5, 3.2, 3.9, 4.5]) chafer(g, x, 6.3);
-  // the gift table (left), the old family album lies on it
-  boxm(g, 'skirt', -5.2, 0, -0.75, -3.8, 0.74, -0.15); boxm(g, 'cloth', -5.25, 0.74, -0.8, -3.75, 0.8, -0.1);
-  boxm(g, 'gift1', -5.1, 0.8, -0.65, -4.8, 1.05, -0.35); boxm(g, 'gift2', -4.75, 0.8, -0.7, -4.5, 1.15, -0.45); boxm(g, 'gift3', -4.95, 1.05, -0.6, -4.85, 1.2, -0.4);
-  return g;
-}
-const shawlOnChair = p => { const g = G(p, 2.4, 0, 5.0); g.rotation.y = Math.PI; boxm(g, 'uShawl', -0.24, 0.5, -0.24, 0.24, 0.56, 0.12); const b = boxm(g, 'uShawl', -0.25, 0.56, -0.26, 0.25, 1.02, -0.18); boxm(g, 'uShawlB', -0.25, 0.44, 0.08, 0.25, 0.56, 0.13); boxm(g, 'uShawlB', -0.26, 0.98, -0.27, 0.26, 1.03, -0.17); return g; };
-function albumProp(p) {   // an open album: two thick maroon covers, cream pages
-  const g = G(p); const L = G(g); L.rotation.z = 0.12; boxm(L, 'album', -0.32, 0, -0.12, 0, 0.025, 0.12); boxm(L, 'albumP', -0.3, 0.025, -0.11, -0.01, 0.035, 0.11);
-  const Rt = G(g); Rt.rotation.z = -0.12; boxm(Rt, 'album', 0, 0, -0.12, 0.32, 0.025, 0.12); boxm(Rt, 'albumP', 0.01, 0.025, -0.11, 0.3, 0.035, 0.11);
-  return g;
-}
+// ═══════════════════════ दादाजी typing… (Ep 17, 4 Dec) — sets, timeline, shots ═══════════════════════
+// One video, ~58 s. Hook (a dead grandfather typing in the family group) → the terrace door → breakfast gag →
+// twist 1: it is Dadi on his old phone → why → twist 2: Dadi asleep, hands under the quilt, the phone types again → loop.
 
 // ——— poses (person rig) ———
 function poseP(c, mode, t) {
-  const walk = mode === 'walk', ph = t * Math.PI * 2 * 1.5;
-  c.hips.position.y = 0.92 + (walk ? 0.02 * Math.abs(Math.sin(ph)) : mode === 'scared' ? -0.02 + 0.008 * Math.sin(t * 10) : 0);
-  c.tor.rotation.x = (c.baseLean || 0) + (mode === 'scared' ? 0.06 + 0.025 * Math.sin(t * 10) : mode === 'laugh' ? -0.12 + 0.04 * Math.sin(t * 14) : 0.04);
+  const walk = mode === 'walk' || mode === 'tiptoe', sit = mode.startsWith('sit'), ph = t * Math.PI * 2 * (mode === 'tiptoe' ? 1.0 : 1.5);
+  c.hips.position.y = sit ? 0.47 : 0.92 + (walk ? 0.02 * Math.abs(Math.sin(ph)) : mode === 'scared' ? -0.02 + 0.008 * Math.sin(t * 10) : 0);
+  c.tor.rotation.x = (c.baseLean || 0) + (sit ? 0.1 : mode === 'tiptoe' ? 0.18 : mode === 'scared' ? 0.06 + 0.025 * Math.sin(t * 10) : 0.04);
   for (const s of [-1, 1]) {
     const a = Math.sin(ph + (s > 0 ? 0 : Math.PI)), L = c.legs[s], A = c.arms[s];
-    if (walk) { L.hj.rotation.x = -0.42 * a; L.kj.rotation.x = 0.08 + 0.5 * Math.max(0, -a); } else { L.hj.rotation.x = s > 0 ? -0.05 : 0.04; L.kj.rotation.x = 0.04; }
+    if (sit) { L.hj.rotation.x = -1.5; L.kj.rotation.x = 1.45; }
+    else if (walk) { L.hj.rotation.x = -(mode === 'tiptoe' ? 0.28 : 0.42) * a; L.kj.rotation.x = 0.08 + 0.5 * Math.max(0, -a); }
+    else { L.hj.rotation.x = s > 0 ? -0.05 : 0.04; L.kj.rotation.x = 0.04; }
     if (mode === 'scared') { A.sj.rotation.set(-0.35, 0, s * 0.3); A.ej.rotation.set(-1.75, 0, 0); }
-    else if (mode === 'hold') { A.sj.rotation.set(-0.75, 0, s * 0.05); A.ej.rotation.set(-0.75, 0, 0); }
-    else if (mode === 'thali') { A.sj.rotation.set(-0.55, 0, s * 0.05); A.ej.rotation.set(-0.95, 0, 0); }
-    else if (mode === 'point' && s > 0) { A.sj.rotation.set(-1.35, 0, 0.2); A.ej.rotation.set(-0.15, 0, 0); }
-    else if (mode === 'point' && s < 0) { A.sj.rotation.set(0.1, 0, -0.55); A.ej.rotation.set(-0.3, 0, 1.7); }
-    else if (mode === 'hips') { A.sj.rotation.set(0.1, 0, s * 0.55); A.ej.rotation.set(-0.3, 0, -s * 1.7); }
-    else if (mode === 'shrug') { A.sj.rotation.set(-0.2, 0, s * 0.7); A.ej.rotation.set(-1.2, s * 0.6, 0); }
-    else if (mode === 'camera') { A.sj.rotation.set(-0.9, 0, s * 0.45); A.ej.rotation.set(-1.6, s * 0.5, 0); }
-    else if (mode === 'laugh') { A.sj.rotation.set(s > 0 ? -1.1 : 0.1, 0, s > 0 ? 0.25 : -0.4); A.ej.rotation.set(s > 0 ? -0.3 : -1.6, 0, 0); }
-    else if (mode === 'give' && s > 0) { A.sj.rotation.set(-1.05, 0, 0.05); A.ej.rotation.set(-0.35, 0, 0); }
-    else if (mode === 'give' && s < 0) { A.sj.rotation.set(-0.55, 0, -0.05); A.ej.rotation.set(-0.95, 0, 0); }
+    else if (mode.endsWith('phone') && s > 0) { A.sj.rotation.set(-0.75, 0, 0.1); A.ej.rotation.set(-1.35, 0.3, 0); }
+    else if (mode === 'push') { A.sj.rotation.set(-1.45, 0, s * 0.12); A.ej.rotation.set(-0.15, 0, 0); }
+    else if (mode === 'tiptoe') { A.sj.rotation.set(-0.5, 0, s * 0.2); A.ej.rotation.set(-1.2, 0, 0); }
+    else if (mode === 'sithug') { A.sj.rotation.set(-1.2, s * 0.3, s * -0.15); A.ej.rotation.set(-0.9, s * 0.6, 0); }
+    else if (mode === 'sitbang' && s > 0) { const u = clamp((t - (c.bangT || 0)) / 0.25); A.sj.rotation.set(-1.1 + 0.6 * (u < 1 ? Math.sin(u * Math.PI) : 0), 0, 0.2); A.ej.rotation.set(-0.6, 0, 0); }
+    else if (mode === 'place' && s > 0) { A.sj.rotation.set(-0.85, 0, 0.25); A.ej.rotation.set(-0.5, 0, 0); }
+    else if (sit) { A.sj.rotation.set(-0.35, 0, s * 0.1); A.ej.rotation.set(-1.0, 0, 0); }
     else { A.sj.rotation.set(walk ? 0.3 * a : 0.04, 0, s * 0.12); A.ej.rotation.set(-0.2, 0, 0); }
   }
+  c.head.rotation.x = sit ? 0.18 : mode === 'tiptoe' ? 0.05 : -0.04;
 }
 
-// ——— build the world ———
-let N, scene, cam, HALL, SHAWL, ALBUM, THALI, SEPIA = 0, C = {};
-const COLF = c => { if (!SEPIA) return c; const [r, g, b] = hex(c); const s = [0.393 * r + 0.769 * g + 0.189 * b, 0.349 * r + 0.686 * g + 0.168 * b, 0.272 * r + 0.534 * g + 0.131 * b].map(v => Math.min(255, v)); const k = SEPIA > 1 ? 0.1 : 0.25; return '#' + [r, g, b].map((v, i) => Math.round(v * k + s[i] * (1 - k) * (SEPIA > 1 ? 0.85 : 0.92)).toString(16).padStart(2, '0')).join(''); };
+// ——— extra regions ———
+reg('rWall', '#3e4a6e', { ow: 0, shade: 0 }); reg('rWallD', '#efe0c4', { ow: 0, shade: 0 }); reg('rFloor', '#2c3248', { ow: 0, shade: 0 }); reg('rFloorD', '#d6c8ae', { ow: 0, shade: 0 });
+reg('bedW', '#7a5236', { ow: 3 }); reg('quilt', '#c2456a', { ow: 3.5 }); reg('quiltD', '#e0a33e', { ow: 3.5 }); reg('pillow', '#f4efe4', { ow: 3 }); reg('night', '#162244', { ow: 3, shade: 0 }); reg('moon', '#fff4c8', { ow: 0, shade: 0, glow: 1 });
+reg('concrete', '#8d8c88', { ow: 0, shade: 0 }); reg('parapet', '#b9b3a6', { ow: 3 }); reg('mumty', '#c9c0ad', { ow: 3 }); reg('doorG', '#3f6b8f', { ow: 3.5 }); reg('tankB', '#23252b', { ow: 3 }); reg('sky', '#0c1430', { ow: 0, shade: 0 });
+reg('bldg', '#1b2440', { ow: 0, shade: 0 }); reg('winL', '#ffd88a', { ow: 0, shade: 0, glow: 1 }); reg('rope', '#d8d4c8', { ow: 1.5 }); reg('cloth1', '#e25a5a', { ow: 2.5 }); reg('cloth2', '#5ab0e2', { ow: 2.5 }); reg('pole2', '#55585f', { ow: 3 });
+reg('table', '#9b6a42', { ow: 3 }); reg('plate', '#f4f1e8', { ow: 2.5 }); reg('paratha', '#e2b064', { ow: 2.5 }); reg('counter', '#c9bfae', { ow: 3 }); reg('chakla', '#d9b98a', { ow: 2.5 }); reg('belan', '#b5864e', { ow: 2.5 });
+reg('frameW', '#6b3f22', { ow: 3 }); reg('photoBg', '#e8dcc0', { ow: 0, shade: 0 }); reg('lampOn', '#ffe1a0', { ow: 0, shade: 0, glow: 1 }); reg('doorW', '#8a5a34', { ow: 3.5 });
+
+// ——— sets: Pinky's room (x≈0), terrace (x≈20), dining room (x≈40), corridor + Dadi's room (x≈60) ———
+function room(p, x0, x1, z0, z1, wall, floor, h = 3.0) {
+  const g = G(p); boxm(g, floor, x0, -0.05, z0, x1, 0, z1);
+  boxm(g, wall, x0, 0, z0 - 0.05, x1, h, z0); boxm(g, wall, x0 - 0.05, 0, z0, x0, h, z1); boxm(g, wall, x1, 0, z0, x1 + 0.05, h, z1); boxm(g, wall, x0, 0, z1, x1, h, z1 + 0.05);
+  return g;
+}
+function bed(p, x, z, len = 1.9, w = 1.1, q = 'quilt') {
+  const g = G(p, x, 0, z); boxm(g, 'bedW', -w / 2, 0, -len / 2, w / 2, 0.42, len / 2); boxm(g, 'bedW', -w / 2, 0, -len / 2 - 0.06, w / 2, 0.95, -len / 2);
+  boxm(g, q, -w / 2 - 0.03, 0.42, -len / 2 + 0.35, w / 2 + 0.03, 0.58, len / 2 + 0.03); ball(g, 'pillow', 0, 0.5, -len / 2 + 0.2, 0.2, 2.0, 0.45, 0.9);
+  return g;
+}
+let N, scene, cam, SEPIA = 0, C = {}, TERR_DOOR, DADI_PHONE, TABLE_PHONE, PK_PHONE, PHOTO;
+const COLF = c => c;
 const placeAt = (p, x, z, yaw) => { const g = G(p, x, 0, z); g.rotation.y = yaw; return g; };
+function put(c, x, z, yaw, vis = true, y = 0) { const g = c.root || c.g.parent; g.position.set(x, y, z); g.rotation.y = yaw; c.g.visible = vis; }
+const headW = c => { c.head.updateWorldMatrix(true, false); return V(0, 0, 0).applyMatrix4(c.head.matrixWorld); };
 function build() {
   scene = new THREE.Scene(); MAP = R;
-  HALL = hall(scene); SHAWL = shawlOnChair(scene);
-  const P_RK = { shirt: 'rkKurta', trou: 'rkPaj', skin: 'rkSkin', head: 'rkHead', hair: 'rkHair', trim: 'rkTrim', shoe: 'jutti' };
-  const P_U = { shirt: 'uKurta', trou: 'uKurta', skin: 'uSkin', head: 'uHead', hair: 'uHair', shawl: 'uShawl', shawlB: 'uShawlB', shoe: 'chappal' };
-  const P_P = { shirt: 'pKurta', trou: 'pKurta', skin: 'pSkin', head: 'pHead', hair: 'pHair', grey: 'pGrey', jacket: 'pJacket', shoe: 'jutti' };
-  const P_PY = { ...P_P, grey: 0 };
-  const P_BT = { shirt: 'btShirt', trou: 'btTrou', skin: 'btSkin', head: 'btHead', hair: 'btHair', vest: 'btVest', shoe: 'shoe' };
-  const P_G = { shirt: 'gSher', trou: 'gSher', skin: 'gSkin', head: 'gHead', hair: 'gHair', trim: 'gold', shoe: 'jutti', safa: 'gSafa', safa2: 'gSafa2' };
-  const P_F = { shirt: 'fKurta', trou: 'rkPaj', skin: 'fSkin', head: 'fHead', hair: 'gHair', shoe: 'jutti', safa: 'gSafa', safa2: 'gSafa2' };
-  const P_D = { shirt: 'uKurta', trou: 'uKurta', skin: 'gSkin', head: 'gHead', hair: 'gHair', jacket: 'pJacket', shoe: 'jutti' };
-  C.rinku = person(scene, P_RK, { kurta: 1, hair: 'quiff', stole: 'rkTrim', thin: 1, hs: [0.95, 1.05, 0.95] });
-  C.uncle = person(scene, P_U, { kurta: 1, shawl: 1, hair: 'old', thin: 1, hs: [0.92, 1.1, 0.95] }); C.uncle.baseLean = 0.12;
-  C.papa = person(scene, P_P, { kurta: 1, jacket: 1, belly: 1, wide: 1, safa: 1, hair: 'side', hs: [1.08, 0.97, 1.0], jaw: 1 });
-  C.bunty = person(scene, P_BT, { hair: 'cap', vest: 1, cam: 1 });
-  C.groom = person(scene, P_G, { kurta: 1, safa: 1, hair: 'side' });
-  C.fufa = person(scene, P_F, { kurta: 1, safa: 1, belly: 1, hair: 'side', jaw: 1 });
-  C.ypapa = person(scene, P_PY, { kurta: 1, jacket: 1, safa: 1, hair: 'side', jaw: 1 });
-  C.dada = person(scene, P_D, { kurta: 1, jacket: 1, hair: 'side', thin: 1 });
-  C.bua = woman(placeAt(scene, 0, 0, 0), { saree: 'bSaree', pallu: 'bPallu', skin: 'bwSkin', head: 'bwHead', hair: 'bwHair' }, { bun: 1, necklace: 1, bangles: 1, jhumka: 1, purse: 1, wide: 1, hs: [1.08, 1.0, 1.0] });
-  C.pooja = woman(placeAt(scene, 0, 0, 0), { saree: 'pjLehenga', pallu: 'pjDupatta', skin: 'pjSkin', head: 'pjHead', hair: 'pjHair' }, { hood: 1, flare: 1, necklace: 1, bangles: 1, jhumka: 1 });
-  C.ymummy = woman(placeAt(scene, 0, 0, 0), { saree: 'mLehenga', pallu: 'mDup', skin: 'pjSkin', head: 'pjHead', hair: 'pjHair' }, { hood: 1, flare: 1, necklace: 1, bangles: 1 });
-  C.dadi = woman(placeAt(scene, 0, 0, 0), { saree: 'bSaree', pallu: 'bPallu', skin: 'pjSkin', head: 'pjHead', hair: 'pjHair' }, { hood: 1, necklace: 1, bangles: 1 });
-  THALI = thali(G(C.uncle.root, 0, 1.0, 0.36));
-  ALBUM = albumProp(G(C.rinku.root, 0, 1.02, 0.42)); ALBUM.parent.rotation.x = -0.5;
+  // Pinky's room at night
+  room(scene, -2.2, 2.2, -2.2, 2.6, 'rWall', 'rFloor');
+  bed(scene, -1.1, -1.0, 1.9, 1.1); boxm(scene, 'bedW', 0.2, 0, -2.0, 0.65, 0.55, -1.55); ball(scene, 'lampOn', 0.42, 0.75, -1.78, 0.09, 1, 1.2, 1);
+  boxm(scene, 'frameW', -2.2, 1.2, -0.6, -2.15, 2.3, 0.6); boxm(scene, 'night', -2.15, 1.27, -0.53, -2.14, 2.23, 0.53); ball(scene, 'moon', -2.13, 2.0, 0.25, 0.09);
+  // the terrace (open sky, parapet, the stair-room door, a black water tank, a clothesline)
+  const T = G(scene, 20, 0, 0);
+  add(M(new THREE.BoxGeometry(60, 30, 60), 'sky', 0), 0, 8, 0, T).material.side = THREE.BackSide;
+  boxm(T, 'concrete', -4, -0.05, -3.5, 4, 0, 4);
+  for (const [a, b, c2, d] of [[-4, -3.5, 4, -3.35], [-4, 3.85, 4, 4], [-4, -3.5, -3.85, 4], [3.85, -3.5, 4, 4]]) boxm(T, 'parapet', a, 0, b, c2, 1.0, d);
+  boxm(T, 'mumty', -1.6, 0, -3.35, 1.6, 2.6, -2.0);
+  TERR_DOOR = G(T, -0.45, 0, -1.98); boxm(TERR_DOOR, 'doorG', 0, 0, -0.03, 0.9, 2.05, 0.03); ball(TERR_DOOR, 'gold', 0.8, 1.0, 0.05, 0.025);
+  boxm(T, 'night', -0.45, 0, -2.0, 0.45, 2.05, -1.99);
+  cylm(T, 'tankB', 2.7, 2.0, -2.6, 0.55, 0.55, 1.1, 24); boxm(T, 'parapet', 2.1, 0, -3.2, 3.3, 1.45, -2.0);
+  for (const x of [-3.2, 3.2]) cylm(T, 'pole2', x, 1.0, 1.4, 0.025, 0.025, 2.0, 8);
+  cylm(T, 'rope', 0, 1.95, 1.4, 0.006, 0.006, 6.4, 6).rotation.z = Math.PI / 2;
+  boxm(T, 'cloth1', -1.6, 1.4, 1.38, -1.0, 1.95, 1.42); boxm(T, 'cloth2', 0.4, 1.5, 1.38, 1.0, 1.95, 1.42);
+  for (let i = 0; i < 12; i++) { const x = -18 + i * 3.2, h = 3 + hash(i * 7) * 7, z = -16 - hash(i) * 6; boxm(T, 'bldg', x, -6, z, x + 2.6, h, z + 2);
+    for (let k = 0; k < 4; k++) if (hash(i * 13 + k) > 0.45) boxm(T, 'winL', x + 0.4 + (k % 2) * 1.2, h - 1.5 - Math.floor(k / 2) * 1.6, z + 2.0, x + 0.9 + (k % 2) * 1.2, h - 0.9 - Math.floor(k / 2) * 1.6, z + 2.05); }
+  ball(T, 'moon', 6, 9, -20, 0.9);
+  // dining room (morning)
+  room(scene, 37.5, 44.5, -2.2, 3.0, 'rWallD', 'rFloorD');
+  boxm(scene, 'table', 39.0, 0.7, -0.5, 41.0, 0.76, 0.5); for (const [x, z] of [[39.1, -0.4], [40.9, -0.4], [39.1, 0.4], [40.9, 0.4]]) boxm(scene, 'table', x - 0.04, 0, z - 0.04, x + 0.04, 0.7, z + 0.04);
+  for (const [x, z] of [[39.5, 0], [40.5, -0.15], [40.2, 0.25]]) { cylm(scene, 'plate', x, 0.775, z, 0.12, 0.11, 0.015, 20); cylm(scene, 'paratha', x, 0.79, z, 0.09, 0.09, 0.01, 18); }
+  boxm(scene, 'counter', 42.3, 0, -2.15, 44.4, 0.85, -1.4); cylm(scene, 'chakla', 43.3, 0.87, -1.75, 0.15, 0.14, 0.03, 22); const bl = cylm(scene, 'belan', 43.3, 0.92, -1.72, 0.018, 0.018, 0.32, 10); bl.rotation.z = Math.PI / 2;
+  boxm(scene, 'frameW', 38.8, 1.5, -2.15, 39.8, 2.4, -2.1); boxm(scene, 'night', 38.9, 1.6, -2.1, 39.7, 2.3, -2.09);
+  // corridor + Dadi's room (night); Dadaji's garlanded photo above her bed
+  room(scene, 57.0, 63.0, -2.2, 2.6, 'rWall', 'rFloor');
+  boxm(scene, 'rWall', 57.0, 0, 0.6, 59.5, 3.0, 0.65); boxm(scene, 'rWall', 60.5, 0, 0.6, 63.0, 3.0, 0.65); boxm(scene, 'doorW', 59.5, 2.1, 0.6, 60.5, 3.0, 0.65);
+  bed(scene, 60.0, -1.1, 1.9, 1.3, 'quiltD'); boxm(scene, 'bedW', 61.0, 0, -2.0, 61.5, 0.55, -1.5);
+  PHOTO = G(scene, 60.0, 1.55, -2.17);
+  boxm(PHOTO, 'frameW', -0.34, 0, 0, 0.34, 0.06, 0.06); boxm(PHOTO, 'frameW', -0.34, 0.8, 0, 0.34, 0.86, 0.06); boxm(PHOTO, 'frameW', -0.34, 0, 0, -0.28, 0.86, 0.06); boxm(PHOTO, 'frameW', 0.28, 0, 0, 0.34, 0.86, 0.06);
+  boxm(PHOTO, 'photoBg', -0.28, 0.06, -0.03, 0.28, 0.8, -0.02); boxm(PHOTO, 'rWall', -0.4, -0.9, 0.0, 0.4, 0.0, 0.12);
+  for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; ball(PHOTO, i % 2 ? 'genda2' : 'genda', 0.36 * Math.cos(a), 0.86 - 0.71 * Math.sin(a), 0.1, 0.032); }
+  // the cast
+  const P_PK = { shirt: 'pkHood', trou: 'pkPaj', skin: 'pkSkin', head: 'pkHead', hair: 'pkHair', scrunch: 'pkScr', pocket: 'pkPocket', cord: 'pkScr', shoe: 'chappal' };
+  const P_PP = { shirt: 'ppShirt', trou: 'ppTrou', skin: 'ppSkin', head: 'ppHead', hair: 'ppHair', vest: 'ppVest', shoe: 'shoe' };
+  const P_DD = { shirt: 'ddKurta', trou: 'ddKurta', skin: 'ddSkin', head: 'ddHead', hair: 'ddHair', shoe: 'chappal' };
+  C.pinky = person(scene, P_PK, { hair: 'pony', hood: 1, thin: 1, hs: [0.95, 1.03, 0.95] });
+  C.papa = person(scene, P_PP, { vest: 1, pockets: false, belly: 1, wide: 1, hair: 'old', jaw: 1, hs: [1.05, 1.0, 1.0] });
+  C.dadaji = person(PHOTO, P_DD, { kurta: 1, stole: 'ddMuff', hair: 'side', wide: 1, jaw: 1, hs: [1.05, 1.02, 1.0] });
+  C.dadaji.root.scale.setScalar(0.42); C.dadaji.root.position.set(0, -0.15, 0.0); poseP(C.dadaji, 'stand', 0);
+  C.dadi = woman(placeAt(scene, 0, 0, 0), { saree: 'dSaree', pallu: 'dSaree', skin: 'dSkin', head: 'dHead', hair: 'dHair', cardi: 'dCardi', cardiB: 'dCardiB' }, { bun: 1, cardigan: 1, bangles: 1, hs: [1.02, 0.98, 1.0] });
+  C.mummy = woman(placeAt(scene, 0, 0, 0), { saree: 'mmSuit', pallu: 'mmDup', skin: 'mmSkin', head: 'mmHead', hair: 'mmHair' }, { bun: 1, necklace: 1, bangles: 1, jhumka: 1 });
+  C.bua = woman(placeAt(scene, 0, 0, 0), { saree: 'buSaree', pallu: 'buPallu', skin: 'buSkin', head: 'buHead', hair: 'buHair' }, { bun: 1, necklace: 1, bangles: 1, jhumka: 1, wide: 1, hs: [1.1, 0.98, 1.0] });
+  C.cup = G(C.mummy.g, 0, 1.13, 0.27); cylm(C.cup, 'cup', 0, 0, 0, 0.035, 0.03, 0.07, 16);
+  C.buaPhone = phoneProp(G(C.bua.head, 0.13, -0.02, 0.02)); C.buaPhone.rotation.set(0, 1.2, 0.3);
+  DADI_PHONE = phoneProp(G(C.dadi.g, 0, 1.13, 0.27)); DADI_PHONE.rotation.set(-0.9, 0, 0);
+  PK_PHONE = phoneProp(C.pinky.arms[1].hg); PK_PHONE.position.set(0, -0.06, 0.03); PK_PHONE.rotation.set(-1.3, 0, 0);
+  TABLE_PHONE = phoneProp(G(scene, 61.25, 0.56, -1.75)); TABLE_PHONE.rotation.set(-Math.PI / 2, 0, 0.3);
   cam = new THREE.PerspectiveCamera(46, RW / RH, 0.03, 200);
   N = makeNPR();
 }
-// put a character: rigs (person) move their root, women move their placing group
-function put(c, x, z, yaw, vis = true) { const g = c.root || c.g.parent; g.position.set(x, 0, z); g.rotation.y = yaw; c.g.visible = vis; }
-const headW = c => { c.head.updateWorldMatrix(true, false); return V(0, 0, 0).applyMatrix4(c.head.matrixWorld); };
 
 // ═══════════════════════ timeline (film time) ═══════════════════════
-// N narrator (Sulafat) · R Rinku · B Bua · F Fufa ji (groom's side) · U Uncle · P Papa
+// N narrator (Sulafat) · K Pinky (Leda) · A Papa (Orus) · M Mummy (Despina) · B Bua (Aoede) · D Dadi (Vindemiatrix)
 export const SUBS = [
-  { t0: 0.15, t1: 2.3, text: 'हर फ़ोटो में ये आदमी है…', who: 'N', vo: 'n1', vt: 0.15, d: 2.15 },
-  { t0: 2.35, t1: 3.4, text: '…पर ये है कौन?', who: 'R', vo: 'r1', vt: 2.35, d: 0.95 },
-  { t0: 5.0, t1: 10.7, text: 'हल्दी में, मेहंदी में, जयमाला में… और नाम किसी को नहीं पता।', scr: 'हल्दी में, मेहंदी में, जयमाला में…|नाम किसी को नहीं पता।', who: 'N', vo: 'n2', vt: 5.0, d: 5.67 },
-  { t0: 10.9, t1: 13.1, text: 'बुआ, वो शॉल वाले अंकल कौन हैं?', who: 'R', vo: 'r2', vt: 10.9, d: 2.16 },
-  { t0: 13.15, t1: 14.75, text: 'लड़के वालों का होगा।', who: 'B', vo: 'b1', vt: 13.15, d: 1.55 },
-  { t0: 14.9, t1: 16.5, text: 'लड़की वालों का होगा!', who: 'F', vo: 'f1', vt: 14.9, d: 1.54 },
-  { t0: 22.3, t1: 24.85, text: 'ये… तीस साल पहले भी यहीं था?!', who: 'R', vo: 'r3', vt: 22.3, d: 2.48 },
-  { t0: 35.7, t1: 39.5, text: 'बेटा… पनीर बहुत अच्छा बना है।', who: 'U', vo: 'u1', vt: 35.7, d: 3.74 },
-  { t0: 39.8, t1: 43.7, text: 'अरे! ये तो मेरी शादी में भी खाना खा के गए थे!', scr: 'अरे! ये तो मेरी शादी में भी|खाना खा के गए थे!', who: 'P', vo: 'p1', vt: 39.8, d: 3.87 },
-  { t0: 43.9, t1: 46.0, text: 'पर आप तीस साल में बदले क्यों नहीं?', who: 'R', vo: 'r4', vt: 43.9, d: 2.06 },
-  { t0: 46.3, t1: 50.9, text: 'शादी का खाना, बेटा… जवान रखता है।', who: 'U', vo: 'u2', vt: 46.3, d: 4.51 },
-  { t0: 51.4, t1: 56.3, text: 'कुछ मेहमान बुलाए नहीं जाते… बस आ जाते हैं।', scr: 'कुछ मेहमान बुलाए नहीं जाते…|बस आ जाते हैं।', who: 'N', vo: 'n3', vt: 51.4, d: 4.81 },
-  { t0: 56.5, t1: 60.5, text: 'अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!', scr: '', who: 'N', vo: 'n4', vt: 56.5, d: 3.71 },
+  { t0: 0.15, t1: 5.4, text: 'दादाजी को गए 2 साल हो गए… तो फ़ैमिली ग्रुप पर वो ‘typing…’ क्यों दिख रहे हैं?', scr: 'दादाजी को गए 2 साल हो गए…|तो ग्रुप पर वो ‘typing…’ क्यों?', who: 'N', vo: 'n1', vt: 0.15, d: 5.16 },
+  { t0: 6.2, t1: 8.9, text: 'छत का दरवाज़ा… खुला है?', who: 'K', vo: 'k1', vt: 6.2, d: 2.55 },
+  { t0: 15.6, t1: 18.3, text: 'जिसने भी ये मज़ाक किया है… सच बता दो!', who: 'A', vo: 'a1', vt: 15.6, d: 2.56 },
+  { t0: 18.7, t1: 19.7, text: 'हे भगवान…', who: 'M', vo: 'm1', vt: 18.7, d: 0.76 },
+  { t0: 20.0, t1: 21.9, text: 'पंडित जी! भूत ग्रुप में आ गया!', who: 'B', vo: 'b1', vt: 20.0, d: 1.79 },
+  { t0: 29.2, t1: 34.0, text: 'इनकी आवाज़ तो नहीं है… पर इनका नंबर तो है।', who: 'D', vo: 'd1', vt: 29.2, d: 4.69 },
+  { t0: 34.3, t1: 40.5, text: 'वो रोज़ रात छत का दरवाज़ा देखते थे… अब मैं देख लेती हूँ।', scr: 'वो रोज़ रात छत का दरवाज़ा देखते थे…|अब मैं देख लेती हूँ।', who: 'D', vo: 'd2', vt: 34.3, d: 6.04 },
+  { t0: 51.4, t1: 54.0, text: 'कुछ लोग ग्रुप से ‘left’ नहीं होते…', who: 'N', vo: 'n2', vt: 51.4, d: 2.36 },
+  { t0: 54.2, t1: 58.0, text: 'अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!', scr: '', who: 'N', vo: 'n3', vt: 54.2, d: 3.55 },
 ];
-export const DUR = 60.5;
-const PHD = 2.0, T_TITLE = 3.4, T_PH = 4.9, T_D = 10.8, T_E = 14.8, T_F = 16.6, T_96 = 18.2, T_Z96 = 19.2, T_STING1 = 19.8, T_C96 = 20.4, T_F3 = 22.2, T_G = 25.0, T_VANISH = 27.2, T_G2 = 27.6, T_DARK = 29.0, T_G3 = 30.0, T_G4 = 32.2, T_BEHIND = 33.8, T_STING2 = 34.4,
-  T_H = 35.4, T_H2 = 39.6, T_H3 = 43.8, T_H4 = 46.1, T_WINK1 = 50.3, T_71 = 51.2, T_Z71 = 52.6, T_C71 = 53.6, T_LOOP = 54.6, END = 56.4;
+export const DUR = 58.0;
+const T_B = 5.4, T_MSG1 = 5.5, T_C = 9.0, T_SHUT = 11.8, T_D = 13.0, T_MSG2 = 13.4, T_E = 15.4, T_BANG = 15.5, T_E2 = 18.4, T_E3 = 19.8, T_E4 = 22.0, T_F = 24.0, T_F2 = 26.4, T_F3 = 29.0, T_G = 34.0, T_HUG = 39.8,
+  T_H = 41.0, T_H2 = 44.0, T_LIT = 44.3, T_MSG3 = 45.8, T_H3 = 47.5, T_H4 = 49.3, T_SLAM = 49.6, T_PH = 50.2, T_LOOP = 51.2, END = 54.0;
 const talk = (t, ids) => SUBS.some(S => ids.includes(S.vo) && t > S.vt && t < S.vt + S.d - 0.1) && BOIL.step % 3 !== 0;
-const PHC = [0.05, 1.32, 1.7];   // the photographer's camera position for the stage photos
-// shots: set name, camera p0→p1, look l0→l1 (or lkC: look at a character's head), fov0→fov1, flags
 const SH = [
-  { t: [0, T_TITLE], set: 'A', p: [PHC, PHC], lk: [[0.05, 1.3, -1.6], [0.05, 1.3, -1.6]], zoomU: [1.0, 2.8], fov: [44, 13], screen: 1 },
-  { t: [T_TITLE, T_PH], set: 'B', p: [[-0.05, 1.5, 0.15], [-0.05, 1.5, 0.3]], lk: [[0.05, 1.45, 1.75], [0.05, 1.45, 1.75]], fov: [46, 44] },
-  { t: [T_PH, T_PH + PHD], set: 'C1', tint: 'haldi', p: [PHC, PHC], lk: [[0.0, 1.25, -1.6], [0.0, 1.25, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
-  { t: [T_PH + PHD, T_PH + 2 * PHD], set: 'C2', tint: 'mehndi', p: [PHC, PHC], lk: [[0.0, 1.25, -1.6], [0.0, 1.25, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
-  { t: [T_PH + 2 * PHD, T_D], set: 'C3', p: [PHC, PHC], lk: [[0.0, 1.35, -1.6], [0.0, 1.35, -1.6]], fov: [42, 38], screen: 1, circ: 1 },
-  { t: [T_D, T_E], set: 'D', p: [[-2.85, 1.45, 4.4], [-2.85, 1.42, 4.15]], lk: [[-2.85, 1.35, 2.0], [-2.85, 1.35, 2.0]], fov: [44, 42] },
-  { t: [T_E, T_F], set: 'E', p: [[2.25, 1.55, 2.35], [2.25, 1.55, 2.2]], lk: [[2.2, 1.45, 1.0], [2.2, 1.48, 1.0]], fov: [42, 40] },
-  { t: [T_F, T_96], set: 'F1', p: [[-4.3, 1.65, 2.1], [-4.32, 1.6, 1.85]], lk: [[-4.4, 1.3, 0.3], [-4.4, 1.25, 0.3]], fov: [44, 42] },
-  { t: [T_96, T_F3], set: 'F2', sepia: 1, photo: '96', p: [PHC, PHC], lk: [[0.2, 1.35, -1.7], [0.2, 1.35, -1.7]], zoomU: [0.0, 1.0, T_Z96, T_Z96 + 1.4], fov: [40, 18], circ: 1 },
-  { t: [T_F3, T_G], set: 'F3', p: [[-4.38, 1.64, 1.25], [-4.38, 1.64, 1.1]], lkC: 'rinku', fov: [42, 36] },
-  { t: [T_G, T_G2], set: 'G1', p: [[1.9, 1.75, 0.0], [1.95, 1.75, 2.2]], lk: [[2.2, 1.3, 4.6], [2.8, 1.3, 5.8]], fov: [48, 48] },
-  { t: [T_G2, T_G3], set: 'G2', track: 1, fov: [44, 42] },
-  { t: [T_G3, T_G4], set: 'G3', p: [[1.75, 1.05, 3.2], [1.85, 1.0, 3.5]], lk: [[2.4, 0.7, 5.0], [2.4, 0.7, 5.0]], fov: [42, 38], dark: 1 },
-  { t: [T_G4, T_H], set: 'G4', p: [[1.6, 1.64, 5.05], [1.62, 1.64, 4.85]], lk: [[1.64, 1.52, 3.75], [1.64, 1.52, 3.75]], fov: [46, 42], dark: 1 },
-  { t: [T_H, T_H2], set: 'H1', p: [[2.05, 1.62, 4.7], [2.0, 1.62, 4.6]], lkC: 'uncle', fov: [38, 34] },
-  { t: [T_H2, T_H3], set: 'H2', p: [[3.1, 1.55, 5.5], [3.0, 1.55, 5.35]], lk: [[1.15, 1.35, 3.65], [1.15, 1.35, 3.65]], fov: [44, 42] },
-  { t: [T_H3, T_H4], set: 'H3', hideU: 1, p: [[1.42, 1.6, 3.15], [1.44, 1.6, 3.25]], lkC: 'rinku', fov: [42, 38] },
-  { t: [T_H4, T_71], set: 'H4', hideR: 1, p: [[1.5, 1.62, 4.25], [1.5, 1.62, 4.12]], lkC: 'uncle', fov: [38, 34] },
-  { t: [T_71, T_LOOP], set: 'I1', sepia: 2, photo: '71', p: [PHC, PHC], lk: [[0.2, 1.35, -1.7], [0.2, 1.35, -1.7]], zoomU: [0.0, 1.0, T_Z71, T_Z71 + 1.2], fov: [40, 20], circ: 1 },
-  { t: [T_LOOP, 99], set: 'A', p: [PHC, PHC], lk: [[0.05, 1.3, -1.6], [0.05, 1.3, -1.6]], zoomU: [2.8, 2.8], fov: [13, 13], screen: 1, loop: 1 },
+  { t: [0, T_B], set: 'A', p: [[-0.62, 1.32, 0.95], [-0.68, 1.3, 0.85]], lkC: 'pinky', fov: [40, 36], ui: 'full', dark: .45 },
+  { t: [T_B, T_C], set: 'B', p: [[-0.7, 1.1, 0.98], [-0.72, 1.1, 0.88]], lkC: 'pinky', lkOff: [0.12, -0.02, 0], fov: [44, 41], ui: 'side' },
+  { t: [T_C, T_D], set: 'C', p: [[22.1, 1.75, -0.2], [21.9, 1.7, -0.45]], lk: [[19.5, 1.15, -1.75], [19.5, 1.15, -1.75]], fov: [50, 46] },
+  { t: [T_D, T_E], set: 'D', p: [[19.9, 1.55, -0.55], [19.9, 1.55, -0.45]], lkC: 'pinky', fov: [42, 38], ui: 'full', dark: .35 },
+  { t: [T_E, T_E2], set: 'E1', p: [[40.0, 1.35, 1.6], [40.0, 1.33, 1.45]], lkC: 'papa', fov: [42, 38] },
+  { t: [T_E2, T_E3], set: 'E2', p: [[41.25, 1.45, 0.55], [41.25, 1.45, 0.5]], lkC: 'mummy', fov: [34, 32] },
+  { t: [T_E3, T_E4], set: 'E3', p: [[38.6, 1.5, 1.4], [38.6, 1.5, 1.3]], lkC: 'bua', fov: [40, 36] },
+  { t: [T_E4, T_F], set: 'E4', p: [[42.6, 1.45, -0.3], [42.7, 1.45, -0.35]], lk: [[43.3, 1.1, -1.75], [43.3, 1.12, -1.75]], fov: [44, 40] },
+  { t: [T_F, T_F2], set: 'F1', track: 1, fov: [46, 44], chip: 'अगली रात · 2:14 AM' },
+  { t: [T_F2, T_F3], set: 'F2', p: [[60.7, 1.65, 0.55], [60.6, 1.6, 0.25]], lk: [[60.0, 0.95, -1.2], [60.0, 0.95, -1.2]], fov: [44, 40], ui: 'mini' },
+  { t: [T_F3, T_G], set: 'F3', p: [[60.25, 1.25, -0.25], [60.22, 1.25, -0.35]], lkC: 'dadi', fov: [36, 32] },
+  { t: [T_G, T_H], set: 'G', p: [[61.6, 1.45, 0.6], [61.5, 1.45, 0.45]], lk: [[60.3, 1.05, -1.1], [60.3, 1.05, -1.1]], fov: [42, 40] },
+  { t: [T_H, T_H2], set: 'H1', p: [[59.0, 1.9, 0.35], [59.1, 1.85, 0.25]], lk: [[60.5, 0.8, -1.35], [60.6, 0.75, -1.4]], fov: [52, 50] },
+  { t: [T_H2, T_H3], set: 'H2', p: [[61.35, 1.05, -1.2], [61.33, 1.0, -1.35]], lk: [[61.25, 0.56, -1.75], [61.25, 0.56, -1.75]], fov: [40, 34], ui: 'table' },
+  { t: [T_H3, T_H4], set: 'H3', p: [[61.0, 1.55, 0.3], [61.0, 1.5, 0.2]], lk: [[60.4, 1.0, -1.2], [60.4, 0.95, -1.2]], fov: [44, 42] },
+  { t: [T_H4, T_PH], set: 'H4', p: [[22.1, 1.75, -0.2], [22.0, 1.72, -0.35]], lk: [[19.6, 1.15, -1.8], [19.6, 1.15, -1.8]], fov: [48, 46], dim: 1 },
+  { t: [T_PH, T_LOOP], set: 'H5', p: [[60.0, 1.95, -0.3], [60.0, 1.96, -0.55]], lk: [[60.0, 1.98, -2.15], [60.0, 1.98, -2.15]], fov: [36, 30] },
+  { t: [T_LOOP, 99], set: 'A', p: [[-0.62, 1.32, 0.95], [-0.68, 1.3, 0.85]], lkC: 'pinky', fov: [40, 36], ui: 'full', dark: .45, loop: 1 },
 ];
 const shotAt = t => SH.find(s => t >= s.t[0] && t < s.t[1]) || SH[SH.length - 1];
 
@@ -170,146 +148,147 @@ const shotAt = t => SH.find(s => t >= s.t[0] && t < s.t[1]) || SH[SH.length - 1]
 `DRAW`
 
 // ——— pose the world for each shot ———
-const ALL = ['rinku', 'uncle', 'papa', 'bunty', 'groom', 'fufa', 'ypapa', 'dada', 'bua', 'pooja', 'ymummy', 'dadi'];
-const UNCLE_A = [0.62, -2.25];   // Uncle's place behind the group in the main photo
+const ALL = ['pinky', 'papa', 'dadaji', 'dadi', 'mummy', 'bua'];
 function poseWorld(t, S) {
-  for (const k of ALL) C[k].g.visible = false;
-  SHAWL.visible = false; ALBUM.visible = false; THALI.visible = true;
-  const set = S.set, R0 = C.rinku, U = C.uncle;
-  const stand = (k, x, z, yaw, mode = 'stand') => { put(C[k], x, z, yaw); if (C[k].legs) poseP(C[k], mode, t); };
-  if (set === 'A') {   // the group photo on the stage; Uncle half hidden behind, thali in hand
-    stand('pooja', -0.22, -1.6, 0); stand('groom', 0.25, -1.6, 0); stand('bua', -0.78, -1.5, 0.15); stand('papa', 0.85, -1.5, -0.12, 'stand');
-    stand('rinku', -1.3, -1.35, 0.2, 'hips'); stand('uncle', ...UNCLE_A, -0.05, 'thali');
+  for (const k of ALL) if (k !== 'dadaji') C[k].g.visible = false;
+  const set = S.set, P = C.pinky, D = C.dadi;
+  PK_PHONE.visible = false; DADI_PHONE.visible = false; TABLE_PHONE.visible = false;
+  const lit = (ph, on) => { ph.userData.screen.visible = on; };
+  P.head.rotation.set(0, 0, 0); D.head.rotation.set(0, 0, 0);
+  if (set === 'A' || set === 'B') { put(P, -1.0, 0.0, 0.1); poseP(P, 'sitphone', t); PK_PHONE.visible = true; lit(PK_PHONE, true); P.head.rotation.set(0.35, 0.05, 0, 'YXZ'); }
+  if (set === 'C') { const u = pr(t, T_C, T_SHUT - 0.5); put(P, lerp(19.3, 19.2, u), lerp(-1.4, -1.2, u), Math.PI - 0.7); poseP(P, t > T_SHUT - 0.7 ? 'push' : 'walk', t); }
+  { let y = 0;
+    if (set === 'C') y = t < T_SHUT - 0.3 ? 1.35 + 0.25 * Math.sin(t * 3.1) : lerp(1.2, 0, eio(pr(t, T_SHUT - 0.3, T_SHUT)));
+    if (set === 'H4') y = t < T_SLAM - 0.25 ? 1.3 + 0.2 * Math.sin(t * 4) : 1.3 * (1 - eio(pr(t, T_SLAM - 0.25, T_SLAM)));
+    TERR_DOOR.rotation.y = y; }
+  if (set === 'D') { put(P, 19.9, -1.4, 0); poseP(P, 'phone', t); PK_PHONE.visible = true; lit(PK_PHONE, true); P.head.rotation.set(0.3, 0, 0, 'YXZ'); }
+  if (set.startsWith('E')) {
+    put(C.papa, 40.0, -0.85, 0); C.papa.bangT = T_BANG; poseP(C.papa, set === 'E1' ? 'sitbang' : 'sit', t);
+    put(C.mummy, 41.35, -0.4, -0.6); put(C.bua, 38.55, -0.3, 0.5); put(D, 43.3, -2.25, 0);
+    put(P, 40.6, 0.85, Math.PI); poseP(P, 'sit', t);
+    C.cup.position.x = set === 'E2' ? 0.006 * Math.sin(t * 70) : 0; C.cup.rotation.z = set === 'E2' ? 0.08 * Math.sin(t * 55) : 0;
   }
-  if (set === 'B') { stand('bunty', 0.3, 1.65, Math.PI, 'camera'); stand('rinku', -0.15, 1.8, Math.PI - 0.15); C.bunty.cam3.position.set(0.06, 1.6, 0.21); R0.head.rotation.set(0.25, 0.3, 0, 'YXZ'); }
-  else R0.head.rotation.set(0, 0, 0);
-  if (set === 'C1') { stand('pooja', -0.1, -1.6, 0); stand('bua', -0.7, -1.45, 0.2); stand('rinku', 0.55, -1.4, -0.2, 'hips'); stand('uncle', -0.42, -2.3, 0.05, 'thali'); }
-  if (set === 'C2') { stand('pooja', 0.1, -1.6, 0); stand('bua', 0.7, -1.5, -0.2); stand('papa', -0.65, -1.5, 0.2); stand('uncle', 0.42, -2.3, -0.05, 'thali'); }
-  if (set === 'C3') { stand('pooja', -0.3, -1.6, 0.5); stand('groom', 0.3, -1.6, -0.5); stand('uncle', 0.02, -2.35, 0, 'thali'); }
-  if (set === 'D') { stand('bua', -3.15, 2.0, Math.PI / 2 - 0.45); stand('rinku', -2.55, 2.0, -Math.PI / 2 + 0.35, 'point'); }
-  if (set === 'E') { stand('fufa', 2.2, 1.0, 0.15, 'shrug'); stand('groom', 2.95, 0.6, -0.4); }
-  if (set === 'F1' || set === 'F3') { stand('rinku', -4.4, 0.3, 0, set === 'F1' ? 'hold' : 'hold'); ALBUM.visible = true; }
-  if (set === 'F2') { stand('ymummy', -0.22, -1.6, 0); stand('ypapa', 0.25, -1.6, 0); stand('uncle', 0.78, -2.2, -0.1, 'thali'); }
-  if (set === 'I1') { stand('dadi', -0.22, -1.6, 0); stand('dada', 0.25, -1.6, 0); stand('uncle', 0.75, -2.2, -0.1, 'thali'); }
-  if (set === 'G1' || set === 'G2') {   // Rinku follows him: x 1.5, z 0.8 → 4.0; Uncle walks away to the buffet and vanishes in a flicker
-    const u = pr(t, T_G, T_G3), z = lerp(0.8, 4.0, u); stand('rinku', 1.5, z, 0, 'walk');
-    if (t < T_VANISH) { const v = pr(t, T_G - 0.4, T_VANISH); stand('uncle', lerp(2.0, 3.3, v), lerp(4.5, 5.55, v), 0.9, 'walk'); }
+  if (set === 'F1') { const u = pr(t, T_F, T_F2); put(P, 60.0, lerp(2.2, 1.2, u), Math.PI); poseP(P, 'tiptoe', t); }
+  if (set === 'F2' || set === 'F3' || set === 'G') { put(D, 60.0, -1.45, 0, true, -0.42); DADI_PHONE.visible = true; lit(DADI_PHONE, true); D.head.rotation.set(0.25, 0, 0, 'YXZ'); }
+  if (set === 'F2') { put(P, 60.0, 0.95, Math.PI); poseP(P, 'scared', t); }
+  if (set === 'F3') D.head.rotation.set(0.15, 0.2, 0, 'YXZ');
+  if (set === 'G') { put(P, 60.75, -0.95, -Math.PI / 2 + 0.2, true, -0.02); poseP(P, t > T_HUG ? 'sithug' : 'sit', t); D.head.rotation.set(0.1, 0.45, 0, 'YXZ'); DADI_PHONE.visible = t < T_HUG; }
+  if (set === 'H1' || set === 'H2' || set === 'H3') {   // Dadi asleep, slid down, hands under the quilt; Pinky puts the phone on the side table
+    put(D, 60.0, -1.5, 0, true, -0.66); D.head.rotation.set(-0.35, 0.35, 0.25, 'YXZ');
+    put(P, 60.95, -0.7, Math.PI * 0.85); poseP(P, set === 'H1' ? 'place' : 'scared', t);
+    TABLE_PHONE.visible = true; lit(TABLE_PHONE, set === 'H2' ? t > T_LIT : set === 'H3');
+    if (set === 'H1' && t < T_H + 1.6) { TABLE_PHONE.visible = false; PK_PHONE.visible = true; lit(PK_PHONE, false); }
   }
-  if (set === 'G3') SHAWL.visible = true;
-  if (set === 'G4') { stand('rinku', 1.5, 4.0, 0, 'scared'); SHAWL.visible = true; if (t > T_BEHIND) { stand('uncle', 1.84, 3.4, -0.15, 'thali'); } R0.head.rotation.set(0, t > T_STING2 ? 0.55 * eio(pr(t, T_STING2, T_STING2 + 0.4)) : 0, 0, 'YXZ'); }
-  if (set === 'H1' || set === 'H2' || set === 'H3' || set === 'H4') {
-    stand('rinku', 1.5, 4.0, Math.PI, set === 'H3' ? 'stand' : 'stand'); stand('uncle', 1.42, 3.32, 0.05, set === 'H4' && t > T_H4 + 0.3 ? 'give' : 'thali');
-    if (set === 'H2') stand('papa', lerp(0.2, 0.62, eio(pr(t, T_H2, T_H2 + 0.8))), 3.7, Math.PI / 2, t < T_H2 + 0.8 ? 'walk' : 'laugh');
-    if (S.hideU) U.g.visible = false; if (S.hideR) R0.g.visible = false;
-    THALI.visible = !(set === 'H4' && t > T_H4 + 0.3);
-  }
-  if (set === 'B') { /* nothing else */ }
+  if (set === 'H5') { put(D, 60.0, -1.5, 0, true, -0.66); D.head.rotation.set(-0.35, 0.35, 0.25, 'YXZ'); }
 }
-// faces per character and moment
 function faces(t, S) {
   const set = S.set, F = {};
-  F.rinku = { exp: { eyes: 'open', brows: 'angry', mouth: talk(t, ['r1', 'r2', 'r3', 'r4']) ? 'open' : 'knowing' }, look: [0, 0] };
-  if (set === 'B') F.rinku = { exp: { eyes: 'pop', brows: 'up', mouth: talk(t, ['r1']) ? 'open' : 'o' }, look: [0, 0.5] };
-  if (set === 'F1') F.rinku = { exp: { eyes: 'open', brows: 'flat', mouth: 'small' }, look: [0, 0.8] };
-  if (set === 'F3') F.rinku = { exp: { eyes: 'pop', brows: 'up', mouth: talk(t, ['r3']) ? 'yell' : 'o' }, look: [0, 0], sweat: 1 };
-  if (set === 'G1' || set === 'G2') F.rinku = { exp: { eyes: 'open', brows: 'angry', mouth: 'flat' }, look: [0.3, 0] };
-  if (set === 'G4') F.rinku = t < T_STING2 ? { exp: { eyes: 'open', brows: 'worried', mouth: 'wavy' }, look: [0, 0.3], sweat: 1 } : { exp: { eyes: 'pop', brows: 'up', mouth: 'yell' }, look: [0.6, 0], sweat: 1 };
-  if (set === 'H1' || set === 'H2') F.rinku = { exp: { eyes: 'pop', brows: 'up', mouth: 'o' }, look: [0, 0] };
-  if (set === 'H3') F.rinku = { exp: { eyes: 'open', brows: 'worried', mouth: talk(t, ['r4']) ? 'open' : 'small' }, look: [0, 0] };
-  F.uncle = { exp: { eyes: 'half', brows: 'calm', mouth: talk(t, ['u1', 'u2']) ? 'open' : 'knowing' }, look: [0, 0] };
-  if (S.screen || S.photo || set.startsWith('C')) F.uncle = { exp: { eyes: 'open', brows: 'flat', mouth: 'flat' }, look: [0, 0] };
-  if (set === 'G4') F.uncle = { exp: { eyes: 'half', brows: 'flat', mouth: 'flat' }, look: [0, 0] };
-  if (set === 'H1') F.uncle.exp.eyes = t > T_H + 2.6 ? 'happy' : 'half';
-  if (set === 'H4' && t > T_WINK1) F.uncle = { exp: { eyes: 'half', brows: 'up', mouth: 'grin' }, wink: 1 };
-  if (S.loop && t > T_LOOP + 0.6) F.uncle = { exp: { eyes: 'half', brows: 'up', mouth: 'grin' }, wink: 1 };
-  F.papa = { exp: { eyes: 'happy', brows: 'flat', mouth: 'smile' } };
-  if (set === 'H2') F.papa = { exp: { eyes: talk(t, ['p1']) ? 'open' : 'happy', brows: 'up', mouth: talk(t, ['p1']) ? 'yell' : 'grin' } };
-  F.bua = { exp: { eyes: 'half', brows: 'up', mouth: talk(t, ['b1']) ? 'open' : 'knowing' }, look: [0.5, 0] };
-  if (S.screen || set.startsWith('C')) F.bua = { exp: { eyes: 'happy', brows: 'flat', mouth: 'smile' } };
-  F.bunty = { exp: { eyes: 'happy', brows: 'up', mouth: 'grin' } };
-  F.pooja = { exp: { eyes: 'calm', brows: 'calm', mouth: 'smile' }, blush: 1 };
-  F.groom = { exp: { eyes: 'happy', brows: 'flat', mouth: 'grin' } };
-  F.fufa = { exp: { eyes: 'open', brows: 'up', mouth: talk(t, ['f1']) ? 'yell' : 'o' } };
-  F.ypapa = { exp: { eyes: 'happy', brows: 'flat', mouth: 'grin' } }; F.ymummy = { exp: { eyes: 'calm', brows: 'calm', mouth: 'smile' }, blush: 1 };
-  F.dada = { exp: { eyes: 'open', brows: 'flat', mouth: 'smile' } }; F.dadi = { exp: { eyes: 'calm', brows: 'calm', mouth: 'smile' } };
+  F.pinky = { exp: { eyes: 'open', brows: 'worried', mouth: talk(t, ['k1']) ? 'open' : 'small' }, look: [0, 0.7] };
+  if (set === 'B') F.pinky = { exp: { eyes: t < T_MSG1 + 0.3 ? 'open' : 'pop', brows: 'up', mouth: talk(t, ['k1']) ? 'open' : 'o' }, look: [0.5, 0.4] };
+  if (set === 'A') F.pinky = { exp: { eyes: 'pop', brows: 'up', mouth: 'o' }, look: [0, 0.7] };
+  if (set === 'C') F.pinky = { exp: { eyes: 'open', brows: 'worried', mouth: 'flat' }, look: [0, 0] };
+  if (set === 'D') F.pinky = { exp: { eyes: 'pop', brows: 'up', mouth: 'wavy' }, look: [0, 0.7], sweat: 1 };
+  if (set.startsWith('E')) F.pinky = { exp: { eyes: 'open', brows: 'worried', mouth: 'flat' }, look: [-0.4, 0] };
+  if (set === 'F1') F.pinky = { exp: { eyes: 'open', brows: 'worried', mouth: 'small' }, look: [0, 0] };
+  if (set === 'F2') F.pinky = { exp: { eyes: 'pop', brows: 'up', mouth: 'o' }, look: [0, 0] };
+  if (set === 'G') F.pinky = t > T_HUG ? { exp: { eyes: 'happy', brows: 'sad', mouth: 'smile' }, tears: 1 } : { exp: { eyes: 'teary', brows: 'sad', mouth: 'small' }, look: [0, 0] };
+  if (set === 'H1') F.pinky = { exp: { eyes: 'calm', brows: 'sad', mouth: 'smile' } };
+  if (set === 'H3') F.pinky = { exp: { eyes: 'pop', brows: 'up', mouth: 'o' }, look: [-0.6, 0.3], sweat: 1 };
+  F.papa = { exp: { eyes: 'open', brows: 'angry', mouth: talk(t, ['a1']) ? 'yell' : 'flat' } };
+  F.mummy = { exp: { eyes: 'pop', brows: 'worried', mouth: talk(t, ['m1']) ? 'o' : 'wavy' }, look: [-0.3, 0] };
+  F.bua = { exp: { eyes: 'pop', brows: 'up', mouth: talk(t, ['b1']) ? 'yell' : 'o' }, look: [0.3, 0] };
+  F.dadi = { exp: { eyes: 'calm', brows: 'calm', mouth: talk(t, ['d1', 'd2']) ? 'open' : 'smile' }, look: [0, 0.6] };
+  if (set === 'E4') F.dadi = { exp: { eyes: 'calm', brows: 'calm', mouth: 'knowing' } };
+  if (set === 'F2') F.dadi = { exp: { eyes: 'open', brows: 'calm', mouth: 'smile' }, look: [0, 0.8] };
+  if (set === 'G' || set === 'F3') F.dadi = { exp: { eyes: talk(t, ['d1', 'd2']) ? 'teary' : 'calm', brows: 'sad', mouth: talk(t, ['d1', 'd2']) ? 'open' : 'smile' }, look: [0.4, 0] };
+  if (set.startsWith('H')) F.dadi = { exp: { eyes: 'closed', brows: 'calm', mouth: 'smile' } };
+  F.dadaji = { exp: { eyes: 'happy', brows: 'calm', mouth: set === 'H5' && t > T_PH + 0.4 ? 'grin' : 'smile' } };
   return F;
 }
 const LOOKS = {
-  rinku: { skin: '#d9a27f', iris: '#3a2414', brow: '#1b1412' },
-  uncle: { skin: '#c48a66', iris: '#2a1c14', brow: '#e2ded6', old: 1, glasses: 1, mooch: '#f4f1ea' },
-  papa: { skin: '#cf9a76', iris: '#2a1c14', brow: '#4a4540', mooch: '#3a3430' },
-  ypapa: { skin: '#cf9a76', iris: '#2a1c14', brow: '#2a2320', mooch: '#2a2320' },
-  bua: { skin: '#d39c78', fem: 1, iris: '#2a1c14', brow: '#211816', bindi: 1 },
-  bunty: { skin: '#c98d68', iris: '#2a1c14', brow: '#17110f' },
-  pooja: { skin: '#dcaa86', fem: 1, iris: '#2a1c14', brow: '#1a1210', bindi: 1, tikka: 1 },
-  ymummy: { skin: '#dcaa86', fem: 1, iris: '#2a1c14', brow: '#1a1210', bindi: 1, tikka: 1 },
-  dadi: { skin: '#dcaa86', fem: 1, iris: '#2a1c14', brow: '#1a1210', bindi: 1 },
-  groom: { skin: '#d6a07c', iris: '#2a1c14', brow: '#1a1210' },
-  dada: { skin: '#d6a07c', iris: '#2a1c14', brow: '#1a1210', mooch: '#1a1210' },
-  fufa: { skin: '#c48a66', iris: '#2a1c14', brow: '#1a1210', mooch: '#1a1210' },
+  pinky: { skin: '#dcaa86', fem: 1, iris: '#2a1c14', brow: '#1a1210' },
+  dadi: { skin: '#c98d68', fem: 1, iris: '#2a1c14', brow: '#cfcac2', old: 1, glasses: 1, bindi: 1 },
+  papa: { skin: '#c98d68', iris: '#2a1c14', brow: '#2b2421', mooch: '#2b2421' },
+  mummy: { skin: '#d39c78', fem: 1, iris: '#2a1c14', brow: '#211816', bindi: 1 },
+  bua: { skin: '#cf9a76', fem: 1, iris: '#2a1c14', brow: '#2a1d18', bindi: 1 },
+  dadaji: { skin: '#c48a66', iris: '#2a1c14', brow: '#e2ded6', old: 1, mooch: '#f4f1ea' },
 };
-const HEADN = { rinku: 'rinku', uncle: 'uncle', papa: 'papa', ypapa: 'papa', bua: 'bua', bunty: 'bunty', pooja: 'pooja', ymummy: 'pooja', dadi: 'pooja', groom: 'groom', dada: 'groom', fufa: 'fufa' };
+const HEADN = { pinky: 'pinky', dadi: 'dadi', papa: 'papa17', mummy: 'mummy', bua: 'bua17', dadaji: 'dadaji' };
 const FT = group();
 
-// ——— 2D overlays ———
-function circleAt(c, t0, t) {   // the red marker circle drawn round a head
-  if (!shown(c.head) || t < t0) return;
-  const a = proj(headW(c)), b = proj(headW(c).add(V(0.24, 0, 0))), r = clamp(Math.hypot(b[0] - a[0], b[1] - a[1]), 40, 330);
-  const u = clamp((t - t0) / 0.4), pts = [];
-  for (let i = 0; i <= 40 * u; i++) { const q = -1.9 + i / 40 * Math.PI * 2.15; pts.push([a[0] + Math.cos(q) * r * (1 + 0.04 * Math.sin(i)), a[1] + Math.sin(q) * r * 1.12]); }
-  if (pts.length > 1) line(SUBT, pts, { w: 11, col: '#e8231f' });
-}
-function cameraScreen(t, S) {   // the photographer's DSLR screen around the picture
-  const g = SUBT.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.fillStyle = '#121216'; g.beginPath(); g.rect(0, 0, W, H); g.rect(70, 300, W - 140, H - 640); g.fill('evenodd');
-  g.strokeStyle = '#f2f2f2'; g.lineWidth = 6;
-  for (const [x, y, sx, sy] of [[110, 340, 1, 1], [W - 110, 340, -1, 1], [110, H - 380, 1, -1], [W - 110, H - 380, -1, -1]]) { g.beginPath(); g.moveTo(x, y + sy * 60); g.lineTo(x, y); g.lineTo(x + sx * 60, y); g.stroke(); }
+// ——— the family chat screen (our own design: indigo header, cream bubbles) ———
+const CHAT0 = [{ who: 'बुआ', txt: '🌹 सुप्रभात सबको 🙏', tm: '7:02 AM' }, { who: 'पापा', txt: 'आज रात खाना बाहर।', tm: '6:40 PM' }, { who: 'मम्मी', txt: 'ठीक है 👍', tm: '6:41 PM' }];
+function rrect2(g, x, y, ww, hh, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + ww, y, x + ww, y + hh, r); g.arcTo(x + ww, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + ww, y, r); g.closePath(); }
+function chatScreen(L, x0, y0, w, h, t, S) {
+  const g = L.g, sc = w / 800; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#111217'; rrect2(g, x0 - 22 * sc, y0 - 22 * sc, w + 44 * sc, h + 44 * sc, 60 * sc); g.fill();
+  g.fillStyle = '#efe7d8'; rrect2(g, x0, y0, w, h, 42 * sc); g.fill();
+  g.save(); rrect2(g, x0, y0, w, h, 42 * sc); g.clip(); g.fillStyle = '#3b3f8f'; g.fillRect(x0, y0, w, 170 * sc); g.restore();
+  g.fillStyle = '#e2a23a'; g.beginPath(); g.arc(x0 + 80 * sc, y0 + 90 * sc, 42 * sc, 0, Math.PI * 2); g.fill();
   g.restore();
-  digits(SUBT, 'ISO 800   1/60   F2.8', 540, 260, 40, '#e9e9e9');
-  if (t < END) digits(SUBT, `IMG_${2187 + ['A', 'C1', 'C2', 'C3'].indexOf(S.set)}`, 540, H - 290, 40, '#ffd36a');
-  box(W - 150, 255, 46, 22, '#e9e9e9'); box(W - 150, 255, 38, 15, '#3fbf5a');
+  wtext(L, '🏠', x0 + 80 * sc, y0 + 106 * sc, { size: 44 * sc });
+  wtext(L, 'शर्मा परिवार', x0 + 150 * sc, y0 + 82 * sc, { size: 52 * sc, col: K.white, align: 'left' });
+  const typing = S.typing, dots = '.'.repeat(1 + Math.floor(t * 3) % 3);
+  wtext(L, typing ? `दादाजी typing${dots}` : 'दादी, पापा, मम्मी, बुआ, पिंकी…', x0 + 150 * sc, y0 + 138 * sc, { size: 36 * sc, col: typing ? '#9ff0b0' : '#d0d2f0', align: 'left' });
+  const msgs = [...CHAT0, ...(S.msgs || [])];
+  let y = y0 + h - 40 * sc;
+  if (typing) {
+    const gg = L.g; gg.save(); gg.setTransform(1, 0, 0, 1, 0, 0); gg.fillStyle = '#ffffff'; rrect2(gg, x0 + 40 * sc, y - 80 * sc, 170 * sc, 74 * sc, 30 * sc); gg.fill();
+    for (let i = 0; i < 3; i++) { gg.fillStyle = Math.floor(t * 6) % 3 === i ? '#3b3f8f' : '#a8acb8'; gg.beginPath(); gg.arc(x0 + (85 + i * 40) * sc, y - 43 * sc, 10 * sc, 0, Math.PI * 2); gg.fill(); }
+    gg.restore(); y -= 110 * sc;
+  }
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const m = msgs[i], dad = m.who === 'दादाजी', bh = 118 * sc, by = y - bh, bx = x0 + 40 * sc;
+    if (by < y0 + 190 * sc) break;
+    const gg = L.g; gg.save(); gg.setTransform(1, 0, 0, 1, 0, 0); gg.font = `700 ${42 * sc}px Kalam`; const bw = Math.min(w - 80 * sc, gg.measureText(m.txt).width + 60 * sc);
+    gg.fillStyle = dad ? '#fff3c4' : '#ffffff'; rrect2(gg, bx, by, bw, bh, 24 * sc); gg.fill(); if (dad) { gg.strokeStyle = '#e2a23a'; gg.lineWidth = 4 * sc; gg.stroke(); } gg.restore();
+    wtext(L, m.who, bx + 24 * sc, by + 38 * sc, { size: 30 * sc, col: dad ? '#c0571c' : '#3b3f8f', align: 'left' });
+    wtext(L, m.txt, bx + 24 * sc, by + 88 * sc, { size: 42 * sc, col: '#1d1b22', align: 'left', reveal: m.rv ?? 1 });
+    wtext(L, m.tm, bx + bw - 110 * sc, by + 36 * sc, { size: 24 * sc, col: '#8a8f99', align: 'left' });
+    y = by - 22 * sc;
+  }
 }
-function photoFrame(t, S) {   // an old album page round the sepia photo
-  const g = SUBT.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.fillStyle = '#e9dcc0'; g.beginPath(); g.rect(0, 0, W, H); g.rect(90, 360, W - 180, 1080); g.fill('evenodd');
-  g.fillStyle = '#2b2018';
-  for (const [x, y, sx, sy] of [[90, 360, 1, 1], [W - 90, 360, -1, 1], [90, 1440, 1, -1], [W - 90, 1440, -1, -1]]) { g.beginPath(); g.moveTo(x - sx * 14, y - sy * 14); g.lineTo(x + sx * 110, y - sy * 14); g.lineTo(x - sx * 14, y + sy * 110); g.fill(); }
-  g.globalAlpha = 0.22; for (let i = 0; i < 260; i++) { g.fillStyle = i % 2 ? '#fff' : '#3a2a1a'; g.fillRect(90 + hash(i * 7 + 1) * (W - 180), 360 + hash(i * 13 + 2) * 1080, 2 + hash(i) * 3, 2 + hash(i + 9) * 3); }
-  g.restore();
-  const cap = S.photo === '96' ? 'पापा की शादी · 1996' : 'दादी की शादी · 1971';
-  wtext(SUBT, cap, 540, 300, { size: 70, col: '#23356e', rot: -0.03, reveal: pr(t, S.t[0] + 0.2, S.t[0] + 0.9) });
+function uiState(t, S) {
+  const st = { typing: false, msgs: [] };
+  const M1 = { who: 'दादाजी', txt: 'छत का दरवाज़ा खुला है। बंद कर दो।', tm: '2:14 AM' }, M2 = { who: 'दादाजी', txt: 'शाबाश बेटा। 👍', tm: '2:16 AM' }, M3 = { who: 'दादाजी', txt: 'इसका ध्यान रखना, पिंकी। ❤️', tm: '2:21 AM' };
+  if (S.set === 'A') st.typing = true;
+  if (S.set === 'B') { st.typing = t < T_MSG1; if (t >= T_MSG1) st.msgs = [{ ...M1, rv: pr(t, T_MSG1, T_MSG1 + 0.5) }]; }
+  if (S.set === 'D') { st.msgs = [M1]; st.typing = t < T_MSG2; if (t >= T_MSG2) st.msgs.push({ ...M2, rv: pr(t, T_MSG2, T_MSG2 + 0.4) }); }
+  if (S.set === 'F2') { st.msgs = [M1, M2]; st.typing = true; }
+  if (S.set === 'H2') { st.msgs = [M1, M2]; st.typing = t > T_LIT + 0.2 && t < T_MSG3; if (t >= T_MSG3) st.msgs.push({ ...M3, rv: pr(t, T_MSG3, T_MSG3 + 0.6) }); }
+  if (S.loop) { st.msgs = [M1, M2, M3]; st.typing = true; }
+  return st;
 }
-function nameBoard() {   // "पूजा ❤ करण" in gold on the flower wall
-  const a = proj(V(0, 2.42, -2.8)), b = proj(V(0, 2.62, -2.8)); const h = Math.abs(b[1] - a[1]);
-  if (h < 10) return;
-  box(a[0], a[1] - h * 0.1, h * 2.6, h * 0.62, 'rgba(110,22,40,0.92)', FACE.l);
-  wtext(FACE.l, 'पूजा ❤ करण', a[0], a[1] + h * 0.22, { size: h * 0.9, col: '#ffd36a' });
+function drawUI(t, S) {
+  if (!S.ui) return;
+  const SS = { ...S, ...uiState(t, S) };
+  if (S.ui === 'full') { const g = SUBT.g; g.save(); g.fillStyle = `rgba(4,6,16,${S.dark})`; g.fillRect(0, 0, W, H); g.restore(); chatScreen(SUBT, 150, 300, 780, 1140, t, SS); }
+  if (S.ui === 'side') chatScreen(SUBT, 600, 300, 440, 650, t, SS);
+  if (S.ui === 'mini') chatScreen(SUBT, 620, 330, 400, 590, t, SS);
+  if (S.ui === 'table' && t > T_LIT) { const u = back1(pr(t, T_LIT, T_LIT + 0.35)); chatScreen(SUBT, 540 - 390 * u, 330, 780 * u + 1, 1100 * u + 1, t, SS); }
+}
+function phoneGlow(ph, k = 1) {
+  if (!shown(ph) || !ph.userData.screen.visible) return;
+  ph.updateWorldMatrix(true, false); const a = proj(V(0, 0, 0.02).applyMatrix4(ph.matrixWorld)), b = proj(V(0.3, 0, 0.02).applyMatrix4(ph.matrixWorld)), r = Math.hypot(b[0] - a[0], b[1] - a[1]) * 2.2;
+  if (!(r > 1)) return;
+  const g = GLOW.g; g.save(); const gr = g.createRadialGradient(a[0], a[1], 0, a[0], a[1], r); gr.addColorStop(0, `rgba(170,215,255,${0.5 * k})`); gr.addColorStop(1, 'rgba(170,215,255,0)'); g.fillStyle = gr; g.fillRect(a[0] - r, a[1] - r, 2 * r, 2 * r); g.restore();
+}
+function chip(t, S) {
+  if (S.chip && t < S.t[0] + 2.0) tag(540, 410, S.chip, '#ffd36a', 58, 'rgba(20,19,26,0.9)');
+  if (S.set === 'E1' && t < T_E + 1.6) tag(540, 410, 'अगली सुबह', '#ffd36a', 58, 'rgba(20,19,26,0.9)');
+  if (S.set === 'H3') tag(540, 410, 'दादी के दोनों हाथ… रजाई के अंदर', '#ff8a7a', 46, 'rgba(20,19,26,0.92)');
 }
 function title(t) {
-  if (t < T_TITLE || t > T_PH - 0.05) return;
-  const u = back1(pr(t, T_TITLE, T_TITLE + 0.3)); box(540, 820, 470 * u + 1, 150 * u + 1, 'rgba(110,22,40,0.95)');
-  wtext(SUBT, 'शादी का', 540, 790, { size: 80 * u + 1, col: '#ffd36a' });
-  wtext(SUBT, 'अनजान मेहमान', 540, 905, { size: 110 * u + 1, col: K.white });
-}
-function chips(t, S) {
-  const L = { C1: 'हल्दी', C2: 'मेहंदी', C3: 'जयमाला', F2: '30 साल पहले…', I1: '55 साल पहले…' }[S.set];
-  if (L) tag(540, 410, L, '#ffd36a', 62, 'rgba(20,19,26,0.9)');
-  if (S.set === 'A' && !S.loop && t > 2.0) tag(540, 410, 'कौन है ये?', '#ff6a5a', 62, 'rgba(20,19,26,0.9)');
-}
-function envelope(t) {   // ₹101 shagun lifafa
-  if (t < T_H4 + 0.4 || t > T_71) return;
-  const u = back1(pr(t, T_H4 + 0.4, T_H4 + 0.75)) * 0.8, g = SUBT.g; g.save(); g.translate(540, 1330); g.rotate(-0.08); g.scale(u, u);
-  g.fillStyle = '#d8232f'; g.strokeStyle = K.ink; g.lineWidth = 6; g.beginPath(); g.rect(-230, -130, 460, 260); g.fill(); g.stroke();
-  g.fillStyle = '#b81c27'; g.beginPath(); g.moveTo(-230, -130); g.lineTo(0, 10); g.lineTo(230, -130); g.closePath(); g.fill(); g.stroke();
-  g.restore();
-  wtext(SUBT, 'शगुन ₹101', 540, 1395, { size: 72 * u + 1, col: '#ffd36a', rot: -0.08, outline: 8 });
+  if (t < 2.2 || t > T_B - 0.05) return;
+  const u = back1(pr(t, 2.2, 2.5)); box(540, 190, 330 * u + 1, 70 * u + 1, 'rgba(59,63,143,0.95)');
+  wtext(SUBT, 'दादाजी typing…', 540, 222, { size: 84 * u + 1, col: K.white });
 }
 function endCard(t) {
   if (t < END) return;
-  const g = SUBT.g; g.save(); g.fillStyle = 'rgba(14,8,12,0.93)'; g.fillRect(0, 1180, W, 740); g.restore();
-  wtext(SUBT, 'तुम्हारी शादी में भी आया था? 👀', 540, 1290, { size: 62, col: '#f6e7c9', reveal: pr(t, END + 0.05, END + 0.45) });
-  wtext(SUBT, 'उस दोस्त को भेजो जो हर शादी में पहुँच जाता है 😂', 540, 1385, { size: 46, col: '#ffd36a', reveal: pr(t, END + 0.45, END + 0.85) });
-  const u = back1(pr(t, END + 0.9, END + 1.2)); box(540, 1520, 340 * u + 1, 56 * u + 1, 'rgba(160,30,40,0.97)');
+  const g = SUBT.g; g.save(); g.fillStyle = 'rgba(10,10,20,0.93)'; g.fillRect(0, 1180, W, 740); g.restore();
+  wtext(SUBT, 'अपने फ़ैमिली ग्रुप में भेजो 🥹', 540, 1290, { size: 62, col: '#f6e7c9', reveal: pr(t, END + 0.05, END + 0.45) });
+  wtext(SUBT, 'और दादा-दादी को एक बार फ़ोन कर लो ❤️', 540, 1385, { size: 48, col: '#ffd36a', reveal: pr(t, END + 0.45, END + 0.85) });
+  const u = back1(pr(t, END + 0.9, END + 1.2)); box(540, 1520, 340 * u + 1, 56 * u + 1, 'rgba(59,63,143,0.97)');
   wtext(SUBT, 'अगला पन्ना कल', 540, 1544, { size: 64 * u + 1, col: K.white });
   wtext(SUBT, 'Subscribe & Follow करो · @pannapalatkahani', 540, 1650, { size: 44, col: '#ffd36a', reveal: pr(t, END + 1.3, END + 1.8) });
 }
@@ -317,59 +296,39 @@ function endCard(t) {
 let ready = false;
 export function frame(comp, t) {
   if (!ready) { build(); ready = true; }
-  const S = shotAt(t); SEPIA = S.sepia || 0;
-  poseWorld(t, S);
-  scene.updateMatrixWorld(true);
+  const S = shotAt(t);
+  poseWorld(t, S); scene.updateMatrixWorld(true);
   const e = eio(clamp((t - S.t[0]) / (S.t[1] - S.t[0])));
   let pos, look, fov = lerp(S.fov[0], S.fov[1], e);
-  if (S.track) { const h = headW(C.rinku); pos = [h.x + 0.05, 1.68, h.z + 1.25]; look = [h.x, h.y - 0.05, h.z]; }
-  else { pos = S.p[0].map((v, i) => lerp(v, S.p[1][i], e)); look = S.lkC ? headW(C[S.lkC]).toArray().map((v, i) => v + (i === 1 ? -0.04 : 0)) : S.lk[0].map((v, i) => lerp(v, S.lk[1][i], e)); }
-  if (S.zoomU) {   // zoom from the group to Uncle's face
-    const z = S.zoomU.length > 2 ? eio(pr(t, S.zoomU[2], S.zoomU[3])) : S.loop ? 1 : eio(pr(t, 0.6, 2.2));
-    const hu = headW(C.uncle).toArray(); look = look.map((v, i) => lerp(v, hu[i], z)); fov = lerp(S.fov[0], S.fov[1], z);
-  }
-  const shk = (t0, d, a) => t > t0 && t < t0 + d ? a * (1 - pr(t, t0, t0 + d)) : 0, sa = shk(T_STING1, 0.5, 0.02) + shk(T_STING2, 0.6, 0.03);
+  if (S.track) { const h = headW(C.pinky); pos = [h.x + 0.15, 1.62, h.z - 1.3]; look = [h.x, h.y - 0.08, h.z]; }
+  else { pos = S.p[0].map((v, i) => lerp(v, S.p[1][i], e)); look = S.lkC ? headW(C[S.lkC]).toArray().map((v, i) => v + (S.lkOff ? S.lkOff[i] : i === 1 ? -0.05 : 0)) : S.lk[0].map((v, i) => lerp(v, S.lk[1][i], e)); }
+  const shk = (t0, d, a) => t > t0 && t < t0 + d ? a * (1 - pr(t, t0, t0 + d)) : 0, sa = shk(T_BANG, 0.4, 0.02) + shk(T_SLAM, 0.5, 0.03) + shk(T_MSG3, 0.4, 0.012);
   pos = [pos[0] + sa * Math.sin(t * 61), pos[1] + sa * Math.cos(t * 53), pos[2]];
   cam.fov = fov; cam.updateProjectionMatrix(); cam.position.set(...pos); cam.lookAt(V(...look));
   scene.updateMatrixWorld(true);
   const Sh = shapes(snap(N, scene, cam), { minArea: 14 });
   [SC, FACE, FACER].forEach(clearGroup); [GLOW, FX, SUBK, SUBT].forEach(clear);
-  // darkness: the generator dies (G2 from T_DARK, G3, G4), flickering back; lights fully back at T_H
-  const dark = (S.dark || (S.set === 'G2' && t > T_DARK)) ? (hash(Math.floor(t * 9)) > 0.82 ? 0.22 : S.set === 'G3' ? 0.55 : 0.66) : 0;
-  const blink = t > T_VANISH - 0.1 && t < T_VANISH + 0.15;
-  drawRegions(Sh); if (!dark) glows(Sh, 1);
+  drawRegions(Sh); glows(Sh, 1);
+  for (const ph of [PK_PHONE, DADI_PHONE, TABLE_PHONE]) phoneGlow(ph, 1);
   const Fc = faces(t, S);
-  for (const k of ALL) {   // each face masked to its OWN head (so a face behind another head never shows through it)
+  for (const k of ALL) {
     if (!shown(C[k].head)) continue;
     clearGroup(FT); faceOn(FT, C[k], { ...LOOKS[k], ...Fc[k], exp: Fc[k].exp, t }, 300 + 40 * ALL.indexOf(k)); maskTo(FT, Sh, [HEADN[k]]);
     for (const L of ['k', 'f', 'l']) { const g = FACE[L].g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(FT[L].c, 0, 0); g.restore(); }
   }
-  if (S.sepia) for (const L of [FACE.f, FACE.l]) { const g = L.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(150,100,50,0.4)'; g.fillRect(0, 0, W, H); g.restore(); }
-  if (['A', 'C1', 'C2', 'C3', 'F2', 'I1'].includes(S.set) && !S.sepia) nameBoard();
   { const g = FX.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-    if (S.tint === 'haldi') { g.fillStyle = 'rgba(255,205,40,0.2)'; g.fillRect(0, 0, W, H); }
-    if (S.tint === 'mehndi') { g.fillStyle = 'rgba(60,150,70,0.16)'; g.fillRect(0, 0, W, H); }
-    if (S.sepia) { g.fillStyle = S.sepia > 1 ? 'rgba(70,45,20,0.28)' : 'rgba(70,40,10,0.18)'; g.fillRect(0, 0, W, H); }
-    if (dark) { g.fillStyle = `rgba(4,6,18,${dark})`; g.fillRect(0, 0, W, H); }
-    if (blink) { g.fillStyle = 'rgba(4,6,18,0.85)'; g.fillRect(0, 0, W, H); }
-    if (S.set === 'G3') { const h = proj(V(2.4, 0.75, 5.0)); const gr = g.createRadialGradient(h[0], h[1], 0, h[0], h[1], 420); gr.addColorStop(0, 'rgba(200,215,255,0.32)'); gr.addColorStop(1, 'rgba(200,215,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-    if (S.set === 'G4' && t > T_BEHIND) {   // a cold light on Uncle's face behind him
-      const h = proj(headW(C.uncle)); const gr = g.createRadialGradient(h[0], h[1], 0, h[0], h[1], 260); gr.addColorStop(0, 'rgba(190,210,255,0.28)'); gr.addColorStop(1, 'rgba(190,210,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+    if (!S.set.startsWith('E')) { g.fillStyle = S.dim ? 'rgba(8,12,40,0.5)' : 'rgba(8,12,40,0.28)'; g.fillRect(0, 0, W, H); } else { g.fillStyle = 'rgba(255,230,170,0.08)'; g.fillRect(0, 0, W, H); }
+    if (S.set === 'H5') { const h = proj(V(60.0, 1.95, -2.1)); const gr = g.createRadialGradient(h[0], h[1], 0, h[0], h[1], 520); gr.addColorStop(0, `rgba(255,230,170,${0.3 * pr(t, T_PH, T_PH + 0.6)})`); gr.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
     const fl = (t0, d, a0, col = '255,255,255') => { if (t > t0 && t < t0 + d) { g.fillStyle = `rgba(${col},${a0 * (1 - pr(t, t0, t0 + d))})`; g.fillRect(0, 0, W, H); } };
-    fl(T_STING1, 0.3, 0.5); fl(T_STING2, 0.35, 0.6); fl(T_H, 0.4, 0.5, '255,240,200'); fl(T_96, 0.3, 0.6, '255,235,200'); fl(T_71, 0.3, 0.6, '255,235,200');
-    for (const s of SH) if (s.screen && Math.abs(t - s.t[0]) < 0.12 && s.t[0] > 0) fl(s.t[0], 0.12, 0.9);   // shutter flash between photos
+    fl(T_MSG3, 0.25, 0.35, '180,220,255'); fl(T_SLAM, 0.2, 0.4);
     if (t >= END) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 0, W, H); }
     g.restore(); }
-  if (S.circ) circleAt(C.uncle, S.set === 'F2' ? T_C96 : S.set === 'I1' ? T_C71 : S.t[0] + 0.5, t);
-  if (S.set === 'A' && !S.loop) circleAt(C.uncle, 1.4, t);
-  if (S.screen) cameraScreen(t, S);
-  if (S.photo) photoFrame(t, S);
-  if (!NOSUBS) { subTo(t); title(t); chips(t, S); }
-  envelope(t);
+  drawUI(t, S);
+  if (!NOSUBS) { subTo(t); title(t); chip(t, S); }
   endCard(t);
   comp.paperCam(CAM.x * 0.6, CAM.y * 0.6, CAM.s / 0.6); comp.clean = true; comp.begin(PAPER);
   comp.group(SC); comp.group(FACER); comp.crayon(GLOW.c); comp.group(FACE); comp.crayon(FX.c); comp.knock(SUBK.c); comp.crayon(SUBT.c);
-  comp.finish({ vig: S.sepia ? 0.6 : dark ? 0.7 : 0.38, emb: 0, bright: 1, lamp: [0.5, 0.5, 1, 0] });
+  comp.finish({ vig: S.set.startsWith('E') ? 0.3 : 0.5, emb: 0, bright: 1, lamp: [0.5, 0.5, 1, 0] });
 }
 export function testFrame(comp, t) { frame(comp, t); }
 
@@ -377,9 +336,8 @@ export function testFrame(comp, t) { frame(comp, t); }
 export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
 SUBS.forEach(S => { if (S.vo) ev(S.vt, 'voice', { id: S.vo, who: S.who }); });
-ev(0, 'crowd', { dur: T_DARK }); ev(0, 'dhol', { dur: T_DARK }); ev(1.4, 'marker'); ev(T_TITLE, 'whoosh');
-for (const t of [T_PH, T_PH + PHD, T_PH + 2 * PHD]) ev(t, 'shutter');
-ev(T_F + 0.3, 'paper'); ev(T_96, 'whoosh'); ev(T_STING1, 'stinger'); ev(T_C96, 'marker'); ev(T_G, 'heartbeat', { dur: T_H - T_G }); ev(T_VANISH, 'flicker');
-ev(T_DARK, 'powerdown'); ev(T_G3, 'flicker'); ev(T_G4 + 0.6, 'flicker'); ev(T_BEHIND, 'breath'); ev(T_STING2, 'stinger');
-ev(T_H, 'powerup'); ev(T_H, 'crowd', { dur: DUR - T_H }); ev(T_H + 2.4, 'shehnai'); ev(T_H4 + 0.4, 'pop'); ev(T_WINK1, 'ting'); ev(T_71, 'whoosh'); ev(T_C71, 'marker'); ev(T_LOOP + 0.6, 'ting'); ev(END, 'write', { dur: 1.6 });
-[['A', 0], ['B', T_TITLE], ['C', T_PH], ['D', T_D], ['E', T_E], ['F', T_F], ['F2', T_96], ['F3', T_F3], ['G', T_G], ['G3', T_G3], ['G4', T_G4], ['H', T_H], ['H2', T_H2], ['H4', T_H4], ['I', T_71], ['L', T_LOOP], ['Z', END], ['S1', T_STING1], ['S2', T_STING2], ['DK', T_DARK], ['W', T_WINK1], ['C71', T_C71]].forEach(([id, t]) => ev(t, 'cue', { id }));
+ev(0, 'night', { dur: T_E }); ev(0.4, 'typing', { dur: 4.8 }); ev(T_MSG1, 'ping'); ev(T_C, 'wind', { dur: T_D + 2 - T_C }); ev(T_C, 'creak'); ev(T_C + 1.6, 'creak'); ev(T_SHUT, 'slam'); ev(T_MSG2 - 0.2, 'buzz'); ev(T_MSG2, 'ping');
+ev(T_E, 'morning', { dur: T_F - T_E }); ev(T_BANG, 'bang'); ev(T_E2, 'rattle', { dur: 1.3 }); ev(T_E4, 'roll', { dur: 2.0 });
+ev(T_F, 'night', { dur: DUR - T_F }); ev(T_F, 'clock', { dur: 4.0 }); ev(T_F, 'steps', { dur: 2.3 }); ev(T_F2, 'typing', { dur: 2.5 }); ev(T_LIT, 'buzz'); ev(T_LIT + 0.2, 'typing', { dur: 1.4 }); ev(T_MSG3, 'ping');
+ev(T_H4, 'wind', { dur: 1.8 }); ev(T_SLAM, 'slam'); ev(T_LOOP + 0.2, 'typing', { dur: 2.5 }); ev(END, 'write', { dur: 1.6 });
+[['A', 0], ['B', T_B], ['C', T_C], ['D', T_D], ['E', T_E], ['E2', T_E2], ['E3', T_E3], ['E4', T_E4], ['F', T_F], ['F2', T_F2], ['F3', T_F3], ['G', T_G], ['HUG', T_HUG], ['H', T_H], ['H2', T_H2], ['M3', T_MSG3], ['H3', T_H3], ['H4', T_H4], ['SL', T_SLAM], ['PH', T_PH], ['L', T_LOOP], ['Z', END]].forEach(([id, t]) => ev(t, 'cue', { id }));

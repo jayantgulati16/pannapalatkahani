@@ -72,8 +72,8 @@ function tag(x, y, txt, col = '#ffd76a', size = 40, bg) { const g = SUBT.g; g.sa
 function digits(L, str, x, y, size, col) { const g = L.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `700 ${size}px 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = col; g.shadowBlur = size * 0.35; g.fillStyle = col; g.fillText(str, x, y); g.restore(); }
 
 const SUBY = 1560;
-const SUBCOL = { N: K.white, R: '#ffe08a', B: '#ffb3d9', U: '#d9d4ff', P: '#ffc9a8', F: '#b8f0c8' };
-const WHO = { R: 'रिंकू', B: 'बुआ', U: 'अंकल', P: 'पापा', F: 'फूफा जी' };
+const SUBCOL = { N: K.white, K: '#bfe0ff', A: '#ffc9a8', M: '#b8f0e0', B: '#ffd36a', D: '#e6d4ff' };
+const WHO = { K: 'पिंकी', A: 'पापा', M: 'मम्मी', B: 'बुआ', D: 'दादी' };
 function subTo(t) {
   const S = SUBS.find(s => t >= s.t0 && t < s.t1); if (!S) return;
   const txt = S.scr ?? S.text; if (!txt) return;

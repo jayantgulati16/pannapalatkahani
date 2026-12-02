@@ -1,4 +1,4 @@
-// शादी का अनजान मेहमान — Ep 16, 3 Dec 2026. Vertical 1080×1920, 24 fps. 3D world drawn in our FLAT look (see Ep 14 README).
+// दादाजी typing… — Ep 17, 4 Dec 2026. Vertical 1080×1920, 24 fps. 3D world drawn in our FLAT look (see Ep 14 README).
 // FIRST 3D EPISODE: the set and the characters are real 3D models (three.js); every frame the 3D render is traced into
 // region outlines (npr3.js) and DRAWN IN OUR FLAT STYLE (solid fill + clean ink line + a darker fill on the shadow side).
 // No crayon strokes, no paper tooth: crayon.js runs with STYLE.clean = true, exactly like Ep 1–13.
