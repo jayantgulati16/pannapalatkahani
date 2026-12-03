@@ -200,3 +200,6 @@
   YouTube 18:30: Ep 16 4 Dec, Battery P1 5, Battery P2 6, Ep 17 7, Ep 18 8, Ep 19 9. Facebook 19:30: Ep 14 4, Ep 15 5, Ep 16 6, Battery P1 7, Battery P2 8, Ep 17 9, Ep 18 10, Ep 19 11 (next free FB day 12 Dec).
   Daily runs: 4–7 Dec are comments-only; the 8 Dec run builds Ep 22 for 9 Dec.
 - 2026-12-03 ~20:25 IST (Jayant: "han kro"): Ep 17 Instagram trigger trig_01QLsxSbpTx6BtfVQFT6vXjB moved to 6 Dec 19:30 — the shift is complete, nothing pending. Instagram: Battery P1 4 Dec, Battery P2 5 Dec, Ep 17 6 Dec, Ep 18 7 Dec, Ep 19 8 Dec.
+- 2026-12-03 ~20:30 IST (Jayant: "ep ulta seeda ho gaya, update krdo"): EPISODE NUMBERS RENUMBERED to match post order. Display number → (old number = dashboard doc id + reel branch, unchanged):
+  Ep 17 Battery 1% भाग 1 (4 Dec) → doc ep20 / reel-ep20 · Ep 18 Battery 1% भाग 2 (5 Dec) → ep21 / reel-ep21 · Ep 19 दादाजी typing… (6 Dec) → ep17 / reel-ep17 · Ep 20 Erase-X भाग 1 (7 Dec) → ep18 / reel-ep18 · Ep 21 Erase-X भाग 2 (8 Dec) → ep19 / reel-ep19 (code folder films/ep-20261206).
+  Dashboard `ep` field + scheduled-task names updated. The दादाजी typing… tasks were made in an older session, so their text still says "Ep 17" and writes to doc ep17 — that is correct (doc id), it is shown as Ep 19. Next NEW episode = Ep 22 (9 Dec, built by the 8 Dec run).
