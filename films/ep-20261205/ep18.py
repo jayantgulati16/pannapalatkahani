@@ -18,8 +18,8 @@ T['rip'] = T['s1_end'] + 0.08                 # rip insert starts
 T['rip_end'] = T['s1_end'] + 1.05
 T['slam'] = T['rip_end'] + 0.02
 T['n1'] = T['rip_end'] + 0.30
-T['s2_cu'] = T['n1'] + 0.48 * D('n1')
-T['s3'] = T['n1'] + D('n1') + 0.35            # phone buzz
+T['s2_cu'] = T['n1'] + 0.30 * D('n1')
+T['s3'] = T['n1'] + D('n1') + 0.95            # phone buzz (hold the crying a beat)
 T['n2'] = T['s3'] + 0.40
 T['app'] = T['s3'] + 2.70                     # cut to the app screen
 T['s4'] = T['n2'] + D('n2') + 0.25            # CU Aarav typing
@@ -76,6 +76,61 @@ FP = Faces(A + 'papa_faces.png', W + 'papa_faces_m.png', 2, 4, 1, (480, 345, 178
 def rgba_png(p):
     a = cv2.imread(p, cv2.IMREAD_UNCHANGED).astype(np.float32) / 255; return np.dstack([a[..., :3], a[..., 3:4]])
 P_WHOLE, P_LEFT, P_RIGHT = rgba_png(W + 'p_whole.png'), rgba_png(W + 'p_left.png'), rgba_png(W + 'p_right.png')
+
+# ---------- crying: dry sad face + crying brows/eyes/mouth patches, real animated tears ----------
+def _ell_mask(cx, cy, rx, ry, fe):
+    m = np.zeros((FA.ch, FA.cw), np.float32); cv2.ellipse(m, (cx, cy), (rx, ry), 0, 0, 360, 1, -1)
+    return cv2.GaussianBlur(m, (0, 0), fe)[..., None]
+_BROW = _ell_mask(330, 300, 150, 34, 10); _EYE6 = _ell_mask(330, 350, 128, 24, 6); _MOUTH6 = _ell_mask(322, 476, 64, 40, 9)
+def cry_face(mouth=None):
+    img = FA.cells[0][0].copy(); c6 = FA.cells[6][0]
+    for m in (_BROW, _EYE6): img = img * (1 - m) + c6 * m
+    src = c6 if mouth is None else FA.cells[mouth][0]
+    img = img * (1 - _MOUTH6) + src * _MOUTH6
+    return img, FA.cells[0][1]
+TEAR_L = np.float32([(262, 371), (259, 398), (258, 428), (262, 460), (271, 492), (284, 522), (298, 546)])
+TEAR_R = np.float32([(408, 371), (412, 398), (416, 430), (418, 462), (416, 492), (412, 514)])
+def _along(P, u):
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L = seg[-1] * min(max(u, 0), 1)
+    i = min(np.searchsorted(seg, L, side='right') - 1, len(P) - 2); f = (L - seg[i]) / max(seg[i + 1] - seg[i], 1e-6)
+    return P[i] + (P[i + 1] - P[i]) * f, seg, L
+# (path, start, roll seconds) relative to the start of the crying close-up
+TEARS = [(TEAR_L, 0.15, 1.5), (TEAR_R, 0.75, 1.3), (TEAR_L, 1.9, 1.2), (TEAR_R, 2.5, 1.1), (TEAR_L, 3.4, 1.1), (TEAR_R, 4.0, 1.0), (TEAR_L, 4.8, 1.0)]
+def draw_tears(img, tl, pre=0.0):
+    """animated tears in face-cell coords. tl = seconds since the crying started (pre = seconds already cried before)"""
+    tl = tl + pre
+    H, Wc = img.shape[:2]; trail = np.zeros((H, Wc), np.float32); drops = []
+    for P, t0, roll in TEARS:
+        q = tl - t0
+        if q < 0: continue
+        well = 0.45
+        if q < well:                                    # tear wells up on the lid
+            drops.append((P[0], 3 + 6.5 * (q / well), 1.0)); continue
+        u = min(1.0, ((q - well) / roll) ** 1.5)         # accelerates down the cheek
+        pos, seg, L = _along(P, u)
+        n = max(2, int(np.searchsorted(seg, L)) + 1)
+        pts = np.vstack([P[:n - 1], pos]).astype(np.int32)
+        cv2.polylines(trail, [pts], False, 1.0, 5, cv2.LINE_AA)
+        if u < 1: drops.append((pos, 9.5, 1.0))
+        else:                                           # drips off the jaw and falls
+            fq = q - well - roll
+            if fq < 0.5: drops.append((P[-1] + np.float32([0, 400 * fq * fq + 30 * fq]), 8.5, 1 - fq / 0.5))
+    tr = cv2.GaussianBlur(trail, (0, 0), 1.2)[..., None] * 0.55
+    img = img * (1 - tr) + np.clip(img * 1.35 + 0.10, 0, 1) * tr               # wet glistening streak
+    hl = np.zeros((H, Wc), np.float32); cv2.polylines(hl, [p.astype(np.int32) - [2, 0] for p in [TEAR_L, TEAR_R]], False, 1.0, 1, cv2.LINE_AA)
+    img = np.clip(img + (hl * (trail > 0.3))[..., None] * 0.35, 0, 1)            # thin specular line on the streak
+    for (x, y), r, a in drops:
+        m = np.zeros((H, Wc), np.float32); cv2.ellipse(m, (int(x), int(y)), (int(r * 0.8), int(r)), 0, 0, 360, 1, -1, cv2.LINE_AA)
+        m = cv2.GaussianBlur(m, (0, 0), 0.8)[..., None] * a
+        rim = np.zeros((H, Wc), np.float32); cv2.ellipse(rim, (int(x), int(y)), (int(r * 0.8), int(r)), 0, 0, 360, 1, 2, cv2.LINE_AA)
+        img = img * (1 - m) + np.clip(img * 1.3 + 0.18, 0, 1) * m
+        img = img * (1 - rim[..., None] * 0.35 * a)
+        cv2.circle(img, (int(x - r * 0.25), int(y - r * 0.35)), max(1, int(r * 0.28)), (1, 1, 1), -1, cv2.LINE_AA)
+    return img
+def sob(tl):
+    """small shoulder/head jerks of a sob: (dy px, rot deg, scale)"""
+    k = max(0.0, math.sin(2 * math.pi * 0.75 * tl)) ** 6
+    return -9 * k, 0.6 * k, 1 + 0.008 * k
 
 def blink_at(t, seed=0.0):
     """natural blink: closed ~0.13 s every ~2.3 s"""
@@ -267,8 +322,10 @@ def frame(t, subs=True):
     elif t < T['s3']:                                    # S2 CU crying
         p = ease((t - T['s2_cu']) / (T['s3'] - T['s2_cu']))
         f = BG_ROOM.render(dict(x=620 - 30 * p, y=1150, z=2.0), blur=14) * 0.8
-        img, al = FA.state(6)
-        f = bust(f, FA, img, al, 'night', 330, 400, FW / 2, 880, 2.35 + 0.12 * p)
+        tl = t - T['s2_cu']
+        img, al = cry_face(); img = draw_tears(img, tl)
+        dy, rot, ss = sob(tl)
+        f = bust(f, FA, img, al, 'night', 330, 400, FW / 2, 880 + dy, (2.35 + 0.22 * p) * ss, rot=rot)
         f = low_fade(vignette(f, 0.4))
     elif t < T['app']:                                   # S3 phone buzz, Aarav standing
         p = ease((t - T['s3']) / (T['app'] - T['s3']))
@@ -292,9 +349,11 @@ def frame(t, subs=True):
         p = ease((t - T['s4']) / (T['s4_scr'] - T['s4']))
         f = BG_ROOM.render(dict(x=650, y=1150, z=2.0), blur=14) * 0.6
         lv = env('a1', t); mouth = 2 if lv > 0.45 else (3 if lv > 0.22 else None)
-        img, al = FA.state(6, mouth=mouth)
+        tl = t - T['s4']
+        img, al = cry_face(mouth); img = draw_tears(img, tl, pre=3.0)
+        dy, rot, ss = sob(tl + 0.5)
         extra = img * np.clip(np.linspace(0.6, -0.2, img.shape[0])[:, None, None], 0, 1) * 0.5 * np.array([1.0, 0.85, 0.2])
-        f = bust(f, FA, img, al, 'night', 330, 400, FW / 2, 880, 2.4 + 0.1 * p, extra=extra)
+        f = bust(f, FA, img, al, 'night', 330, 400, FW / 2, 880 + dy, (2.4 + 0.1 * p) * ss, extra=extra, rot=rot)
         f = low_fade(vignette(f, 0.4))
     elif t < T['s5']:                                    # screen: typing -> confirm -> tap
         f = BG_ROOM.render(dict(x=700, y=1200, z=1.8), blur=20) * 0.5
