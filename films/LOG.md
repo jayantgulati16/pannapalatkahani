@@ -199,3 +199,4 @@
   Instagram: Battery P1 (ep20) 4 Dec, Battery P2 (ep21) 5 Dec, Ep 17 6 Dec (PENDING — its trigger trig_01QLsxSbpTx6BtfVQFT6vXjB could not be changed from this session and still says 4 Dec), Ep 18 7 Dec, Ep 19 8 Dec.
   YouTube 18:30: Ep 16 4 Dec, Battery P1 5, Battery P2 6, Ep 17 7, Ep 18 8, Ep 19 9. Facebook 19:30: Ep 14 4, Ep 15 5, Ep 16 6, Battery P1 7, Battery P2 8, Ep 17 9, Ep 18 10, Ep 19 11 (next free FB day 12 Dec).
   Daily runs: 4–7 Dec are comments-only; the 8 Dec run builds Ep 22 for 9 Dec.
+- 2026-12-03 ~20:25 IST (Jayant: "han kro"): Ep 17 Instagram trigger trig_01QLsxSbpTx6BtfVQFT6vXjB moved to 6 Dec 19:30 — the shift is complete, nothing pending. Instagram: Battery P1 4 Dec, Battery P2 5 Dec, Ep 17 6 Dec, Ep 18 7 Dec, Ep 19 8 Dec.
