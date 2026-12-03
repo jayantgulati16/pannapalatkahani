@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hi" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Erase-X (भाग 2) — Panna Palat Ep 19</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: Mukta; font-weight: 400; src: url(vendor/mukta-devanagari-400-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 700; src: url(vendor/mukta-devanagari-700-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 800; src: url(vendor/mukta-devanagari-800-normal.woff2); }
+@font-face { font-family: MuktaL; font-weight: 800; src: url(vendor/mukta-latin-800-normal.woff2); }
+@font-face { font-family: MuktaL; font-weight: 700; src: url(vendor/mukta-latin-700-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 700; src: url(vendor/jetbrains-mono-latin-700-normal.woff2); }
+@font-face { font-family: Kalam; font-weight: 700; src: url(kalam-devanagari-700-normal.woff2); }
+@font-face { font-family: Kalam; font-weight: 400; src: url(kalam-devanagari-400-normal.woff2); }
+:root { --red: #ff3b52; --amber: #ffc23c; --cyan: #5ee7ff; --gold: #ffd36a; --ink: #f8fafc; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05060a; color: var(--ink); font-family: MuktaL, Mukta, sans-serif; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.clip { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+#bg { object-fit: cover; }
+.badge { position: absolute; left: 44px; top: 74px; padding: 8px 22px; border-radius: 40px; background: rgba(200, 24, 48, .92); font: 800 40px Mukta, sans-serif; letter-spacing: 1px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+.card { position: absolute; left: 60px; top: 190px; max-width: 960px; padding: 14px 26px; border-radius: 16px; background: rgba(10, 12, 22, .88); border: 2.5px solid var(--c, var(--red)); box-shadow: 0 0 28px color-mix(in srgb, var(--c, var(--red)) 45%, transparent); font: 700 34px Mono, Mukta, sans-serif; letter-spacing: 1px; color: #fff; opacity: 0; }
+.card .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--c, var(--red)); margin-right: 14px; transform: translateY(-2px); }
+.card .sub { display: block; font: 700 32px Mukta, sans-serif; letter-spacing: 0; color: #dfe6f2; margin-top: 6px; }
+/* phone screens */
+.phone { position: absolute; left: 105px; top: 250px; width: 870px; height: 1260px; border-radius: 64px; background: #0a0610; border: 10px solid #1a1620; overflow: hidden; opacity: 0; }
+.phone.red { box-shadow: 0 0 90px rgba(255, 40, 70, .55), inset 0 0 120px rgba(255, 30, 60, .25); }
+.phone.gold { box-shadow: 0 0 90px rgba(255, 200, 80, .6), inset 0 0 140px rgba(255, 190, 60, .22); background: #120c04; }
+.phone .bar { position: absolute; left: 44px; right: 44px; top: 30px; display: flex; justify-content: space-between; font: 700 30px Mono, sans-serif; color: #c9cbe0; }
+.phone .title { position: absolute; left: 0; right: 0; top: 110px; text-align: center; font: 800 66px MuktaL, sans-serif; letter-spacing: 2px; }
+.phone .tri { position: absolute; left: 50%; top: 220px; width: 220px; margin-left: -110px; text-align: center; font: 800 190px MuktaL, sans-serif; color: var(--red); text-shadow: 0 0 40px rgba(255,40,70,.8); line-height: 1; }
+.phone .lines { position: absolute; left: 60px; right: 60px; top: 520px; }
+.phone .ln { font: 700 50px Mukta, sans-serif; line-height: 1.35; margin-bottom: 18px; opacity: 0; color: #fff; }
+.ln.big { font-size: 66px; font-weight: 800; color: var(--red); text-shadow: 0 0 22px rgba(255,40,70,.7); }
+.ok { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font: 800 58px Mukta, sans-serif; color: #7dffb0; }
+.meter { position: absolute; left: 60px; right: 60px; top: 520px; text-align: center; }
+.meter .lab { font: 700 44px Mukta, sans-serif; color: #dfe2f0; }
+.meter .num { font: 800 150px Mono, sans-serif; color: var(--red); text-shadow: 0 0 34px rgba(255,40,70,.8); }
+.gbtn { position: absolute; left: 50%; top: 300px; width: 380px; height: 380px; margin-left: -190px; border-radius: 50%; border: 14px solid var(--gold); display: flex; align-items: center; justify-content: center; font: 800 64px MuktaL, sans-serif; color: var(--gold); box-shadow: 0 0 70px rgba(255,200,80,.7), inset 0 0 50px rgba(255,200,80,.35); }
+.price { position: absolute; left: 60px; right: 60px; top: 760px; text-align: center; font: 800 62px Mukta, sans-serif; color: #fff; opacity: 0; }
+.price b { color: var(--gold); }
+.field { position: absolute; left: 90px; right: 90px; top: 950px; height: 130px; border-radius: 26px; border: 4px solid var(--gold); background: rgba(255, 200, 80, .08); opacity: 0; font: 700 46px Mukta, sans-serif; padding: 34px 30px; color: #fff; }
+.caret { display: inline-block; width: 5px; height: 52px; background: var(--gold); vertical-align: middle; }
+/* clock */
+#clock { position: absolute; right: 40px; top: 66px; padding: 10px 22px; border-radius: 18px; background: rgba(10,10,18,.88); border: 3px solid #fff; font: 700 64px Mono, sans-serif; letter-spacing: 2px; opacity: 0; }
+#clock .lb { display: block; font: 700 24px Mukta, sans-serif; letter-spacing: 0; color: #cfd3e6; text-align: center; }
+/* impact */
+.impact { position: absolute; left: 0; right: 0; text-align: center; font: 800 120px Mukta, sans-serif; opacity: 0; text-shadow: 0 8px 0 rgba(0,0,0,.55), 0 0 34px rgba(0,0,0,.6); }
+/* painting insert + diary */
+.shade { position: absolute; inset: 0; background: rgba(4, 4, 10, .55); opacity: 0; }
+#paint { position: absolute; left: 140px; top: 330px; width: 800px; transform-origin: 50% 50%; opacity: 0; filter: drop-shadow(0 20px 40px rgba(0,0,0,.6)); }
+#ring { position: absolute; left: 470px; top: 600px; width: 190px; height: 190px; border-radius: 50%; border: 8px solid var(--red); opacity: 0; box-shadow: 0 0 24px rgba(255,40,70,.7); }
+#diary { position: absolute; left: 80px; top: 230px; width: 920px; height: 1280px; border-radius: 18px; background: #f6efd9 repeating-linear-gradient(#f6efd9 0 92px, #a9c6e6 92px 95px); box-shadow: 0 30px 80px rgba(0,0,0,.6); opacity: 0; overflow: hidden; }
+#diary:before { content: ''; position: absolute; left: 110px; top: 0; bottom: 0; width: 4px; background: #e46a6a; }
+#diary .date { position: absolute; right: 60px; top: 40px; font: 400 44px Kalam, sans-serif; color: #2b3a6b; }
+#diary .hw { position: absolute; left: 150px; right: 50px; font: 700 70px Kalam, sans-serif; color: #1f2d5c; line-height: 95px; clip-path: inset(0 100% 0 0); }
+#diary .sig { position: absolute; right: 90px; font: 700 64px Kalam, sans-serif; color: #1f2d5c; clip-path: inset(0 100% 0 0); }
+#blot { position: absolute; left: 470px; top: 610px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(70,110,200,.45), rgba(70,110,200,.15) 60%, rgba(70,110,200,0) 72%); transform: scale(0); }
+/* subtitles */
+.sub { position: absolute; left: 60px; right: 60px; top: 1545px; text-align: center; opacity: 0; }
+.sub .box { display: inline-block; padding: 16px 30px 20px; border-radius: 22px; background: rgba(8, 9, 16, .82); font: 800 52px Mukta, sans-serif; line-height: 1.3; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.sub .who { display: inline-block; padding: 2px 18px; border-radius: 30px; font: 800 32px Mukta, sans-serif; margin-bottom: 10px; color: #111; }
+.r { color: var(--red); } .y { color: var(--amber); } .c { color: var(--cyan); }
+.flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff6d8, #ffd36a 45%, rgba(255,190,60,.0) 80%); opacity: 0; }
+.redpulse { position: absolute; inset: 0; box-shadow: inset 0 0 220px rgba(255, 20, 50, .75); opacity: 0; }
+.endbg { position: absolute; inset: 0; background: linear-gradient(rgba(5,6,12,.0), rgba(5,6,12,.86) 35%); opacity: 0; }
+.end1 { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font: 800 96px Mukta, sans-serif; color: var(--gold); opacity: 0; }
+.end2 { position: absolute; left: 0; right: 0; top: 960px; text-align: center; font: 700 56px Mukta, sans-serif; color: #fff; opacity: 0; }
+.end3 { position: absolute; left: 140px; right: 140px; top: 1110px; text-align: center; padding: 16px; border-radius: 50px; background: rgba(200, 24, 48, .95); font: 800 50px Mukta, sans-serif; opacity: 0; }
+.end4 { position: absolute; left: 0; right: 0; top: 1250px; text-align: center; font: 700 44px MuktaL, Mukta, sans-serif; color: var(--amber); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="66.43" data-width="1080" data-height="1920" data-fps="24">
+  <video id="bg" class="clip" src="bg.mp4" muted playsinline data-start="0" data-duration="66.43" data-track-index="0"></video>
+  <audio id="mix" src="mixn.wav" data-start="0" data-duration="66.43" data-track-index="1"></audio>
+
+  <div class="clip" data-start="0" data-duration="66.43" data-track-index="2">
+    <div class="redpulse" id="redpulse"></div>
+    <!-- recap -->
+    <div class="card" id="c0" style="--c: var(--red)"><span class="dot"></span>पिछली बार · भाग 1<span class="sub">आरव ने Erase-X से पापा का गुस्सा मिटाया…</span></div>
+    <!-- red app screen -->
+    <div class="phone red" id="redphone">
+      <div class="bar"><span>06:09</span><span>ERASE-X</span><span>5G ▮▮▮</span></div>
+      <div class="ok" id="okline">Erase-X · काम पूरा हुआ ✓</div>
+      <div class="meter" id="meter"><div class="lab">आरव से जुड़ी यादें</div><div class="num" id="memnum">2,847</div></div>
+      <div class="title" id="rtitle" style="opacity:0;color:var(--red)">SYSTEM ALERT</div>
+      <div class="tri" id="tri" style="opacity:0">⚠</div>
+      <div class="lines">
+        <div class="ln" id="w1">चेतावनी।</div>
+        <div class="ln" id="w2">जिस याद में गुस्सा था…</div>
+        <div class="ln" id="w3">…उसी में फ़िक्र भी थी।</div>
+        <div class="ln big" id="w4">आरव की हर याद मिट गई।</div>
+      </div>
+    </div>
+    <div class="card" id="c1" style="--c: var(--amber); top: 190px"><span class="dot"></span>06:12 AM · पापा सैर पर</div>
+    <div class="impact" id="i5" style="top: 760px; color: var(--red)">सिर्फ़ 5 मिनट</div>
+    <div id="clock"><span id="clk">05:00</span><span class="lb">पापा लौटने तक</span></div>
+    <div class="card" id="c2" style="--c: var(--amber)"><span class="dot"></span>पापा का कमरा · अलमारी</div>
+    <!-- painting insert -->
+    <div class="shade" id="shade1"></div>
+    <img id="paint" src="p_taped.png" />
+    <div id="ring"></div>
+    <div class="card" id="c3" style="--c: var(--cyan); top: 190px"><span class="dot"></span>सबूत #1 · कल रात वाली पेंटिंग<span class="sub">फाड़ी गई… और रात में ही टेप से जोड़ी गई</span></div>
+    <!-- diary -->
+    <div class="shade" id="shade2"></div>
+    <div id="diary">
+      <div class="date">2 दिसंबर · रात 1:40</div>
+      <div class="hw" id="h1" style="top: 180px">मेरा बेटा बहुत बड़ा</div>
+      <div class="hw" id="h2" style="top: 275px">आर्टिस्ट बनेगा।</div>
+      <div class="hw" id="h3" style="top: 465px">बस उसे थोड़ा सख़्त</div>
+      <div class="hw" id="h3b" style="top: 560px">बना रहा हूँ…</div>
+      <div class="hw" id="h4" style="top: 750px">ताकि दुनिया उसे</div>
+      <div class="hw" id="h4b" style="top: 845px">तोड़ न सके।</div>
+      <div class="sig" id="sig" style="top: 1010px">— पापा</div>
+      <div id="blot"></div>
+    </div>
+    <!-- gold restore -->
+    <div class="phone gold" id="goldphone">
+      <div class="bar"><span>06:16</span><span>ERASE-X</span><span>5G ▮▮▮</span></div>
+      <div class="title" style="color: var(--gold)">RESTORE</div>
+      <div class="gbtn" id="gbtn">↺</div>
+      <div class="price" id="price">क़ीमत: <b>आपकी एक याद</b></div>
+      <div class="field" id="field">कौन-सी? <span class="caret" id="caret"></span></div>
+    </div>
+    <div class="flash" id="flash"></div>
+    <div class="impact" id="iok" style="top: 820px; color: #fff; font-family: MuktaL, Mukta">✓ RESTORED</div>
+    <div class="impact" id="iaarav" style="top: 330px; color: var(--amber); font-size: 110px">आरव!!</div>
+    <div class="impact" id="ilove" style="top: 300px; color: #fff; font-size: 84px; line-height: 1.25">डाँट में भी<br><span style="color: #ff6b8a">प्यार होता है ❤️</span></div>
+    <!-- end card -->
+    <div class="endbg" id="endbg"></div>
+    <div class="end1" id="e1">कहानी पूरी ❤️</div>
+    <div class="end2" id="e2">पापा को ये वीडियो भेजो</div>
+    <div class="end3" id="e3">Subscribe &amp; Follow करो</div>
+    <div class="end4" id="e4">@pannapalatkahani · अगला पन्ना कल</div>
+    <div class="badge" id="badge">भाग 2</div>
+  </div>
+
+  <div class="clip" id="subs" data-start="0" data-duration="66.43" data-track-index="3"></div>
+</div>
+<script src="timeline.js"></script>
+</body>
+</html>
