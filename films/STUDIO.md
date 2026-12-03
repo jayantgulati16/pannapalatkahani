@@ -69,7 +69,19 @@ LOOK 2 in films/ep-20261204/p_main.js (?look=2): blinks, flip-kick shakes, dutch
 Finding: with our FLAT walls the blur barely shows (blurring a flat colour changes nothing); it pays off only with painted/textured
 backgrounds. Use blinks + camera rules from Ep 18 on; painted backgrounds + blur = a separate look upgrade (ask Jayant).
 
-## LOOK from Ep 18 (Jayant, 2 Dec: "aur detailing honi chahiye. Strong krna hai. Next episode banayege. Fir krege")
+## LOOK from Ep 18 = 2.5D PAINTED (Jayant, 3 Dec, after the Pinky test: "yeh toh badiya lag rhaa hai… views bhar bhar k ayege")
+Replaces the 3D-characters look below (Jayant: "3d mein character ache nhi dekh rahe"). Pipeline + notes: films/look-2_5d (README.md).
+- Art comes from JAYANT's Gemini app (his Pro plan, no API bill; never generate images via the API key). After the topic pick,
+  send him ready-to-paste prompts in ONE message, all to be run in one Gemini chat so the style stays the same:
+  per character a sheet (front + 3/4 + the 2–3 poses the story needs, arms slightly away from the body, plain light-grey bg),
+  per main character a 6-face sheet (neutral, eyes closed, aa, oo, ee, + the story's emotion), and one 9:16 background per set
+  (no people, rich set dressing). Same style line in every prompt: "Painted 2D cartoon style, soft brush shading, warm rim light".
+- Build: depth map (Depth-Anything ONNX) per background → depth-parallax camera; characters as relit cut-out cards with contact
+  shadows; close-ups = face sheets over a lens-blurred background; blink/lip-sync by face-part patches; Gemini voices as before.
+- Keep the Gemini sparkle out of frame; follow Instagram's AI-label rule for AI art + voice.
+- Old plan, kept for reference only:
+
+## (superseded) LOOK from Ep 18 (Jayant, 2 Dec: "aur detailing honi chahiye. Strong krna hai. Next episode banayege. Fir krege")
 Build Ep 18 (and on) with LOOK 3 made STRONGER, starting from films/ep-20261204 (?look=3 code: paintTextures, TEXN, blur, blinks,
 dutch roll, flip-kick shakes) and make it the default (no query flag):
 - textures more visible (soft-light alpha up, bigger plaster blotches, darker wood grain, visible tile grout, richer block prints);
