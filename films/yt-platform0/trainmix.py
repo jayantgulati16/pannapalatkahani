@@ -43,7 +43,14 @@ dep = loop[idx]; add(dep*env(len(dep), 0.8, 2.2)[:, None]*np.linspace(1, 0.35, l
 # drone + a stinger at the slam
 dr = lp(tone(55, DUR, True)*0.5+tone(55.4, DUR, True)*0.5, 240)*np.linspace(0.04, 0.11, N); add(np.stack([dr, np.roll(dr, 300)], 1), 0)
 cl = sum(tone(f, 2.6, True) for f in (233.1, 246.9, 261.6, 277.2)); add(lp(cl, 2400)*env(len(cl), 0.03, 1.8)*0.03, 24.6)
+# voices on their own bus; everything else ducks ~11 dB under speech (Jayant: narration was buried under the train)
+vox = np.zeros_like(mix); venv = np.zeros(N)
 for v, t0 in (("n3a", 0.5), ("v1", 14.8), ("n3b", 18.6)):
-    x, _ = sf.read(HERE/f"voice/proc/{v}.wav"); add(x, t0, 1.0, 0.25 if v == "v1" else 0)
+    x, _ = sf.read(HERE/f"voice/proc/{v}.wav"); i = int(t0*SR); n = min(len(x), N-i)
+    pan = 0.25 if v == "v1" else 0
+    vox[i:i+n] += np.stack([x[:n]*(1-max(pan, 0)), x[:n]*(1+min(pan, 0))], 1)*1.15
+    e = np.abs(x[:n]); e = np.convolve(e, np.ones(4800)/4800, "same"); venv[i:i+n] = np.maximum(venv[i:i+n], (e > 0.01).astype(float))
+venv = np.convolve(venv, np.ones(int(0.3*SR))/int(0.3*SR), "same")
+mix = mix*(1 - 0.72*np.clip(venv, 0, 1))[:, None] + vox
 mix[:int(0.4*SR)] *= np.linspace(0, 1, int(0.4*SR))[:, None]; mix[-int(1.0*SR):] *= np.linspace(1, 0, int(1.0*SR))[:, None]
 sf.write(HERE/"out/train_mix.wav", np.tanh(mix*1.1)/1.1, SR); print("ok")
