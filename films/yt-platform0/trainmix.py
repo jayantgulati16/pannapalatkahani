@@ -17,8 +17,16 @@ def tone(f, d, saw=False):
 rain, _ = sf.read(HERE/"out/rain-and-thunders__humanoide9000__324588.wav")
 add(rain[int(40*SR):int(40*SR)+int(17.5*SR)]*env(int(17.5*SR), 0.5, 0.3)[:, None], 0, 0.16)   # muffled through the coach
 add(rain[int(10*SR):int(10*SR)+int(14*SR)]*env(int(14*SR), 0.3, 0.5)[:, None], 17.5, 0.45)
+# REAL running-train recording (Jayant, 4 Dec), looped, slowing down (resampled lower) to the stop at 5.2
+run, _ = sf.read(HERE/"out/train-running__jayant.wav")
+loop = np.concatenate([run]*3)
+seg = loop[:int(5.6*SR)]
+k = np.linspace(1.0, 0.55, len(seg))                      # playback-rate ramp = braking
+idx = np.cumsum(k).astype(int); idx = idx[idx < len(loop)]
+slow = loop[idx]; g = np.linspace(1.0, 0.0, len(slow))**0.7
+add(slow*g[:, None], 0, 0.75)
 # moving train: rumble + clickety-clack slowing down to the stop at 5.2
-n = int(5.6*SR); r = lp(np.cumsum(rng.standard_normal(n))*0.002, 380); r /= np.max(np.abs(r)); add(r*np.linspace(1, 0.1, n)*0.5, 0)
+n = int(5.6*SR); r = lp(np.cumsum(rng.standard_normal(n))*0.002, 380); r /= np.max(np.abs(r)); add(r*np.linspace(1, 0.1, n)*0.2, 0)
 t = 0.0
 while t < 5.1:
     sp = 1 - t/5.4; gap = 0.18/max(sp, 0.12)
@@ -37,7 +45,8 @@ for k in (18.2, 18.6, 19.3, 19.7, 20.3, 20.8, 21.4, 21.9):
     add(lp(nz(0.1), 900)*np.exp(-np.linspace(0, 10, int(0.1*SR)))*0.35, k)
 for k in range(6):
     add(lp(nz(0.3), 500)*np.exp(-np.linspace(0, 8, int(0.3*SR)))*0.85, 24.6+k*0.05+k*0.04, 1.0, -0.5+k*0.2)
-n = int(6*SR); r = lp(np.cumsum(rng.standard_normal(n))*0.002, 300); r /= np.max(np.abs(r)); add(r*env(n, 1.0, 2.5)*0.45, 25.6, 1.0, -0.4)
+dep = loop[:int(6*SR)]; k = np.linspace(0.45, 1.15, len(dep)); idx = np.cumsum(k).astype(int); idx = idx[idx < len(loop)]
+dep = loop[idx]; add(dep*env(len(dep), 0.8, 2.2)[:, None]*np.linspace(1, 0.35, len(dep))[:, None], 25.6, 0.8, -0.4)
 # drone + a stinger at the slam
 dr = lp(tone(55, DUR, True)*0.5+tone(55.4, DUR, True)*0.5, 240)*np.linspace(0.04, 0.11, N); add(np.stack([dr, np.roll(dr, 300)], 1), 0)
 cl = sum(tone(f, 2.6, True) for f in (233.1, 246.9, 261.6, 277.2)); add(lp(cl, 2400)*env(len(cl), 0.03, 1.8)*0.03, 24.6)
