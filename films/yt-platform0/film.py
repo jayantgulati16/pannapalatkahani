@@ -409,7 +409,7 @@ shot("S14", 356.0, 369.0, '<rect width="1920" height="1080" fill="#040509"/>', "
 # ================================================================================================ EXTRA SCENES (design times 1000+)
 # Jayant 4 Dec ("jesa tume thek lage kro"): all four additions -> ~8 min. They are spliced in by SEGMENTS below.
 VO += [("nf1", 1000.6), ("tw1", 1018.0), ("nf2", 1036.0),
-       ("v6", 1100.5), ("v7", 1107.0), ("nv1", 1113.0),
+       ("v6", 1100.5), ("v7", 1107.0), ("v8", 1112.6), ("nv2", 1118.0),
        ("t2", 1200.6), ("nt1", 1202.4), ("nt2", 1208.6),
        ("nh1", 1300.6), ("mh1", 1307.0), ("rh1", 1313.0), ("nh2", 1319.4)]
 TEXT.update({
@@ -419,6 +419,8 @@ TEXT.update({
     "v6": "विकी: हैलो दोस्तों! <r>लाइव</r> आ गए हैं… प्लेटफ़ॉर्म नंबर ज़ीरो से!|देखो, कोई नहीं है यहाँ।",
     "v7": "विकी: लोग लिख रहे हैं… <r>'भाई पीछे देख'</r>…|अरे यार, पीछे कुछ नहीं है!",
     "nv1": "पर कमेंट्स रुक ही नहीं रहे थे…|और हर कमेंट में <r>एक ही बात</r> थी।",
+    "v8": "विकी: एक मिनट… यहाँ तो <r>नेटवर्क ही नहीं है</r>…|फिर ये लाइव देख कौन रहा है?",
+    "nv2": "और कमेंट करने वालों के नाम…|वही थे, जो उस <r>रजिस्टर</r> में लिखे थे।",
     "t2": "TT: <r>नाम…?</r>",
     "nt1": "नियम में <y>ये सवाल नहीं था</y>।|मेरा मुँह अपने आप खुलने लगा…",
     "nt2": "फिर मुझे रजिस्टर याद आया… <r>मेरा आधा लिखा नाम</r>।|मैंने होंठ दबा लिए… और चुप रहा।",
@@ -428,7 +430,7 @@ TEXT.update({
     "nh2": "आईने में मेरी परछाईं… एक पल… <r>देर से मुड़ी</r>।",
 })
 CARDS += [(1000.8, 1006.0, "FLASHBACK · 1987 · स्टेशन मास्टर आर. के. तिवारी", "#ffd24a"),
-          (1100.4, 1104.5, "● LIVE · विकी", "#ff4a5a"),
+          (1100.4, 1104.5, "● LIVE · विकी · No Service?!", "#ff4a5a"),
           (1200.5, 1203.5, "ये नियम में नहीं था…", "#ff4a5a"),
           (1300.5, 1305.0, "उसी रात · घर, देहरादून · 2:40 AM", "#7f95c0")]
 LIGHTNING += [1009.0, 1022.5]
@@ -500,16 +502,17 @@ live = (sets.vgrad("#05060c", "#0a0d18")
         + f'<g transform="translate(-20,980) scale(1.5)">{vicky("grin", light=True)}</g>'
         + '<rect x="-280" y="-500" width="560" height="1000" fill="#fffbe0" opacity="0.06"/></g>'
         + '<rect x="-250" y="-470" width="110" height="44" rx="8" fill="#ff2a3a"/><text x="-195" y="-438" text-anchor="middle" font-family="KalamL,Kalam" font-weight="700" font-size="28" fill="#fff">LIVE</text>'
-        + '<text id="viewers" x="-120" y="-438" font-family="KalamL,Kalam" font-weight="700" font-size="28" fill="#fff">👁 214</text></g>')
-COMMENTS = [(1102.0, "rahul_07", "bhai kahan hai ye 😂"), (1103.5, "neha.k", "creepy hai yaar"), (1105.0, "ankit__", "bhai peeche dekh 😨"),
-            (1106.2, "tanu", "PEECHE DEKH"), (1107.6, "s_singh", "bench pe koi baitha hai"), (1109.0, "mohit", "uske honth nahi hil rahe 😰"),
-            (1110.4, "priya", "bhaag ja vicky!!"), (1111.6, "ghost_hunter", "wo paas aa raha hai"), (1113.0, "rahul_07", "BHAI PEECHE"),
-            (1114.0, "neha.k", "peeche peeche peeche"), (1114.8, "ankit__", "PEECHE DEKH"), (1115.5, "unknown", "विकी… इधर आ"),
-            (1116.2, "unknown", "विकी… इधर आ"), (1116.8, "unknown", "विकी… इधर आ"), (1117.3, "unknown", "विकी… इधर आ")]
-shot("V1", 1100.0, 1122.0, live, """const n = 214 + Math.floor(clamp((t-1100)/20)*1900); $('viewers').textContent = '👁 ' + (n>=1000? (n/1000).toFixed(1)+'K' : n);
+        + '<text id="viewers" x="-120" y="-438" font-family="KalamL,Kalam" font-weight="700" font-size="28" fill="#fff">👁 2</text>'
+        + '<text x="250" y="-438" text-anchor="end" font-family="KalamL,Kalam" font-weight="700" font-size="24" fill="#ff5d6a">No Service ✕</text></g>')
+COMMENTS = [(1102.0, "suresh_yadav", "bhai kahan hai ye 🙂"), (1103.5, "meena", "aaja… yahin baith ja"), (1105.0, "prakash", "bhai peeche dekh 😨"),
+            (1106.2, "suresh_yadav", "PEECHE DEKH"), (1107.6, "meena", "bench pe koi baitha hai"), (1109.0, "prakash", "uske honth nahi hil rahe"),
+            (1110.4, "tiwari_sm_1987", "niyam padho!! bhaag jao"), (1111.6, "meena", "wo paas aa raha hai"), (1113.4, "suresh_yadav", "network nahi chahiye 🙂"),
+            (1114.6, "prakash", "hum toh yahin hain"), (1115.8, "meena", "peeche peeche peeche"), (1118.4, "rohan_meh", "विकी… इधर आ"),
+            (1119.4, "rohan_meh", "विकी… इधर आ"), (1120.2, "rohan_meh", "विकी… इधर आ"), (1120.9, "rohan_meh", "विकी… इधर आ")]
+shot("V1", 1100.0, 1125.0, live, """const n = Math.min(14, 2 + Math.floor(clamp((t-1100.5)/9)*12)); $('viewers').textContent = '👁 ' + n;
  const c = clamp((t-1103)/18); $('behind').setAttribute('transform',`translate(${lerp(150,60,c)},${lerp(300,560,c)}) scale(${lerp(0.4,1.25,c*c)})`);
  let h=''; const shown = COM.filter(x=>x[0]<=t).slice(-7);
- for(const [a,u,txt] of shown){ const red = u==='unknown' || /PEECHE|peeche|भाग|bhaag/.test(txt);
+ for(const [a,u,txt] of shown){ const red = u==='rohan_meh' || /PEECHE|peeche|भाग|bhaag|yahin|nahi chahiye/.test(txt);
    h += `<div style="opacity:${clamp((t-a)/0.25)};margin-top:10px;background:rgba(10,12,20,0.85);padding:8px 18px;border-radius:12px;border-left:6px solid ${red?'#ff2a3a':'#7f95c0'}"><b style="color:#9fb6e0">@${u}</b> <span style="color:${red?'#ff6a74':'#f4f4f0'}">${txt}</span></div>`; }
  document.getElementById('com').innerHTML=h;
  camera(lerp(1.0,1.08,clamp(lt/22)), 960, 540, t>1117? (noise(t,14)-0.5)*10 : 0, 0);""".replace("COM", json.dumps(COMMENTS, ensure_ascii=False)),
@@ -546,7 +549,7 @@ shot("N1", 1300.0, 1328.0, n1, """// Bruno barks at the hallway; Mummy comes wit
  camera(t<1317? lerp(1.0,1.15,clamp(lt/17)) : lerp(1.15,1.6,ease(clamp((t-1317)/3))), t<1317? 1100 : lerp(1100,980,clamp((t-1317)/3)), t<1317? 560 : lerp(560,480,clamp((t-1317)/3)));""",
      rain=False, vig=0.95, flashmul=0)
 
-SEGMENTS = [(0, 107), (1000, 1044), (107, 128), (1100, 1122), (128, 198), (1200, 1220), (198, 305), (1300, 1328), (305, 369)]
+SEGMENTS = [(0, 107), (1000, 1044), (107, 128), (1100, 1125), (128, 198), (1200, 1220), (198, 305), (1300, 1328), (305, 369)]
 
 def out_time(td):
     """design time -> output time"""

@@ -129,13 +129,13 @@ shot("S6e", 158.0, 171.0, cu(), """camera(lerp(1.0,1.18,ease(clamp(lt/13))), 820
 live = film.SHOTS[[s["id"] for s in film.SHOTS].index("V1")]
 lsvg = re.sub(r'\+?<g transform="translate\(-20,980\) scale\(1.5\)">.*?</g>(?=<rect x="-280" y="-500")', '', live["svg"], count=1, flags=re.S)
 lsvg = lsvg.replace('<rect x="-280" y="-500" width="560" height="1000" fill="#fffbe0" opacity="0.06"/>', R("vl", "vicky") + '<rect x="-280" y="-500" width="560" height="1000" fill="#fffbe0" opacity="0.06"/>', 1)
-shot("V1", 1100.0, 1122.0, lsvg, live["js"].replace("camera(", """rig('vl',{t, x:-20, y:980, s:1.5, face:-1, pose:blendPose([[0,'gesture'],[1107,'laugh'],[1109,'gesture'],[1113,'vlog']],t), seed:1,
+shot("V1", 1100.0, 1125.0, lsvg, live["js"].replace("camera(", """rig('vl',{t, x:-20, y:980, s:1.5, face:-1, pose:blendPose([[0,'gesture'],[1107,'laugh'],[1109,'gesture'],[1112.4,'vlog'],[1118.2,'listen']],t), seed:1,
    hop:(t>1107&&t<1109)? -Math.abs(Math.sin(t*9))*10:0, nod:Math.sin(t*5)*3, lip: lipAt(LIP.v6,t)||lipAt(LIP.v7,t),
-   expr: t<1113? {mouth:'grin',brow:'raised'} : {mouth:'frown',brow:'worried',sweat:true}, look: t>1116.5&&t<1117.6? [8,0] : [-2,0], blink:autoBlink(t,0.5)});
+   expr: t<1112.4? {mouth:'grin',brow:'raised'} : {mouth:'frown',brow:'worried',eyes: t>1118.2?'wide':'open',sweat:true}, look: (t>1114.2&&t<1115.4)||(t>1120.8)? [8,0] : [-2,0], blink:autoBlink(t,0.5)});
  camera(""", 1), html=live["html"], rain=False)
 
 # ------------------------------------------------------------------------------------------------ build pages
-SEG1 = [(0, 107), (1000, 1044), (107, 128), (1100, 1122), (128, 171)]
+SEG1 = [(0, 107), (1000, 1044), (107, 128), (1100, 1125), (128, 171)]
 def out_time(td):
     acc = 0.0
     for a, b in SEG1:

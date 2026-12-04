@@ -71,3 +71,6 @@ ok nh1 && say nh1 Charon "$NAR" "Style: calm, a little too calm. Say ONLY these 
 ok mh1 && say mh1 Despina "$MUM" "Style: sleepy, worried whisper at night. Say ONLY these words. Pace: slow." "रोहन…? इतनी रात को अंधेरे में क्या कर रहा है, बेटा?"
 ok rh1 && say rh1 Charon "$NAR" "Style: soft, cold, without turning around. Say ONLY these words. Pace: slow." "कुछ नहीं, मम्मी… बस ख़ुद को देख रहा था।"
 ok nh2 && say nh2 Charon "$NAR" "Style: chilling whisper. Say ONLY these words. Pace: slow." "आईने में मेरी परछाईं… एक पल… देर से मुड़ी।"
+# ---- LIVE logic fix (Jayant 4 Dec: "Network nhi hai. Toh Vicky live kese kr pa rahaa hai")
+ok v8 && say v8 Puck "$VIK" "Style: the smile fades, confused, uneasy, quieter. Say ONLY these words. Pace: medium." "एक मिनट… यहाँ तो नेटवर्क ही नहीं है… फिर ये लाइव देख कौन रहा है?"
+ok nv2 && say nv2 Charon "$NAR" "Style: cold whisper, a chilling realisation. Say ONLY these words. Pace: slow." "और कमेंट करने वालों के नाम… वही थे, जो उस रजिस्टर में लिखे थे।"
