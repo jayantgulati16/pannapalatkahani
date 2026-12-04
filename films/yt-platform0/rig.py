@@ -170,6 +170,9 @@ POSES = {
     "reach":   dict(armN=-84, foreN=-8, handN=-10, armF=-20, foreF=-40, lean=9, neck=6, thighN=-14, shinN=10, thighF=8, shinF=6),
     "recoil":  dict(armN=-24, foreN=136, handN=30, armF=-30, foreF=-128, lean=-8, neck=-8),
     "mouth":   dict(armN=4, foreN=166, handN=30, armF=-14, foreF=-90, lean=-3, neck=-4),
+    "sit":     dict(armN=-14, foreN=-60, handN=-10, armF=-8, foreF=-60, lean=4, neck=4, thighN=-84, shinN=86, footN=0, thighF=-80, shinF=82),
+    "doze":    dict(armN=-30, foreN=-40, armF=-22, foreF=-44, lean=10, neck=22, thighN=-84, shinN=86, thighF=-80, shinF=82),
+    "sitvlog": dict(armN=-150, foreN=-10, armF=-26, foreF=-50, lean=0, neck=-2, thighN=-84, shinN=86, thighF=-80, shinF=82),
     "phone":   dict(armN=-36, foreN=-104, handN=-20, armF=4, foreF=-10, lean=2, neck=12),
 }
 
