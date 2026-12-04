@@ -137,3 +137,56 @@ rig.POSES.update({
     "hips":   dict(armN=20, foreN=-110, handN=20, armF=-20, foreF=110, lean=-2, neck=-4),
     "beckon": dict(armN=-70, foreN=-80, handN=-30, armF=6, foreF=-8, lean=4, neck=6),
 })
+
+# ------------------------------------------------------------------------------------------------ BRUNO (side view, faces left)
+def rig_dog(n):
+    C, CS, W = "#c98a4b", "#9c6532", "#f3e6d2"
+    def legp(part, x, col=C):
+        return (f'<g id="{n}_{part}" data-p="{x},-120">' + tube([(x, -120), (x + 2, -66), (x, -18)], 30, col, CS)
+                + flat(f"M{x-18},-20 L{x+22},-20 L{x+24},0 L{x-20},0 Z", W, 4) + "</g>")
+    g = f'<g id="{n}"><g id="{n}_flip"><ellipse cx="0" cy="4" rx="130" ry="14" fill="#000" opacity="0.35"/><g id="{n}_bob">'
+    g += f'<g id="{n}_tail" data-p="108,-180">' + shaded("M104,-176 C150,-220 160,-280 128,-290 C118,-262 126,-222 96,-190 Z", C, CS, sw=4.5) + "</g>"
+    g += legp("legBF", 66) + legp("legFF", -84)
+    g += f'<g id="{n}_body" data-p="0,-160">' + shaded("M-120,-190 C-120,-250 120,-250 130,-180 C136,-120 100,-100 0,-100 C-100,-100 -126,-130 -120,-190 Z", C, CS, sw=5)
+    g += f'<g id="{n}_hack" style="display:none">' + "".join(line(f"M{x},-238 L{x+6},-262", 4, CS) for x in range(-60, 100, 16)) + "</g>"
+    g += flat("M-130,-200 C-120,-150 -100,-130 -80,-124 C-90,-170 -100,-200 -130,-200Z", W, 4) + "</g>"
+    g += legp("legBN", 96) + legp("legFN", -54)
+    # head (pivot at the neck), ears, snout, jaw variants, eye variants
+    h = f'<g id="{n}_head" data-p="-112,-205"><g transform="translate(-150,-250)">'
+    for s in (-1, 1):
+        h += f'<g data-a="{n}_ears" data-v="up">' + shaded(f"M{30*s},-40 L{50*s},-104 L{66*s},-34 Z", C, CS, sw=4.5) + '</g>'
+        h += f'<g data-a="{n}_ears" data-v="flat" style="display:none">' + shaded(f"M{30*s},-40 L{76*s},-62 L{66*s},-26 Z", C, CS, sw=4.5) + '</g>'
+    h += shaded("M-64,-10 C-70,-70 70,-70 64,-10 C60,30 30,50 0,50 C-30,50 -60,30 -64,-10 Z", C, CS, sw=5)
+    h += f'<g data-a="{n}_jaw" data-v="shut">' + shaded("M-74,10 C-90,10 -96,40 -80,56 C-60,66 -30,60 -20,40 C-30,20 -50,10 -74,10 Z", W, "#d8c8b0", sw=4.5) + '</g>'
+    h += (f'<g data-a="{n}_jaw" data-v="open" style="display:none">' + shaded("M-74,4 C-92,2 -100,26 -86,34 C-60,36 -30,30 -20,24 C-30,8 -50,2 -74,4 Z", W, "#d8c8b0", sw=4.5)
+          + flat("M-88,40 C-70,44 -40,40 -24,30 L-20,50 C-40,70 -76,78 -96,62 Z", "#5c1d26", 4)
+          + "".join(flat(f"M{x},36 L{x+4},46 L{x+8},36 Z", "#fff", 2) for x in (-84, -66, -48)) + flat("M-80,58 C-66,66 -50,64 -40,56 L-46,72 C-60,78 -76,74 -80,58Z", "#ff7a8a", 3) + '</g>')
+    h += '<ellipse cx="-88" cy="18" rx="11" ry="8" fill="#1b1416"/>'
+    for x in (-24, 24):
+        h += f'<g data-a="{n}_eye" data-v="happy"><circle cx="{x}" cy="-10" r="8" fill="#1b1416"/><circle cx="{x+2}" cy="-13" r="2.6" fill="#fff"/></g>'
+        h += (f'<g data-a="{n}_eye" data-v="angry" style="display:none"><circle cx="{x}" cy="-8" r="7" fill="#1b1416"/>'
+              + line(f"M{x-12},{-22 + (6 if x < 0 else -6)} L{x+12},{-22 - (6 if x < 0 else -6)}", 4) + '</g>')
+        h += f'<g data-a="{n}_eye" data-v="sad" style="display:none"><circle cx="{x}" cy="-6" r="7" fill="#1b1416"/>' + line(f"M{x-12},{-18 - (6 if x < 0 else -6)} L{x+12},{-18 + (6 if x < 0 else -6)}", 4) + '</g>'
+    h += "</g></g>"
+    g += h
+    g += flat("M-104,-190 C-80,-170 -60,-180 -50,-200 L-58,-212 C-70,-196 -86,-190 -100,-204 Z", "#d61f3c", 3.5)
+    g += '<circle cx="-78" cy="-184" r="7" fill="#e8c04a" stroke="#15121c" stroke-width="2.5"/>'
+    return g + "</g></g></g></g>"
+
+rig.RIG_JS += r"""
+function dog(n, o){ // o: {t,x,y,s,face(1=left),mood:'growl'|'bark'|'whimper'|'happy', lunge:0..1, trot:phase|0}
+  const t=o.t, bark = o.mood==='bark' && (Math.floor(t*5)%2===0);
+  show(n+'_jaw', bark ? 'open' : (o.mood==='growl' && Math.floor(t*3)%3===0 ? 'open':'shut'));
+  show(n+'_eye', o.mood==='whimper' ? 'sad' : (o.mood==='happy' ? 'happy' : 'angry'));
+  show(n+'_ears', o.mood==='whimper' ? 'flat' : 'up');
+  document.getElementById(n+'_hack').style.display = (o.mood==='bark'||o.mood==='growl') ? '' : 'none';
+  rot(n+'_head', bark ? -14 : (o.mood==='whimper' ? 18 : -4 + Math.sin(t*3)*2));
+  rot(n+'_tail', o.mood==='happy' ? Math.sin(t*14)*20 : (o.mood==='whimper' ? 40 : -10 + Math.sin(t*20)*4));
+  const L = o.lunge||0, tr = o.trot||0, sw = tr ? Math.sin(tr*Math.PI*2)*24 : 0;
+  rot(n+'_legFN', -L*30 + sw); rot(n+'_legFF', -L*24 - sw); rot(n+'_legBN', L*20 - sw); rot(n+'_legBF', L*16 + sw);
+  rot(n+'_body', -L*6);
+  const jerk = bark ? -6 : 0, crouch = o.mood==='whimper' ? 18 : 0;
+  document.getElementById(n+'_bob').setAttribute('transform', `translate(${-L*60},${jerk + crouch - (tr? Math.abs(Math.sin(tr*Math.PI*2))*6 : 0)})`);
+  document.getElementById(n).setAttribute('transform', `translate(${o.x},${o.y}) scale(${o.s*(o.face||1)},${o.s})`);
+}
+"""

@@ -74,3 +74,6 @@ ok nh2 && say nh2 Charon "$NAR" "Style: chilling whisper. Say ONLY these words. 
 # ---- LIVE logic fix (Jayant 4 Dec: "Network nhi hai. Toh Vicky live kese kr pa rahaa hai")
 ok v8 && say v8 Puck "$VIK" "Style: the smile fades, confused, uneasy, quieter. Say ONLY these words. Pace: medium." "एक मिनट… यहाँ तो नेटवर्क ही नहीं है… फिर ये लाइव देख कौन रहा है?"
 ok nv2 && say nv2 Charon "$NAR" "Style: cold whisper, a chilling realisation. Say ONLY these words. Pace: slow." "और कमेंट करने वालों के नाम… वही थे, जो उस रजिस्टर में लिखे थे।"
+# ---- Bruno scene (Jayant 4 Dec: Bruno barks, tries to bite, Mummy scolds and ties him)
+ok m4 && say m4 Despina "$MUM" "Style: shocked, scolding the dog sharply, loud. Say ONLY these words. Pace: fast." "ब्रूनो! चुप! बस कर!"
+ok m5 && say m5 Despina "$MUM" "Style: puzzled, a little embarrassed, worried, half-laughing to her son. Say ONLY these words. Pace: medium." "पता नहीं आज ब्रूनो को तुझे देखकर क्या हो गया है…"

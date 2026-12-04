@@ -69,6 +69,17 @@ def pitch(x, semis):
     return resample(x, int(len(x) / r))
 def noise(d): return rng.standard_normal(int(d * SR))
 
+DOG = load(HERE / "../sounds/dog-bark__dragon-studio__pixabay-450454.mp3")   # REAL barks (Pixabay, Jayant)
+DOG_ON = [0.02, 0.3, 0.54, 1.1, 2.2, 2.44, 2.74, 3.38, 3.68, 4.38, 4.76, 5.40]
+_bk = [0]
+def bark(t, g=0.55, pitch=1.0):
+    if t is None: return
+    k = _bk[0] % (len(DOG_ON) - 1); _bk[0] += 1
+    seg = DOG[int(DOG_ON[k] * SR): int(min(DOG_ON[k + 1], DOG_ON[k] + 0.45) * SR)]
+    seg = seg * env(len(seg), 0.003, 0.05)[:, None]
+    if abs(pitch - 1) > 0.01: seg = resample(seg, int(len(seg) / pitch))
+    add("sfx", seg * g * 1.6, t, 1.0, 0.3)
+
 # ------------------------------------------------------------------ voices (+ character effects)
 FX = {
     "k1": lambda x: reverb(lp(x, 3500), 3.0, 0.55) * 0.9,
@@ -274,8 +285,7 @@ add("sfx", (tone(2600, 0.06) + tone(3900, 0.06)) * np.exp(-np.linspace(0, 10, in
 add("sfx", (tone(2600, 0.06) + tone(3900, 0.06)) * np.exp(-np.linspace(0, 10, int(0.06 * SR))) * 0.08, O(296.5))
 # night at home: barks, clock, mirror sting
 for k in (1300.8, 1301.5, 1302.1, 1303.4, 1304.0):
-    bk = bp(noise(0.18), 300, 1500) * np.exp(-np.linspace(0, 6, int(0.18 * SR))) * 0.5
-    add("sfx", reverb(bk, 1.0, 0.35), O(k), 1.0, -0.5)
+    bark(O(k), 0.45, 1.0)
 for k in np.arange(1300.2, 1328.0, 1.0):
     add("sfx", hp(noise(0.02), 3000) * np.exp(-np.linspace(0, 10, int(0.02 * SR))) * 0.12, O(k), 1.0, 0.4)
 stinger(O(1318.4), 0.05, 233.1); subdrop(O(1318.4), 0.4)
@@ -300,6 +310,24 @@ horn(O(341.2), 0.07); run_train(O(341.0), 5.0, 0.8, 0.3, 0.6, 0.5, 1.0)
 stinger(O(349.0), 0.04, 233.1)
 musicbox(O(357.0), (1046.5, 1244.5, 932.3, 830.6, 1046.5), 0.7, 0.05)
 
+# Bruno scene (design 1400-1425): doorbell, growl, barks, snaps, yelp, whimpers, spoon; S13a (1500-1514): doors, horn, departure
+for k, f in enumerate((880, 698.5)):
+    add("sfx", reverb(tone(f, 0.6) * np.exp(-np.linspace(0, 5, int(0.6 * SR))) * 0.08, 1.0, 0.3), O(1399.9 + k * 0.45) if O(1399.9) else O(1400.0 + k * 0.45))
+growl(O(1400.4), 1.8, 0.3)
+for k in np.arange(1402.0, 1411.2, 0.42):
+    bark(O(k + rng.uniform(-0.05, 0.05)), 0.5, rng.uniform(0.9, 1.15))
+for k in (1405.3, 1405.9, 1406.6, 1407.2):
+    add("sfx", lp(noise(0.06), 2500) * np.exp(-np.linspace(0, 12, int(0.06 * SR))) * 0.5, O(k), 1.0, 0.2)   # teeth snapping
+for k in np.arange(1411.4, 1425.0, 1.6):
+    wh = tone(900, 0.5, vib=0.06, vibf=7) * env(int(0.5 * SR), 0.05, 0.3) * 0.05
+    add("sfx", wh, O(k), 1.0, 0.5)
+room(O(1400.0), 25.0, 0.04); birds(O(1400.0), 25.0)
+add("sfx", (tone(2600, 0.06) + tone(3900, 0.06)) * np.exp(-np.linspace(0, 10, int(0.06 * SR))) * 0.08, O(1418.4))
+add("sfx", (tone(2600, 0.06) + tone(3900, 0.06)) * np.exp(-np.linspace(0, 10, int(0.06 * SR))) * 0.08, O(1418.7))
+rain_bed(O(1500.0), 14.0, 0.42); drone(O(1500.0), 14.4, 0.09, 49.0)
+for k in range(6):
+    add("sfx", lp(noise(0.3), 500) * np.exp(-np.linspace(0, 8, int(0.3 * SR))) * 0.85, O(1506.0 + k * 0.09), 1.0, -0.5 + k * 0.2)
+horn(O(1506.6), 0.07); run_train(O(1507.0), 7.0, 0.45, 1.2, 0.8, 0.8, 2.2)
 # ------------------------------------------------------------------ duck + sum
 duck = np.convolve(vo_env, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
 duck = (1 - 0.72 * np.clip(duck, 0, 1)).astype(np.float32)[:, None]
