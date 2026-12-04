@@ -145,6 +145,8 @@ export function coachExterior(p, x0, opts = {}) {
   const wins = [];
   for (let x = -Lc + 2.3; x < Lc - 2.0; x += 1.45) {
     const w = box(g, winCol, x - 0.45, 1.55, 1.6, x + 0.45, 2.55, 1.63, { em: winEm, ei: lit === 'sick' ? 0.9 : 0.5 });
+    if (lit === 'sick' && opts.people !== false) { const sp = silhouettes(Math.round((x + 31) * 7)); sp.position.set(x, 2.02, 1.636); g.add(sp); }
+    if (opts.eyes && lit === 'dark' && Math.round(x * 10) % 3 === 0) { const e = eyesPlane(); e.position.set(x, 2.1, 1.64); g.add(e); }
     for (let k = -0.36; k <= 0.37; k += 0.12) cyl(g, 0xa8b0bc, x + k, 2.05, 1.645, 0.012, 1.0, 'y', 6, { ink: false });
     wins.push(w);
   }
@@ -157,7 +159,7 @@ export function coachExterior(p, x0, opts = {}) {
     for (const hx of [dx - 0.55, dx + 0.55]) cyl(g, 0xe8c04a, hx, 1.5, 1.68, 0.025, 1.6, 'y', 8);   // grab rails
     box(g, 0x2b2f3a, dx - 0.45, 0.1, 1.6, dx + 0.45, 0.16, 1.95); box(g, 0x2b2f3a, dx - 0.45, 0.3, 1.6, dx + 0.45, 0.36, 1.85);  // steps
   }
-  if (opts.num) textPlane(g, opts.num, 0, 3.4, 1.63, 2.6, 0.9, opts.numCol || '#e9ece6', null, 0, 'bold 260px Kalam');
+  if (opts.num) textPlane(g, opts.num, opts.numX ?? 0, 3.4, 1.63, 2.6, 0.9, opts.numCol || '#e9ece6', null, 0, 'bold 260px Kalam');
   // undercarriage, bogies, wheels
   box(g, 0x15171f, -Lc + 0.5, -0.2, -1.3, Lc - 0.5, 0.45, 1.3);
   const wheels = [];
@@ -166,6 +168,47 @@ export function coachExterior(p, x0, opts = {}) {
     for (const wx of [bx - 0.9, bx + 0.9]) { const w = cyl(g, 0x3a3f4a, wx, -0.4, 1.25, 0.46, 0.12, 'z', 16); wheels.push(w); cyl(g, 0x8a93a8, wx, -0.4, 1.32, 0.12, 0.04, 'z', 10); }
   }
   g.userData = { doors, wheels, wins };
+  return g;
+}
+
+function silhouettes(seed) {
+  const c = document.createElement('canvas'); c.width = 180; c.height = 200; const g = c.getContext('2d');
+  let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  const n = 1 + Math.floor(rnd() * 3);
+  for (let k = 0; k < n; k++) {
+    const x = 30 + (k + 0.5) * (120 / n) + (rnd() - 0.5) * 16, y = 70 + rnd() * 20, tilt = (rnd() - 0.5) * 0.4;
+    g.save(); g.translate(x, y); g.rotate(tilt); g.fillStyle = '#07080c';
+    g.beginPath(); g.ellipse(0, 0, 20, 26, 0, 0, Math.PI * 2); g.fill(); g.fillRect(-8, 20, 16, 20);
+    g.beginPath(); g.moveTo(-44, 200); g.bezierCurveTo(-44, 70, -24, 44, 0, 42); g.bezierCurveTo(24, 44, 44, 70, 44, 200); g.fill();
+    g.fillStyle = '#e8f0ff'; g.fillRect(-10, -4, 6, 3); g.fillRect(4, -4, 6, 3); g.restore();
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.0), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+  return m;
+}
+function eyesPlane() {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 64; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 32, 0, 64, 32, 40); gr.addColorStop(0, 'rgba(200,215,255,0.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 64);
+  g.fillStyle = '#eef3ff'; g.beginPath(); g.ellipse(48, 32, 7, 4, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(80, 32, 7, 4, 0, 0, 7); g.fill();
+  return new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+}
+export function bloodHand(p, x, y, z) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(179,22,44,0.92)';
+  g.beginPath(); g.ellipse(64, 80, 26, 30, 0, 0, 7); g.fill();
+  for (const [dx, h] of [[-24, 40], [-9, 52], [6, 54], [21, 46]]) { g.beginPath(); g.roundRect(64 + dx - 6, 80 - 26 - h, 12, h + 10, 6); g.fill(); }
+  g.beginPath(); g.roundRect(30, 76, 14, 34, 7); g.fill(); g.fillRect(56, 104, 6, 24); g.fillRect(72, 106, 5, 18);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.45), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.position.set(x, y, z); p.add(m); return m;
+}
+export function fields(p) {   // daytime countryside outside the coach (x < -1.7), slides along z
+  const g = grp(p);
+  box(g, 0x6cc46a, -60, -1.2, -200, -1.8, -1.0, 200, { ink: false });
+  box(g, 0x4ea84c, -60, -1.0, -200, -12, -0.95, 200, { ink: false });
+  for (let z = -200; z < 200; z += 9) {
+    const x = -6 - ((z * 37) % 17 + 17) % 17;
+    cyl(g, 0x6b4a2e, x, 0.2, z, 0.12, 2.4, 'y', 6);
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.2, 10, 8), mat(0x3a9a4a)); crown.position.set(x, 2.0, z); g.add(ink(crown, 50));
+  }
+  for (let z = -200; z < 200; z += 14) { cyl(g, 0x5a5a66, -3.0, 1.2, z, 0.06, 4.4, 'y', 6); }
   return g;
 }
 
