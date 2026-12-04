@@ -20,11 +20,11 @@ add(rain[int(10*SR):int(10*SR)+int(14*SR)]*env(int(14*SR), 0.3, 0.5)[:, None], 1
 # REAL running-train recording (Jayant, 4 Dec), looped, slowing down (resampled lower) to the stop at 5.2
 run, _ = sf.read(HERE/"out/train-running__jayant.wav")
 loop = np.concatenate([run]*3)
-seg = loop[:int(5.6*SR)]
-k = np.linspace(1.0, 0.55, len(seg))                      # playback-rate ramp = braking
-idx = np.cumsum(k).astype(int); idx = idx[idx < len(loop)]
-slow = loop[idx]; g = np.linspace(1.0, 0.0, len(slow))**0.7
-add(slow*g[:, None], 0, 0.75)
+n_ = int(6.0*SR); tt_ = np.arange(n_)/SR
+k = np.where(tt_ < 3.0, 1.0, np.maximum(0.45, 1.0 - (tt_-3.0)/2.2*0.55))   # full speed till 3.0 s, then braking
+idx = np.cumsum(k).astype(int) % len(loop)
+slow = loop[idx]; g = np.where(tt_ < 3.6, 1.0, np.clip(1 - (tt_-3.6)/1.8, 0, 1))
+add(slow*g[:, None], 0, 1.25)
 # moving train: rumble + clickety-clack slowing down to the stop at 5.2
 n = int(5.6*SR); r = lp(np.cumsum(rng.standard_normal(n))*0.002, 380); r /= np.max(np.abs(r)); add(r*np.linspace(1, 0.1, n)*0.2, 0)
 t = 0.0
