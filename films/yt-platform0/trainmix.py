@@ -25,15 +25,8 @@ k = np.where(tt_ < 3.0, 1.0, np.maximum(0.45, 1.0 - (tt_-3.0)/2.2*0.55))   # ful
 idx = np.cumsum(k).astype(int) % len(loop)
 slow = loop[idx]; g = np.where(tt_ < 3.6, 1.0, np.clip(1 - (tt_-3.6)/1.8, 0, 1))
 add(slow*g[:, None], 0, 1.25)
-# moving train: rumble + clickety-clack slowing down to the stop at 5.2
-n = int(5.6*SR); r = lp(np.cumsum(rng.standard_normal(n))*0.002, 380); r /= np.max(np.abs(r)); add(r*np.linspace(1, 0.1, n)*0.2, 0)
-t = 0.0
-while t < 5.1:
-    sp = 1 - t/5.4; gap = 0.18/max(sp, 0.12)
-    for k in (0, 0.09):
-        c = hp(nz(0.05), 900)*np.exp(-np.linspace(0, 8, int(0.05*SR)))*0.5; add(c, t+k, 1.0, -0.2)
-    t += gap
-br = bp(nz(2.2), 2500, 6500)*env(int(2.2*SR), 0.2, 0.6)*(1+0.6*np.sin(np.arange(int(2.2*SR))/SR*2*np.pi*9)); add(br*0.22, 3.4)
+# (synth rumble + clickety-clack removed: Jayant heard two train sounds — only the real recording now)
+br = bp(nz(2.2), 2500, 6500)*env(int(2.2*SR), 0.2, 0.6)*(1+0.6*np.sin(np.arange(int(2.2*SR))/SR*2*np.pi*9)); add(br*0.10, 3.4)
 add(lp(nz(0.5), 300)*np.exp(-np.linspace(0, 6, int(0.5*SR)))*0.9, 4.95)     # jolt thump
 # idle coach: fan hum, a snore
 add(np.stack([lp(nz(17.5), 200)*0.05]*2, 1), 0)
