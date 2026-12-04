@@ -63,11 +63,13 @@ scene.add(new THREE.AmbientLight(0x5a6aa0, 0.75));
 const moon = new THREE.DirectionalLight(0x8aa0e0, 0.5); moon.position.set(3, 8, 6); scene.add(moon);
 const tube = new THREE.PointLight(0xe0f07a, 26, 16, 1.3); tube.position.set(0, 3.4, 2.5); scene.add(tube);
 const sick = new THREE.PointLight(0xb8e04a, 14, 10, 1.5); sick.position.set(0, 2.2, 0.5); scene.add(sick);
+for (const lx of [28, 44]) { const L = new THREE.PointLight(0xe0f07a, 30, 18, 1.2); L.position.set(lx, 3.4, 1.6); scene.add(L); }
+const jl = new THREE.PointLight(0x9fb6ff, 10, 14, 1.3); jl.position.set(34, 2.2, 3.0); scene.add(jl);
 T.platform(scene, {}); const rails = T.rails(scene); rails.position.z = -1.8;
 const train = T.grp(scene, 0, 0, -1.8);
 const C = [T.coachExterior(train, -45.2, {lit:'sick'}), T.coachExterior(train, -22.6, {lit:'sick'}), T.coachExterior(train, 0, {lit:'sick'}),
-           T.coachExterior(train, 22.6, {lit:'dark', body:0x22252f, stripe:0x3a3f4a, num:'00', numX:-7.5, eyes:true}),
-           T.coachExterior(train, 45.2, {lit:'dark', body:0x22252f, stripe:0x3a3f4a, num:'01', numX:-7.5, eyes:true})];
+           T.coachExterior(train, 22.6, {lit:'dark', body:0x23262f, stripe:0x4a505e, num:'00', numX:7.0, eyes:true}),
+           T.coachExterior(train, 45.2, {lit:'dark', body:0x23262f, stripe:0x4a505e, num:'01', numX:-7.0, eyes:true})];
 const head = T.glowSprite(train, 'rgba(255,250,220,1)', -56.4, 2.6, 1.7, 9, 0.95);
 const hand = T.bloodHand(train, 8.0, 2.05, 1.66);
 """
@@ -81,20 +83,26 @@ BUILD_STOP = TRAIN_SET + r"""
 window.set3D = function(t){
   train.position.x = 0;
   const slap = (t>0.6 && t<2.8) ? 1 + 0.18*Math.abs(Math.sin(t*9)) : 1; hand.scale.set(slap, slap, 1); hand.visible = t>0.6;
-  const pan = Math.min(1, Math.max(0, (t-7)/7)); const e = pan<.5?2*pan*pan:1-Math.pow(-2*pan+2,2)/2;
-  const zoom = Math.min(1, Math.max(0, (t-14.2)/4));
-  const cx = 1 + e*13, cz = 7.2 - zoom*1.6;
-  T.setCam([cx, 1.6, cz], [cx - 1.2, 1.7 + zoom*0.3, -1.5], 52 - zoom*10); T.render();
+  const E = u => u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, cl = u => Math.min(1, Math.max(0, u));
+  // lit coaches (0-6) -> truck + pull back to the junction where BOTH dark coaches 00 and 01 stand side by side (7-16)
+  // -> push in on the two doors, 00 on the left, 01 on the right (16-23)
+  const a = E(cl((t-6.5)/5.5)), b = E(cl((t-16.0)/3.5));
+  scene.fog.density = 0.05 - a*0.025;
+  let cx = 4 + a*(33.9-4), cz = 7.2 + a*2.0 - b*1.8, fov = 52 + a*6 - b*12, lx = cx - 1.0 + a*0.9, ly = 1.6 + a*0.6 + b*0.4;
+  cx += b*(-0.0); T.setCam([cx, 1.6 + a*0.5 - b*0.3, cz], [lx, ly, -1.5], fov); T.render();
   return { P: T.project };
 };"""
 shot("S9a", 226.0, 233.0, "", "window.shotJS = function(t){ window.set3D(t); };", kind="3d", build=BUILD_ARR, off=226.0, rain=True, vig=0.9, flashmul=0)
 shot("S9b", 233.0, 256.0, R("ro"), """window.shotJS = function(t){ const A = window.set3D(t);
-  const run = clamp((t-15.0)/4.5), climb = clamp((t-19.6)/1.0);
-  const x = lerp(2.0, 12.6, run), z = lerp(1.1, 0.95, run) + lerp(0, -1.15, climb), y = lerp(0, 0.45, climb);
+  // Rohan waits at the junction looking from 00 to 01, then walks to 00's door (32.6) and climbs in; 01's door is 2.6 m further
+  const arrive = clamp((t-8.0)/3.0), go = clamp((t-17.4)/1.6), climb = clamp((t-19.4)/1.0);
+  const x = lerp(26.0, 30.6, arrive) + lerp(0, 2.0, go), z = lerp(1.6, 1.2, arrive) + lerp(0, -0.25, go) + lerp(0, -1.15, climb), y = lerp(0, 0.45, climb);
   const p = A.P([x, y, z]); const s = p.h/830*1.02;
-  rig('ro',{t, x:p.x, y:p.y, s, face:1, pose:blendPose([[0,'recoil'],[3.0,'worried'],[15.0,'idle']],t), walk:(run>0&&run<1)?(t-15)*2.4:0, seed:2,
-    expr:{brow:'worried', eyes:'wide', mouth: t<3? 'O':'frown', sweat:true}, look:[5,-1], blink:false});
-  $('ro').setAttribute('opacity', t<20.6 ? 1 : 1-clamp((t-20.6)/0.8));
+  const look01 = (t>12.2 && t<13.6) || (t>15.0 && t<15.8);
+  rig('ro',{t, x:p.x, y:p.y, s, face: look01 ? 1 : (t>11 && t<17.4 ? -1 : 1), pose:blendPose([[0,'worried'],[11.0,'idle'],[14.2,'worried'],[17.4,'idle']],t),
+    walk:(arrive>0&&arrive<1)?(t-8)*2.2:((go>0&&go<1)?(t-17.4)*1.8:0), seed:2,
+    expr:{brow:'worried', eyes:'wide', mouth:'frown', sweat:true}, look:[5,-3], nod:-8, blink:false});
+  $('ro').setAttribute('opacity', t<8.0 ? 0 : (t<20.6 ? 1 : 1-clamp((t-20.6)/0.8)));
 };""", kind="3d", build=BUILD_STOP, off=233.0, rain=True, vig=0.9, flashmul=0)
 
 # ---------------------------------------------------------------------------------------------- S9c: cold hands, black
