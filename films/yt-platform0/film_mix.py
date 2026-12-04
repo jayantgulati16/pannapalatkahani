@@ -5,7 +5,9 @@ import json, numpy as np, soundfile as sf, subprocess, pathlib
 from scipy.signal import fftconvolve, butter, sosfilt, resample, resample_poly
 
 HERE = pathlib.Path(__file__).parent
-TL = json.load(open(HERE / "timeline.json"))
+import os
+TL = json.load(open(HERE / os.environ.get("TL", "timeline.json")))
+OUTNAME = os.environ.get("OUTWAV", "film_mix.wav")
 SEG = TL["segments"]
 SR = 48000
 DUR = TL["out_total"]
@@ -18,7 +20,7 @@ def O(td):
     for a, b in SEG:
         if a <= td <= b: return acc + td - a
         acc += b - a
-    raise ValueError(td)
+    return None
 
 def load(path):
     path = pathlib.Path(path)
@@ -32,6 +34,7 @@ def load(path):
     return x
 
 def add(b, x, t, gain=1.0, pan=0.0):
+    if t is None: return
     if x.ndim == 1:
         x = np.stack([x * (1 - max(pan, 0)), x * (1 + min(pan, 0))], 1)
     i = int(t * SR)
@@ -97,11 +100,13 @@ for vid, td, to in TL["vo"]:
 rain = load(HERE / "../sounds/rain-and-thunders__humanoide9000__324588.mp3")
 hb = load(HERE / "../sounds/heartbeat-80bpm__loudernoises__332819.flac")
 def rain_bed(a, d, g=0.5, off=0.0):
+    if a is None: return
     k = int((a * 1.37 + off) * SR) % (len(rain) - int(d * SR) - SR) if len(rain) > d * SR + SR else 0
     seg = rain[k:k + int(d * SR)]
     while len(seg) < int(d * SR): seg = np.concatenate([seg, rain[: int(d * SR) - len(seg)]])
     add("amb", seg * env(len(seg), 0.3, 0.3)[:, None], a, g)
 def rumble(a, d, g=0.35, clack=True, bright=False):
+    if a is None: return
     n = int(d * SR); x = lp(np.cumsum(rng.standard_normal(n)) * 0.002, 400 if not bright else 900)
     x = x / (np.max(np.abs(x)) + 1e-9)
     if clack:
@@ -110,12 +115,15 @@ def rumble(a, d, g=0.35, clack=True, bright=False):
             i = int(k * SR); x[i:i + len(c)] += c[: len(x) - i]
     add("amb", x * env(n, 0.4, 0.4), a, g)
 def room(a, d, g=0.05):
+    if a is None: return
     add("amb", lp(noise(d), 300) * env(int(d * SR), 0.3, 0.3), a, g)
 def birds(a, d):
+    if a is None: return
     for k in np.arange(0.5, d, 1.7):
         f = rng.uniform(2800, 4200); c = tone(f, 0.18, vib=0.08, vibf=28) * env(int(0.18 * SR), 0.01, 0.1) * 0.05
         add("amb", c, a + k + rng.uniform(0, 0.6), 1.0, rng.uniform(-0.6, 0.6))
 def crackle(a, d):
+    if a is None: return
     x = np.zeros(int(d * SR))
     idx = rng.integers(0, len(x), int(d * 40)); x[idx] = rng.uniform(-0.5, 0.5, len(idx))
     add("amb", hp(x, 1500) * 0.4, a)
@@ -125,7 +133,8 @@ EXT_NIGHT = {"A", "C", "S3b", "S4a", "S4b", "S5b", "S6a", "S6c", "S6d", "S6e", "
 for s in TL["shots"]:
     a, d, sid = s["out0"], s["t1"] - s["t0"], s["id"]
     if sid in EXT_NIGHT: rain_bed(a, d, 0.42 if sid not in ("V1", "S5a", "S12b") else 0.25)
-    if sid == "S3a": rumble(a, d, 0.30); rain_bed(a, d, 0.12)
+    if sid == "TI": rain_bed(a, d, 0.12)
+    if sid == "TE": rain_bed(a, d, 0.42)
     if sid in ("S10a", "S10b"): rumble(a, d, 0.22, bright=True); birds(a, d)
     if sid == "S11a": room(a, d, 0.04); birds(a, d)
     if sid == "N1": room(a, d, 0.03)
@@ -134,16 +143,18 @@ for s in TL["shots"]:
 
 # ------------------------------------------------------------------ music bed: drone with an intensity curve (night parts)
 def drone(a, d, lvl=0.10, base=55.0):
+    if a is None: return
     x = (tone(base, d, "saw") * 0.5 + tone(base * 1.007, d, "saw") * 0.5 + tone(base * 1.5, d) * 0.25)
     x = lp(x, 240) * env(int(d * SR), 1.5, 1.5) * lvl
     add("mus", np.stack([x, np.roll(x, 300)], 1), a)
 for s in TL["shots"]:
     a, d, sid = s["out0"], s["t1"] - s["t0"], s["id"]
-    if sid in EXT_NIGHT or sid in ("S4c", "S3a", "N1", "F1", "F2", "F3"):
+    if sid in EXT_NIGHT or sid in ("S4c", "TI", "TE", "N1", "F1", "F2", "F3"):
         lvl = {"C": 0.12, "S7b": 0.14, "S9b": 0.15, "S9c": 0.16, "T1b": 0.14, "S12c": 0.13, "S13": 0.13, "N1": 0.10}.get(sid, 0.08)
         drone(a, d + 0.4, lvl, 49.0 if sid in ("S12a", "S12b", "S12c", "S13", "N1") else 55.0)
 
 def heartbeat(a, d, s0=1.0, s1=1.6, g0=0.3, g1=0.8):
+    if a is None: return
     t0, pos, seg = a, 0.0, 0.75
     while t0 < a + d:
         u = (t0 - a) / d; sp = s0 + (s1 - s0) * u
@@ -155,17 +166,29 @@ heartbeat(O(14.8), 15.5); heartbeat(O(181.0), 15.0, 1.1, 1.7); heartbeat(O(240.0
 heartbeat(O(1206.0), 13.0, 1.1, 1.6); heartbeat(O(98.5), 8.0, 1.0, 1.3, 0.2, 0.5)
 
 def stinger(t, g=0.04, root=233.1):
+    if t is None: return
     cl = sum(tone(root * r, 2.6, "saw", vib=0.003, vibf=6) for r in (1, 1.06, 1.122, 1.189, 2.0))
     add("mus", reverb(lp(cl, 2400) * env(len(cl), 0.04, 1.6) * g, 2.5, 0.4), t)
 def subdrop(t, g=0.6):
+    if t is None: return
     x = np.sin(2 * np.pi * np.cumsum(np.linspace(70, 28, int(2.5 * SR))) / SR) * np.exp(-np.linspace(0, 3, int(2.5 * SR)))
     add("sfx", x * g, t)
 def musicbox(t, notes=(1046.5, 1244.5, 932.3, 830.6), gap=0.55, g=0.05):
+    if t is None: return
     for k, f in enumerate(notes):
         add("mus", reverb(tone(f, 1.6) * np.exp(-np.linspace(0, 6, int(1.6 * SR))) * g, 1.5, 0.5), t + k * gap, 1.0, 0.3)
+HORN = load(HERE / "../sounds/train-horn__jayant.mp3")[int(0.9 * SR):]   # real horn (Jayant)
+RUN = load(HERE / "../sounds/train-running__jayant.mp3")                    # real running train (Jayant)
 def horn(t, g=0.08):
-    h = (tone(311.1, 2.4, "saw") + tone(370.0, 2.4, "saw") + tone(466.2, 2.4, "saw") * 0.6)
-    add("sfx", reverb(lp(h, 1400) * env(len(h), 0.08, 0.9) * g, 3.5, 0.5), t, 1.0, 0.2)
+    if t is None: return
+    add("sfx", HORN * (g / 0.08) * 0.55, t, 1.0, 0.2)
+def run_train(t, d, k0=1.0, k1=1.0, g=0.8, fade_in=0.3, fade_out=0.5):
+    """real running-train loop, playback rate ramps k0->k1 (braking <1, departing >1)"""
+    if t is None: return
+    n = int(d * SR); loop = np.concatenate([RUN] * (int(d / 5.5) + 3))
+    idx = (np.cumsum(np.linspace(k0, k1, n))).astype(int) % len(loop)
+    x = loop[idx] * env(n, fade_in, fade_out)[:, None]
+    add("amb", x, t, g)
 
 # ------------------------------------------------------------------ SFX in design time (mapped)
 for td, to in TL["lightning"]:
@@ -187,13 +210,14 @@ for s in TL["shots"]:
         d = s["t1"] - s["t0"]; tt = np.arange(int(d * SR)) / SR
         bz = sum(np.sin(2 * np.pi * 100 * k * tt) / k for k in (1, 2, 3, 5)) * 0.035 * env(len(tt), 0.2, 0.2)
         add("amb", bz, s["out0"])
-# train: brakes + door slams + departure
-br = bp(noise(1.6), 2500, 6000) * env(int(1.6 * SR), 0.05, 0.6) * (1 + 0.5 * np.sin(np.arange(int(1.6 * SR)) / SR * 2 * np.pi * 7))
-add("sfx", br * 0.25, O(44.4))
+# train (3D TI/TE): real running sound, braking 41.0-43.2, jolt 43.0, doors slam 62.6, departure 63.6 (no horn)
+run_train(O(38.0), 3.0, 1.0, 1.0, 1.0, 0.2, 0.05); run_train(O(41.0), 2.6, 1.0, 0.45, 1.0, 0.05, 1.6)
+br = bp(noise(2.2), 2500, 6500) * env(int(2.2 * SR), 0.2, 0.6) * (1 + 0.6 * np.sin(np.arange(int(2.2 * SR)) / SR * 2 * np.pi * 9))
+add("sfx", br * 0.10, O(41.4))
+add("sfx", lp(noise(0.5), 300) * np.exp(-np.linspace(0, 6, int(0.5 * SR))) * 0.9, O(42.95))
 for k in range(6):
-    sl = lp(noise(0.25), 500) * np.exp(-np.linspace(0, 9, int(0.25 * SR))) * 0.9
-    add("sfx", sl, O(61.4 + k * 0.13), 1.0, -0.6 + k * 0.24)
-rumble(O(63.0), 6.0, 0.25, clack=True)
+    add("sfx", lp(noise(0.3), 500) * np.exp(-np.linspace(0, 8, int(0.3 * SR))) * 0.85, O(62.6 + k * 0.09), 1.0, -0.5 + k * 0.2)
+run_train(O(63.6), 6.4, 0.45, 1.2, 0.8, 0.8, 2.2)
 # clock that never advances: tick... tick (same tick)
 for k in np.arange(70.2, 84.0, 1.0):
     add("sfx", hp(noise(0.03), 2500) * np.exp(-np.linspace(0, 10, int(0.03 * SR))) * 0.35, O(k))
@@ -223,7 +247,7 @@ stinger(O(195.6), 0.03, 207.7)
 musicbox(O(204.5), (659.3, 784, 880, 784, 659.3, 587.3), 0.9, 0.03)
 # the 1:17 train: horn, arrival rumble, scream glass slaps, door slam, hands stinger, total silence
 horn(O(226.6), 0.1); horn(O(230.4), 0.12)
-rumble(O(227.0), 9.0, 0.45, clack=True)
+run_train(O(227.0), 8.0, 1.3, 0.35, 1.0, 1.5, 1.2)
 for k in (234.2, 234.6, 235.1, 235.4):
     add("sfx", lp(noise(0.08), 1200) * np.exp(-np.linspace(0, 10, int(0.08 * SR))) * 0.6, O(k), 1.0, -0.4)
 add("sfx", lp(noise(0.4), 400) * np.exp(-np.linspace(0, 7, int(0.4 * SR))) * 0.9, O(255.2))
@@ -242,6 +266,7 @@ stinger(O(278.0), 0.035, 246.9)
 for k, f in enumerate((880, 698.5)):
     add("sfx", reverb(tone(f, 0.6) * np.exp(-np.linspace(0, 5, int(0.6 * SR))) * 0.08, 1.0, 0.3), O(287.3 + k * 0.45))
 def growl(t, d, g=0.25):
+    if t is None: return
     n_ = int(d * SR); am = 0.6 + 0.4 * np.sin(np.arange(n_) / SR * 2 * np.pi * 28)
     add("sfx", lp(noise(d), 350) * am * env(n_, 0.2, 0.4) * g, t, 1.0, 0.5)
 growl(O(288.6), 4.0)
@@ -271,21 +296,22 @@ add("sfx", bp(noise(0.5), 1500, 6000) * env(int(0.5 * SR), 0.01, 0.3) * 0.4, O(3
 subdrop(O(305.6), 0.45); subdrop(O(318.2), 0.55); stinger(O(318.2), 0.05, 207.7)
 stinger(O(336.0), 0.05, 196.0); musicbox(O(339.0), (1046.5, 1244.5, 932.3, 830.6), 0.55, 0.05)
 # loop: new train stops, then the bench voice; end card music box
-horn(O(341.2), 0.07); rumble(O(341.0), 5.0, 0.3)
+horn(O(341.2), 0.07); run_train(O(341.0), 5.0, 0.8, 0.3, 0.6, 0.5, 1.0)
 stinger(O(349.0), 0.04, 233.1)
 musicbox(O(357.0), (1046.5, 1244.5, 932.3, 830.6, 1046.5), 0.7, 0.05)
 
 # ------------------------------------------------------------------ duck + sum
 duck = np.convolve(vo_env, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
-duck = (1 - 0.55 * np.clip(duck, 0, 1)).astype(np.float32)[:, None]
-mix = bus["vo"] * 1.0 + (bus["amb"] * 0.9 + bus["mus"] * 1.0) * duck + bus["sfx"] * (0.4 + 0.6 * duck)
+duck = (1 - 0.72 * np.clip(duck, 0, 1)).astype(np.float32)[:, None]
+mix = bus["vo"] * 1.15 + (bus["amb"] * 0.9 + bus["mus"] * 1.0) * duck + bus["sfx"] * (0.4 + 0.6 * duck)
 # hard silence moments (whiteout after Vicky, black after the hands)
 for a, b in ((143.25, 145.6), (260.6, 262.1)):
+    if O(a) is None or O(b) is None: continue
     i, j = int(O(a) * SR), int(O(b) * SR)
     mix[i:j] *= 0.08
 mix = mix[: int(DUR * SR)]
 mix[: int(0.5 * SR)] *= np.linspace(0, 1, int(0.5 * SR))[:, None]
 mix[-int(1.5 * SR):] *= np.linspace(1, 0, int(1.5 * SR))[:, None]
 mix = np.tanh(mix * 1.1) / 1.1
-sf.write(HERE / "out" / "film_mix.wav", mix, SR)
+sf.write(HERE / "out" / OUTNAME, mix, SR)
 print("mix ok", DUR, float(np.max(np.abs(mix))))

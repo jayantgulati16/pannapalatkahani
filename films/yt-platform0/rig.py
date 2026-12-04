@@ -45,6 +45,7 @@ MOUTHS = {
     "E": lambda: flat("M0,58 C10,52 32,52 42,58 C34,68 8,68 0,58Z", "#5c1d26", 4.5) + '<rect x="6" y="55" width="30" height="4" fill="#fff"/>',
     "O": lambda: flat("M12,60 C12,48 32,48 32,60 C32,74 12,74 12,60Z", "#5c1d26", 4.5),
     "grin": lambda: flat("M-6,52 C8,84 36,84 46,52 Z", "#5c1d26", 4.5) + '<rect x="-2" y="52" width="44" height="8" fill="#fff"/>' + '<ellipse cx="22" cy="74" rx="12" ry="7" fill="#e07a8a"/>',
+    "wide": lambda: flat("M-30,48 C-6,90 46,90 66,48 C40,58 -6,58 -30,48Z", "#f4f1e6", 4.5) + "".join(line(f"M{x},50 L{x},{78 - abs(x-18)*0.4}", 2.2) for x in range(-20, 62, 10)),
     "scream": lambda: flat("M2,50 C2,36 40,36 40,50 C40,90 2,92 2,50Z", "#3c0d16", 4.5) + '<rect x="6" y="40" width="30" height="6" fill="#fff"/>',
 }
 
@@ -112,31 +113,31 @@ def leg(n, side, hx, hy, P, col, shade, shoe):
     shin = _limb(n, f"shin{side}", [(hx, hy + L1), (hx, hy + L1 + L2)], 60, col, shade, foot)
     return _limb(n, f"thigh{side}", [(hx, hy), (hx, hy + L1)], 64, col, shade, shin)
 
-def rig_person(n, kind):
-    if kind == "rohan":
-        P = ROHAN; top, topS = P["jacket"], P["jacketS"]; pants, pantsS = P["jeans"], P["jeansS"]
+def rig_person(n, kind, pal=None, light=True, head_extra=""):
+    if kind in ("rohan", "tiwari"):
+        P = pal or ROHAN; top, topS = P["jacket"], P["jacketS"]; pants, pantsS = P["jeans"], P["jeansS"]
         shoe = sneaker(0, 1, P["shoe"], P["shoeStripe"]).replace('transform="translate(0,0) scale(1,1)"', '')
         hair = hair_rohan34(P)
     else:
-        P = VICKY; top, topS = P["hoodie"], P["hoodieS"]; pants, pantsS = P["pants"], P["pantsS"]
+        P = pal or VICKY; top, topS = P["hoodie"], P["hoodieS"]; pants, pantsS = P["pants"], P["pantsS"]
         shoe = sneaker(0, 1.08, "#f2f2ee", P["accent"], sole=P["accent"])
         hair = hair_vicky34(P)
     g = f'<g id="{n}" data-x="0"><g id="{n}_flip"><ellipse cx="0" cy="4" rx="140" ry="15" fill="#000" opacity="0.38"/>'
     g += f'<g id="{n}_bob">'
     # far leg (behind), far arm (behind torso)
-    g += leg(n, "F", -26, -330, P, pantsS, "#1a2440" if kind == "rohan" else "#6c5f40", shoe)
+    g += leg(n, "F", -26, -330, P, pantsS, "#1a2440" if kind != "vicky" else "#6c5f40", shoe)
     g += f'<g id="{n}_torso" data-p="0,-330">'
     prop_far = ""
-    if kind == "rohan":
+    if kind in ("rohan", "tiwari"):
         g += shaded("M-128,-548 C-150,-500 -150,-420 -130,-370 L-60,-370 L-60,-548 Z", P["bag"], P["bagS"], sw=5)  # backpack seen from 3/4
-    g += arm(n, "F", -84, -526, P, topS, "#0f3a44" if kind == "rohan" else "#4a2a8a")
+    g += arm(n, "F", -84, -526, P, topS, P.get("jacketS", "#0f3a44") if kind != "vicky" else "#4a2a8a")
     g += "</g>"
     g += leg(n, "N", 22, -330, P, pants, pantsS, shoe)
     g += f'<g id="{n}_torso2" data-p="0,-330">'
     g += shaded("M-96,-345 L92,-345 L88,-262 C40,-250 -40,-250 -90,-262 Z", pants, pantsS)
     body = "M-60,-566 C-96,-560 -112,-540 -114,-510 L-120,-322 C-60,-306 70,-304 120,-322 L114,-512 C108,-546 86,-562 52,-568 Z"
     g += shaded(body, top, topS, dx=-22, dy=-6, sw=5.5)
-    if kind == "rohan":
+    if kind in ("rohan", "tiwari"):
         g += flat("M-4,-566 L28,-506 L58,-566 Z", P["tee"], 4)
         g += line("M28,-506 L28,-322", 4, P["jacketL"])
         g += flat("M-50,-566 C-40,-596 64,-596 70,-566 C50,-552 -30,-552 -50,-566 Z", topS, 4.5)
@@ -148,13 +149,17 @@ def rig_person(n, kind):
         g += flat("M-120,-330 C-60,-312 70,-310 120,-330 L120,-312 C70,-294 -60,-294 -120,-312 Z", topS, 4)
         for x in (14, 44):
             g += line(f"M{x},-552 L{x+4},-470", 4, "#f2f2ee")
-    g += f'<g id="{n}_neck" data-p="8,-566"><g transform="translate(8,-566)">{head34(n, P, hair)}</g></g>'
+    hd = head34(n, P, hair)
+    if head_extra:  # e.g. Tiwari's cap, moustache, glasses (head-local, centre at (8,-100))
+        hd = hd[:hd.rfind("</g></g>")] + f'<g transform="translate(8,-100)">{head_extra}</g>' + "</g></g>"
+    g += f'<g id="{n}_neck" data-p="8,-566"><g transform="translate(8,-566)">{hd}</g></g>'
     prop = ""
     if kind == "vicky":
+        lc = "#fffbe6" if light else "#4a4a55"
         prop = (f'<g id="{n}_stick"><line x1="96" y1="-290" x2="96" y2="40" stroke="#15121c" stroke-width="13"/><line x1="96" y1="-290" x2="96" y2="40" stroke="#4a4a55" stroke-width="6"/>'
-                f'<circle cx="96" cy="86" r="74" fill="url(#ringglow)"/><circle cx="96" cy="86" r="42" fill="none" stroke="#15121c" stroke-width="20"/>'
-                f'<circle cx="96" cy="86" r="42" fill="none" stroke="#fffbe6" stroke-width="12"/>'
-                f'<rect x="80" y="58" width="32" height="54" rx="6" fill="#20202a" stroke="#15121c" stroke-width="4"/><rect x="85" y="63" width="22" height="42" rx="4" fill="#7ed957"/></g>')
+                + (f'<circle cx="96" cy="86" r="74" fill="url(#ringglow)"/>' if light else '') + f'<circle cx="96" cy="86" r="42" fill="none" stroke="#15121c" stroke-width="20"/>'
+                + f'<circle cx="96" cy="86" r="42" fill="none" stroke="{lc}" stroke-width="12"/>'
+                + f'<rect x="80" y="58" width="32" height="54" rx="6" fill="#20202a" stroke="#15121c" stroke-width="4"/><rect x="85" y="63" width="22" height="42" rx="4" fill="{"#7ed957" if light else "#1a1a22"}"/></g>')
     g += arm(n, "N", 92, -526, P, top, topS, prop)
     g += "</g></g></g></g>"
     return g
