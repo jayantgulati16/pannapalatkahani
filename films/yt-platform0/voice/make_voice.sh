@@ -77,3 +77,11 @@ ok nv2 && say nv2 Charon "$NAR" "Style: cold whisper, a chilling realisation. Sa
 # ---- Bruno scene (Jayant 4 Dec: Bruno barks, tries to bite, Mummy scolds and ties him)
 ok m4 && say m4 Despina "$MUM" "Style: shocked, scolding the dog sharply, loud. Say ONLY these words. Pace: fast." "ब्रूनो! चुप! बस कर!"
 ok m5 && say m5 Despina "$MUM" "Style: puzzled, a little embarrassed, worried, half-laughing to her son. Say ONLY these words. Pace: medium." "पता नहीं आज ब्रूनो को तुझे देखकर क्या हो गया है…"
+# ---- Jayant 5 Dec: mirror reveal + crowded morning train
+CHW="Chaiwala: a tea seller walking through an Indian train coach in the morning, sing-song call"
+ok mh2 && say mh2 Despina "$MUM" "Style: sleepy, worried, soft, at night. Say ONLY these words. Pace: slow." "रोहन…? सब ठीक है ना, बेटा?"
+ok rh2 && say rh2 Charon "$NAR" "Style: calm, flat, a cold smile, too quick. Say ONLY these words. Pace: medium." "हाँ, मम्मी।"
+ok cw1 && say cw1 Fenrir "$CHW" "Style: loud, cheerful, sing-song street call. Say ONLY these words. Pace: medium." "चाय… चाय… गरम चाय!"
+# ---- mirror reveal rework (Jayant 5 Dec)
+ok m6 && say m6 Despina "$MUM" "Style: sleepy, worried whisper at night, gentle. Say ONLY these words. Pace: slow." "रोहन…? इतनी रात को अंधेरे में… सब ठीक है न, बेटा?"
+ok r3 && say r3 Charon "$NAR" "Style: soft, warm on the surface, hollow underneath. Say ONLY these words. Pace: slow." "हाँ, मम्मी।"

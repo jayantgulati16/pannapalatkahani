@@ -96,9 +96,10 @@ FX = {
     "n12c": lambda x: reverb(pitch(x, -1.5) * (1 - 0.3 + 0.3 * np.sin(2 * np.pi * 30 * np.arange(len(pitch(x, -1.5))) / SR)), 2.0, 0.2),
     "n14": lambda x: pitch(x, -1.5),
     "r2": lambda x: pitch(x, -0.6),
+    "r3": lambda x: pitch(x, -0.6),
     "rh1": lambda x: pitch(x, -0.8),
 }
-PAN = {"v1": 0.25, "v2": 0.25, "v3": 0.35, "v4": -0.2, "k1": 0.55, "m1": 0.5, "w1": 0.45, "m2": 0.25, "m3": 0.25, "mh1": 0.35, "g1": -0.3}
+PAN = {"v1": 0.25, "v2": 0.25, "v3": 0.35, "v4": -0.2, "k1": 0.55, "m1": 0.5, "w1": 0.45, "m2": 0.25, "m3": 0.25, "mh1": 0.35, "g1": -0.3, "m6": 0.35, "cw1": -0.45}
 vo_env = np.zeros(N, np.float32)
 for vid, td, to in TL["vo"]:
     x = load(HERE / "voice/proc" / f"{vid}.wav")
@@ -288,7 +289,10 @@ for k in (1300.8, 1301.5, 1302.1, 1303.4, 1304.0):
     bark(O(k), 0.45, 1.0)
 for k in np.arange(1300.2, 1328.0, 1.0):
     add("sfx", hp(noise(0.02), 3000) * np.exp(-np.linspace(0, 10, int(0.02 * SR))) * 0.12, O(k), 1.0, 0.4)
-stinger(O(1318.4), 0.05, 233.1); subdrop(O(1318.4), 0.4)
+stinger(O(1307.6), 0.06, 207.7); subdrop(O(1307.6), 0.6)   # the demon in the mirror
+for k in np.arange(1307.7, 1313.3, 0.9):
+    add("sfx", lp(noise(0.5), 160) * env(int(0.5 * SR), 0.1, 0.3) * 0.35, O(k))   # low breathing growl
+stinger(O(1321.8), 0.035, 233.1)   # the late reflection
 # flashback: storm, pen scratching, lantern creak
 for k in np.arange(1017.0, 1031.0, 0.35):
     add("sfx", bp(noise(0.12), 2500, 7000) * env(int(0.12 * SR), 0.02, 0.05) * 0.05, O(k + rng.uniform(0, 0.1)))
