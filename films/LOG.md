@@ -240,3 +240,5 @@
 - Ep 18 Battery 1% (भाग 2) (doc ep21) uploaded as a YouTube Short 2026-12-06 18:30 IST: video cCSlm7bR6EI (https://www.youtube.com/shorts/cCSlm7bR6EI), title sent without " | Hindi Kahani" (100-char rule) → OK first try.
 
 - 2026-12-06 19:20 IST check-in: PLATFORM 0 (long) NOT on channel. Uploads playlist latest = Battery 1% Part 2 (cCSlm7bR6EI). Notified Jayant to upload/schedule in YouTube Studio. p0long stays "planned". Shorts (10–13 Dec) need the long video id first.
+- Ep 19 दादाजी typing… (doc ep17 / reel-ep17) posted on Instagram 2026-12-06 19:30 IST, media id 18104855084402497 (trig_01QLsxSbpTx6BtfVQFT6vXjB). Jayant pinged to share in the first 30 min. Still queued: YouTube 7 Dec 18:30 (trig_01DnCcDwC6WgtHNB2Rs1KtfQ), Facebook 9 Dec 19:30 (trig_01FAFe4wyYutuM6oiu9423ok) — both checked enabled.
+- Ep 16 शादी का अनजान मेहमान on Facebook 2026-12-06 19:30 IST, FB video id 1745763763643163, https://www.facebook.com/1745763763643163 (trig_01Wy7eRpGaMxGayg4fV7D3qh)
