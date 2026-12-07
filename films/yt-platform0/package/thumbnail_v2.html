@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;src:url(file:///home/claude/ext/lemo-opuscar/films/yt-platform0/fonts/kalam-devanagari-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#000;position:relative;font-family:Poppins}
+#bg{position:absolute;left:-300px;top:-170px;width:1670px;height:940px;background:url(bg.jpg) center/cover;filter:brightness(.62) saturate(.85) contrast(1.1)}
+#tint{position:absolute;inset:0;background:radial-gradient(ellipse 60% 85% at 78% 50%,rgba(200,0,20,.55),rgba(80,0,10,.25) 55%,rgba(0,0,0,0) 80%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 45%)}
+#face{position:absolute;left:560px;top:40px;width:780px;height:650px;background:url(face.png) center/cover;
+ -webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 48%,#000 62%,transparent 100%);filter:brightness(.78) saturate(.55) contrast(1.25) drop-shadow(0 0 30px #f00)}
+.eye{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ff2a2a 18%,rgba(255,0,0,.55) 38%,rgba(255,0,0,0) 70%);mix-blend-mode:screen}
+#board{position:absolute;left:34px;top:30px;transform:rotate(-3deg);background:#ffd200;border:7px solid #111;border-radius:10px;padding:2px 30px 8px;box-shadow:0 10px 30px rgba(0,0,0,.8),0 0 40px rgba(255,210,0,.35);text-align:center}
+#board .hi{font-weight:700;font-size:78px;line-height:1.25;color:#111}
+#board .en{font-weight:700;font-size:40px;letter-spacing:6px;color:#111;margin-top:-6px;border-top:5px solid #111;padding-top:2px}
+#q{position:absolute;left:40px;top:222px;font-weight:700;font-size:118px;line-height:1;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 8px 0 #000,0 0 40px rgba(0,0,0,.9)}
+#q b{color:#ff2236}
+#time{position:absolute;right:30px;bottom:30px;background:#0b0b0f;border:3px solid #ff2236;border-radius:10px;padding:4px 16px;font:700 42px Poppins;color:#ff2236;text-shadow:0 0 14px #ff0018;letter-spacing:2px}
+#vig{position:absolute;inset:0;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.9)}
+</style></head><body>
+<div id="bg"></div><div id="tint"></div>
+<div id="face"></div>
+<div class="eye" style="left:715px;top:173px"></div>
+<div class="eye" style="left:900px;top:202px"></div>
+<div id="vig"></div>
+<div id="board"><div class="hi">प्लेटफ़ॉर्म 0</div><div class="en">PLATFORM 0</div></div>
+<div id="q">00 या <b>01</b>?</div>
+<div id="time">1:17 AM</div>
+</body></html>
