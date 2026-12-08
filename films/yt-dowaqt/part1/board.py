@@ -92,9 +92,9 @@ def helmet_rig(x, y, sc=1.0):
 
 def helmet_on(head_y, sc):
     """glass helmet worn on the head (in character-local coords)"""
-    g = R.P_(f"M-150,{head_y+120} C-180,{head_y-260} 180,{head_y-260} 150,{head_y+120} Z",
+    g = R.P_(f"M-150,{head_y+120} C-190,{head_y-330} 190,{head_y-330} 150,{head_y+120} Z",
              R.rg([(0, "#ffffff", 0.35), (0.6, "#bff6ff", 0.15), (1, "#5ff3ff", 0.35)], 0.35, 0.3, 0.8), "#7ff6ff", 4)
-    g += R.L_(f"M-100,{head_y-150} C-60,{head_y-190} 0,{head_y-200} 50,{head_y-186}", "#ffffff", 9, 0.5)
+    g += R.L_(f"M-100,{head_y-120} C-60,{head_y-160} 0,{head_y-172} 50,{head_y-160}", "#ffffff", 9, 0.5)
     g += R.P_(f"M-160,{head_y+110} L160,{head_y+110} L150,{head_y+150} L-150,{head_y+150} Z", R.lg("#b8743a", "#e0a060", "#7a4a22"), R.OLC, 3)
     for k, xx in enumerate((-120, -60, 60, 120)):
         g += R.L_(f"M{xx},{head_y+150} C{xx*1.6},{head_y+260} {xx*2.6},{head_y+300} {xx*3.4},{head_y+520}", "#7a4220", 10)
