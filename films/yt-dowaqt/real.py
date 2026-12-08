@@ -7,6 +7,7 @@ import math, random, pathlib, itertools
 HERE = pathlib.Path(__file__).parent
 _ids = itertools.count(1)
 DEFS = []
+HEAD_TF = ""  # extra transform for the head group (animation: tilt/nod)
 
 
 def uid(p="r"):
@@ -266,6 +267,15 @@ def mouth(kind, S, female):
         for s in (-1, 1):
             g += L_(f"M{36*s},52 C{44*s},64 {44*s},74 {36*s},82", S["skinS"], 2.2, 0.55)
         return g
+    if kind.startswith("o:"):  # lip-sync: open mouth, amount 0..1
+        a = float(kind[2:])
+        hh, ww = 4 + 18 * a, 20 + 5 * a
+        o = f"M{-ww},82 C{-ww*0.6},{82-hh*0.35} {ww*0.6},{82-hh*0.35} {ww},82 C{ww*0.6},{82+hh} {-ww*0.6},{82+hh} {-ww},82 Z"
+        g = P_(o, "#3e1418", "#4a2620", 2)
+        g += f'<g {clip(o)}><rect x="-30" y="{82-hh*0.4}" width="60" height="{3+3*a}" fill="#f2ece2"/><ellipse cx="0" cy="{82+hh}" rx="{ww*0.6}" ry="{3+3*a}" fill="#b0505a"/></g>'
+        g += P_(f"M{-ww-2},81 C{-ww*0.5},{78-hh*0.4} -4,{76-hh*0.4} 0,{78-hh*0.35} C4,{76-hh*0.4} {ww*0.5},{78-hh*0.4} {ww+2},81 C{ww*0.5},{80-hh*0.2} {-ww*0.5},{80-hh*0.2} {-ww-2},81 Z", lp)
+        g += P_(f"M{-ww+2},{83+hh*0.7} C{-ww*0.4},{92+hh} {ww*0.4},{92+hh} {ww-2},{83+hh*0.7} C{ww*0.4},{86+hh} {-ww*0.4},{86+hh} {-ww+2},{83+hh*0.7} Z", lpL)
+        return g
     if kind == "open":
         o = "M-16,80 C-16,68 16,68 16,80 C16,106 -16,106 -16,80 Z"
         g = P_(o, "#3e1418", "#4a2620", 2)
@@ -433,7 +443,7 @@ def raghav35(ex="tired"):
     # head
     g = '<g transform="scale(0.88,1)">' + g + '</g>'
     hb, hf = hair_raghav(S, grey=True, messy=True)
-    g += f'<g transform="translate(0,-1556)">' + head(S, ex, hb, hf, stubble=True, eyebags=True, age=0.8) + "</g>"
+    g += f'<g transform="translate(0,-1556) {HEAD_TF}">' + head(S, ex, hb, hf, stubble=True, eyebags=True, age=0.8) + "</g>"
     return g
 
 
@@ -490,7 +500,7 @@ def raghav25(ex="bright", cups=True):
             g += hand(232 * s, -862, S, s)
     g = '<g transform="scale(0.88,1)">' + g + '</g>'
     hb, hf = hair_raghav(S)
-    g += f'<g transform="translate(0,-1556)">' + head(S, ex, hb, hf) + "</g>"
+    g += f'<g transform="translate(0,-1556) {HEAD_TF}">' + head(S, ex, hb, hf) + "</g>"
     return g
 
 
@@ -575,7 +585,7 @@ def tara(ex="warm", old=False):
         g += hand(198, -792, S, 1, sc=0.92)
     g = '<g transform="scale(0.88,1)">' + g + '</g>'
     hb, hf = hair_tara(S, old)
-    g += f'<g transform="translate(0,-1478) scale(0.94)">' + head(S, ex, hb, hf, female=True, bindi=True, earrings=True,
+    g += f'<g transform="translate(0,-1478) scale(0.94) {HEAD_TF}">' + head(S, ex, hb, hf, female=True, bindi=True, earrings=True,
                                                                      glasses="#7a7f90" if old else None, age=0.5 if old else 0) + "</g>"
     return g
 
