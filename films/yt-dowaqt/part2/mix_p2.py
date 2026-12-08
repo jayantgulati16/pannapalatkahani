@@ -93,6 +93,18 @@ rs = sum(np.sin(2*np.pi*f*np.arange(int(4*SR))/SR) for f in (220, 233, 247)) * n
 put(MUS, rs, 68.6)
 pad([NT["A2"], NT["E3"], NT["A3"], NT["C4"]], 73.4, 3.6, 0.03, 0.3, 1.6)
 
+
+# v2 extras: helmet lifted off (glass + cables), set down; panting after the run
+put(SFX, lp(noise(0.5), 40) * np.linspace(0, 1, int(0.5*SR)) * 0.25, 40.6)
+put(SFX, pnote(1318, 1.2, 0.03), 40.7); put(SFX, pnote(1760, 1.0, 0.02), 40.72)
+put(SFX, lp(noise(0.2), 30) * np.exp(-np.arange(int(0.2*SR))/SR*20) * 0.6 + 0.3*np.sin(2*np.pi*110*np.arange(int(0.2*SR))/SR)*np.exp(-np.arange(int(0.2*SR))/SR*18), 42.1)
+for k in range(4):
+    br = lp(noise(0.35), 25) * env(int(0.35*SR), 0.08, 0.2) * 0.22
+    put(SFX, br, 58.9 + k * 0.55)
+for k in range(3):
+    br = lp(noise(0.3), 25) * env(int(0.3*SR), 0.06, 0.18) * 0.18
+    put(SFX, br, 33.0 + k * 0.4)
+
 # ---------------- ducking: bed −11 dB under the voice
 ve = lp(np.abs(VOX), int(0.05*SR)); ve = np.maximum.accumulate(ve[::-1])[::-1] * 0 + ve
 sm = lp(ve, int(0.4*SR))
