@@ -25,3 +25,6 @@ ok v5 && say v5 Charon "$R35" "Style: reverent, explaining his machine, pauses a
 ok v6 && say v6 Charon "$R35" "Style: soft, almost a smile. Say ONLY these words. Pace: slow." "जाने से पहले… मैंने अपने ही लिए एक नोट लिखा।"
 ok v7 && say v7 Charon "$R35" "Style: reading his own handwritten note, gentle and steady, like talking to his younger self. Say ONLY these words. Pace: slow." "मैं दो हज़ार पैंतीस का तुम हूँ। घबराना मत। दरवाज़ा मत खोलना… किसी फ़ाइल को हाथ मत लगाना। मैं तारा को बचाकर लौट रहा हूँ।"
 ok v8 && say v8 Charon "$R35" "Style: a whisper full of hope and fear, to his wife who is not there. Say ONLY these words. Pace: slow." "रुको, तारा… मैं आ रहा हूँ।"
+TAR="Tara, 24, an Indian woman scientist trapped behind a burning lab door, looking at her husband through the glass for the last time; she is at peace with her choice"
+ok tj && say tj Kore "$TAR" "Style: a soft broken whisper through tears, loving, a tiny sad smile, very slow, as if saying goodbye. Say ONLY these words. No other sounds." "जाओ… राघव।"
+ok v1b && say v1b Charon "$R25" "Style: sobbing, voice breaking, quiet after a scream, begging. Say ONLY these words. Pace: slow." "तारा… नहीं… नहीं…"
