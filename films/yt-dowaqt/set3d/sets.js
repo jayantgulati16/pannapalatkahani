@@ -149,3 +149,59 @@ export function basement(scene, opts = {}) {
 }
 
 export function snow(B, t) { B.flakes.forEach((f, i) => { f.position.y = 1.65 + ((i * 0.53 - t * (0.12 + (i % 3) * 0.05)) % 0.75 + 0.75) % 0.75; }); }
+
+// ------------------------------------------------------------------ Lab-4 interior (Part 3): reactor core, pipes, consoles, door with porthole
+export function lab4(scene, opts = {}) {
+  const g = new THREE.Group(); scene.add(g);
+  const alarm = !!opts.alarm;
+  scene.background = new THREE.Color(0x070b10);
+  scene.fog = new THREE.Fog(0x0a121a, 8, 20);
+  scene.add(new THREE.AmbientLight(alarm ? 0x6a3a3a : 0x5a7080, 0.9));
+  const X = 3.6, Z0 = 2.0, Z1 = -6.5, H = 3.2;
+  T.box(g, 0x2a3138, -X, -0.1, Z1, X, 0, Z0);
+  for (let x = -X; x < X; x += 0.5) T.box(g, 0x20262c, x - 0.015, 0.0, Z1, x + 0.015, 0.006, Z0, { ink: false });
+  for (let z = Z0; z > Z1; z -= 0.5) T.box(g, 0x20262c, -X, 0.0, z - 0.015, X, 0.006, z + 0.015, { ink: false });
+  T.box(g, 0x3a4652, -X, 0, Z1 - 0.1, X, H, Z1);                       // back wall
+  for (const s of [-1, 1]) T.box(g, 0x34404a, s * X - 0.05, 0, Z1, s * X + 0.05, H, Z0);
+  T.box(g, 0x2a323a, -X, H, Z1, X, H + 0.1, Z0, { ink: false });
+  for (let x = -3; x <= 3; x += 1.5) T.box(g, 0x48545e, x - 0.05, 0.3, Z1 + 0.01, x + 0.05, H, Z1 + 0.05);   // wall ribs
+  // door (pivot on its left edge) with porthole
+  const door = new THREE.Group(); door.position.set(-0.75, 0, Z1 + 0.06); g.add(door);
+  T.box(door, 0x8a96a2, 0, 0, 0, 1.5, 2.35, 0.1);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.05, 10, 32), T.mat(0x3a424a)); ring.position.set(0.75, 1.55, 0.11); door.add(ring);
+  const gl = new THREE.Mesh(new THREE.CircleGeometry(0.23, 32), new THREE.MeshBasicMaterial({ color: alarm ? 0xff7a3a : 0x9aa8b4 })); gl.position.set(0.75, 1.55, 0.105); door.add(gl);
+  T.cyl(door, 0x3a424a, 1.3, 1.1, 0.16, 0.12, 0.04, 'z', 16);          // lock wheel
+  T.box(g, 0xfff4d8, -0.74, 0, Z1 + 0.005, 0.74, 2.34, Z1 + 0.01, { ink: false, em: 0xfff0c8, ei: 0.9 });   // corridor light behind the door
+  // reactor core (right)
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 2.7, 32, 1, true), new THREE.MeshBasicMaterial({ color: alarm ? 0xff6a3a : 0x5ff3ff, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+  core.position.set(2.3, 1.45, -3.9); g.add(core);
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 2.6, 20), new THREE.MeshBasicMaterial({ color: alarm ? 0xffd0a0 : 0xe8ffff })); inner.position.copy(core.position); g.add(inner);
+  for (const y of [0.15, 0.6, 1.4, 2.2, 2.75]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.06, 8, 32), T.mat(0xb8743a)); r.rotation.x = Math.PI / 2; r.position.set(2.3, y, -3.9); g.add(r); }
+  T.cyl(g, 0x3a3f52, 2.3, 0.08, -3.9, 0.75, 0.16, 'y', 32); T.cyl(g, 0x3a3f52, 2.3, 2.9, -3.9, 0.7, 0.2, 'y', 32);
+  const cglow = T.glowSprite(g, alarm ? 'rgba(255,90,40,0.95)' : 'rgba(95,243,255,0.95)', 2.3, 1.5, -3.4, 4.5, 0.55);
+  const cl = new THREE.PointLight(alarm ? 0xff5a2a : 0x5ff3ff, 14, 9, 1.3); cl.position.set(2.0, 1.6, -3.2); scene.add(cl);
+  // pipes (left wall + ceiling) and a big red manual valve wheel near the core
+  for (const y of [0.6, 1.0, 2.6]) T.cyl(g, 0x7a8692, -X + 0.25, y, (Z0 + Z1) / 2, 0.09, Z0 - Z1, 'z', 12);
+  for (const x of [-1.5, 0.8]) T.cyl(g, 0x7a8692, x, H - 0.25, (Z0 + Z1) / 2, 0.11, Z0 - Z1, 'z', 12);
+  T.cyl(g, 0x7a8692, 1.6, 1.3, -3.9, 0.08, 1.0, 'x', 12);
+  const valve = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 8, 24), T.mat(0xc8202a)); valve.position.set(1.15, 1.3, -3.9); valve.rotation.y = Math.PI / 2; g.add(valve);
+  // consoles (left)
+  T.box(g, 0x2a3038, -3.0, 0, -4.2, -1.6, 0.95, -3.4);
+  for (const [x, c] of [[-2.7, 0x103848], [-2.05, 0x103848]]) T.box(g, 0x0b1018, x - 0.3, 1.0, -4.0, x + 0.3, 1.45, -3.95, { em: c, ei: 0.9 });
+  // clock + pressure panel on the back wall
+  const ck = document.createElement('canvas'); ck.width = 512; ck.height = 160; const ctx = ck.getContext('2d');
+  const ckt = new THREE.CanvasTexture(ck);
+  const clockP = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.38), new THREE.MeshBasicMaterial({ map: ckt, toneMapped: false })); clockP.position.set(-2.0, 2.45, Z1 + 0.06); g.add(clockP);
+  const pk = document.createElement('canvas'); pk.width = 512; pk.height = 160; const ptx = pk.getContext('2d');
+  const pkt = new THREE.CanvasTexture(pk);
+  const pres = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.38), new THREE.MeshBasicMaterial({ map: pkt, toneMapped: false })); pres.position.set(1.9, 2.45, Z1 + 0.06); g.add(pres);
+  function setHUD(clock, p) {
+    ctx.fillStyle = '#0b0e14'; ctx.fillRect(0, 0, 512, 160); ctx.fillStyle = alarm ? '#ff3a4a' : '#ff6a5a'; ctx.font = 'bold 110px KalamL, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(clock, 256, 88); ckt.needsUpdate = true;
+    ptx.fillStyle = '#0b0e14'; ptx.fillRect(0, 0, 512, 160); ptx.fillStyle = alarm ? '#ff3a4a' : '#5ff3ff'; ptx.font = 'bold 96px KalamL, sans-serif'; ptx.textAlign = 'center'; ptx.textBaseline = 'middle'; ptx.fillText('P ' + p, 256, 88); pkt.needsUpdate = true;
+  }
+  setHUD(opts.clock || '10:07 PM', opts.p || '62%');
+  const lamp = T.box(g, alarm ? 0xff2a2a : 0xffb02e, -0.15, 2.55, Z1 + 0.06, 0.15, 2.7, Z1 + 0.16, { em: alarm ? 0xff2a2a : 0xffb02e, ei: 1.0 });
+  const lglow = T.glowSprite(g, alarm ? 'rgba(255,40,40,0.95)' : 'rgba(255,176,46,0.9)', 0, 2.62, Z1 + 0.3, 1.8, 0.5);
+  const top = new THREE.PointLight(0xdfe8f0, alarm ? 2 : 6, 10, 1.4); top.position.set(0, 3.0, -1.5); scene.add(top);
+  return { g, door, core, cglow, cl, setHUD, lglow, valve };
+}
