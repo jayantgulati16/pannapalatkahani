@@ -200,8 +200,16 @@ export function lab4(scene, opts = {}) {
     ptx.fillStyle = '#0b0e14'; ptx.fillRect(0, 0, 512, 160); ptx.fillStyle = alarm ? '#ff3a4a' : '#5ff3ff'; ptx.font = 'bold 96px KalamL, sans-serif'; ptx.textAlign = 'center'; ptx.textBaseline = 'middle'; ptx.fillText('P ' + p, 256, 88); pkt.needsUpdate = true;
   }
   setHUD(opts.clock || '10:07 PM', opts.p || '62%');
-  const lamp = T.box(g, alarm ? 0xff2a2a : 0xffb02e, -0.15, 2.55, Z1 + 0.06, 0.15, 2.7, Z1 + 0.16, { em: alarm ? 0xff2a2a : 0xffb02e, ei: 1.0 });
-  const lglow = T.glowSprite(g, alarm ? 'rgba(255,40,40,0.95)' : 'rgba(255,176,46,0.9)', 0, 2.62, Z1 + 0.3, 1.8, 0.5);
+  const red = alarm || opts.lampRed;
+  const lamp = T.box(g, red ? 0xff2a2a : 0xffb02e, -0.15, 2.55, Z1 + 0.06, 0.15, 2.7, Z1 + 0.16, { em: red ? 0xff2a2a : 0xffb02e, ei: 1.0 });
+  const lglow = T.glowSprite(g, red ? 'rgba(255,40,40,0.95)' : 'rgba(255,176,46,0.9)', 0, 2.62, Z1 + 0.3, red ? 3.0 : 1.8, 0.5);
+  const redL = new THREE.PointLight(0xff2a2a, red ? 6 : 0, 12, 1.2); redL.position.set(0, 2.5, Z1 + 0.8); scene.add(redL);
+  const mist = [];
+  if (opts.mist) {
+    for (let i = 0; i < 26; i++) { const m = T.glowSprite(g, 'rgba(235,245,255,0.9)', -3 + (i * 0.37) % 6, 0.3 + (i * 0.53) % 2.4, -5 + (i * 0.71) % 5.5, 2.0, 0.07); mist.push(m); }
+    const jet = new THREE.Mesh(new THREE.ConeGeometry(0.35, 2.2, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.4, depthWrite: false }));
+    jet.rotation.z = -Math.PI / 2; jet.position.set(-X + 1.35, 1.0, -2.6); g.add(jet); mist.jet = jet;
+  }
   const top = new THREE.PointLight(0xdfe8f0, alarm ? 2 : 6, 10, 1.4); top.position.set(0, 3.0, -1.5); scene.add(top);
-  return { g, door, core, cglow, cl, setHUD, lglow, valve };
+  return { g, door, core, cglow, cl, setHUD, lglow, valve, redL, mist };
 }

@@ -524,7 +524,7 @@ def tablet(x, y):
     return g + "</g>"
 
 
-def tara(ex="warm", old=False):
+def tara(ex="warm", old=False, with_tablet=True):
     S = TARA45 if old else TARA
     g = shadow(150)
     # palazzo
@@ -570,12 +570,13 @@ def tara(ex="warm", old=False):
     g += P_("M-124,-1014 L-88,-1014 L-88,-988 L-124,-988 Z", S["badge"])
     g += '<text x="-106" y="-962" text-anchor="middle" font-family="KalamL" font-weight="700" font-size="15" fill="#15121c">HCRI</text>'
     # arms
-    if old:
+    if old or not with_tablet:
         for s in (-1, 1):
             g += P_(limb((146 * s, -1274), (190 * s, -1030), (198 * s, -800), 80, 64), lg(S["coat"], "#ffffff", "#b9c1cf"), OLC, 2.5)
             g += P_(f"M{(198-34)*s},-820 L{(198+34)*s},-816 L{(198+32)*s},-790 L{(198-32)*s},-794 Z", "#d5dbe5", OLC, 2)
             g += hand(198 * s, -792, S, s, sc=0.92)
-        g += watch(200, -776)
+        if old:
+            g += watch(200, -776)
     else:
         g += P_(limb((-146, -1274), (-194, -1040), (-120, -930), 80, 64), lg(S["coat"], "#ffffff", "#b9c1cf"), OLC, 2.5)
         g += tablet(-130, -960)
