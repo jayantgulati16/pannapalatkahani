@@ -197,12 +197,13 @@ export function lab4(scene, opts = {}) {
   const pres = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.38), new THREE.MeshBasicMaterial({ map: pkt, toneMapped: false })); pres.position.set(1.9, 2.45, Z1 + 0.06); g.add(pres);
   function setHUD(clock, p) {
     ctx.fillStyle = '#0b0e14'; ctx.fillRect(0, 0, 512, 160); ctx.fillStyle = alarm ? '#ff3a4a' : '#ff6a5a'; ctx.font = 'bold 110px KalamL, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(clock, 256, 88); ckt.needsUpdate = true;
-    ptx.fillStyle = '#0b0e14'; ptx.fillRect(0, 0, 512, 160); ptx.fillStyle = alarm ? '#ff3a4a' : '#5ff3ff'; ptx.font = 'bold 96px KalamL, sans-serif'; ptx.textAlign = 'center'; ptx.textBaseline = 'middle'; ptx.fillText('P ' + p, 256, 88); pkt.needsUpdate = true;
+    ptx.fillStyle = '#0b0e14'; ptx.fillRect(0, 0, 512, 160); ptx.fillStyle = alarm ? '#ff3a4a' : '#5ff3ff'; ptx.font = (p.length > 5 ? 'bold 70px' : 'bold 96px') + ' KalamL, sans-serif'; ptx.textAlign = 'center'; ptx.textBaseline = 'middle'; ptx.fillText('P ' + p, 256, 88); pkt.needsUpdate = true;
   }
   setHUD(opts.clock || '10:07 PM', opts.p || '62%');
-  const red = alarm || opts.lampRed;
-  const lamp = T.box(g, red ? 0xff2a2a : 0xffb02e, -0.15, 2.55, Z1 + 0.06, 0.15, 2.7, Z1 + 0.16, { em: red ? 0xff2a2a : 0xffb02e, ei: 1.0 });
-  const lglow = T.glowSprite(g, red ? 'rgba(255,40,40,0.95)' : 'rgba(255,176,46,0.9)', 0, 2.62, Z1 + 0.3, red ? 3.0 : 1.8, 0.5);
+  const red = alarm || opts.lampRed, green = !!opts.green;
+  const lc = green ? 0x3aff6a : red ? 0xff2a2a : 0xffb02e;
+  const lamp = T.box(g, lc, -0.15, 2.55, Z1 + 0.06, 0.15, 2.7, Z1 + 0.16, { em: lc, ei: 1.0 });
+  const lglow = T.glowSprite(g, green ? 'rgba(60,255,110,0.95)' : red ? 'rgba(255,40,40,0.95)' : 'rgba(255,176,46,0.9)', 0, 2.62, Z1 + 0.3, (red || green) ? 3.0 : 1.8, 0.5);
   const redL = new THREE.PointLight(0xff2a2a, red ? 6 : 0, 12, 1.2); redL.position.set(0, 2.5, Z1 + 0.8); scene.add(redL);
   const mist = [];
   if (opts.mist) {
