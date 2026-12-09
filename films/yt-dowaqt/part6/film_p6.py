@@ -14,8 +14,8 @@ import rig_real as G
 import film_p3 as P3
 
 FPS = 24
-END = 74.0
-V = {"d1": 6.4, "d2": 12.9, "n1": 21.5, "d3": 35.4, "d4": 42.4}
+END = 81.0
+V = {"d1": 6.4, "d2": 12.9, "n1": 21.5, "d3": 35.4, "d4": 42.4, "o1": 68.8}
 DUR = json.load(open(HERE / "voice/durations.json"))
 LV = {k: F.levels(HERE / f"voice/p_{k}.wav") for k in V}
 PL = Y / "set3d" / "plates"
@@ -38,7 +38,8 @@ SUBS = [("d1", "\"अरे… मैं तो कॉफ़ी लेने ग
         ("d2", "\"पता नहीं… शायद एक माइनर सर्ज आया था,|और ऑटो-स्टेबलाइज़र ने खुद ही संभाल लिया। हम दोनों ठीक हैं।\""),
         ("n1", "दोनों के चेहरे आँसुओं से भीगे थे। कोई हादसा नहीं हुआ था…|फिर भी सीने में एक अजीब सा बोझ हल्का होने का एहसास था…|जैसे सदियों बाद कोई अपना मिल गया हो।"),
         ("d3", "\"पता नहीं क्यों, तारा…|पर आज तुम्हें देखकर ऐसा लग रहा है, जैसे मैंने तुम्हें बहुत सालों बाद देखा है।\""),
-        ("d4", "\"अजीब बात है… मुझे भी बिल्कुल ऐसा ही लग रहा है।\"")]
+        ("d4", "\"अजीब बात है… मुझे भी बिल्कुल ऐसा ही लग रहा है।\""),
+        ("o1", "कहानी अच्छी लगी हो, तो चैनल को सब्सक्राइब और फ़ॉलो करना मत भूलना…|ऐसी ही और बहुत सारी कहानियाँ आपका इंतज़ार कर रही हैं।|मिलते हैं… अगले पन्ने पर।")]
 
 
 def subtitle(t):
@@ -237,12 +238,32 @@ def endcard(t):
     rnd = random.Random(8)
     for i in range(80):
         s += f'<circle cx="{rnd.uniform(0,1920):.0f}" cy="{(rnd.uniform(0,1080) + (t-66)*rnd.uniform(20,60)) % 1080:.0f}" r="{rnd.uniform(1,3):.1f}" fill="#ffffff" opacity="{0.4*o:.2f}"/>'
-    s += f'<g opacity="{o:.2f}"><text x="960" y="470" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="130" fill="#f4efe3">दो वक़्त, एक रात</text>'
-    s += '<text x="960" y="560" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="54" fill="#ffd24a">समाप्त</text></g>'
-    o2 = min(1, max(0, (t - 68.0) / 1.0))
-    s += f'<g opacity="{o2:.2f}"><text x="960" y="720" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="46" fill="#bff9ff">क्या तुम अपने भविष्य को मिटा पाते? कमेंट में बताओ ❤️</text>'
-    s += '<text x="960" y="800" text-anchor="middle" font-family="KalamL,Kalam" font-size="36" fill="#9aa6c4">Panna Palat Kahani · Subscribe 🔔</text></g>'
-    s += black((t - 73.3) / 0.7) if t > 73.3 else ""
+    up = ease((t - 68.4) / 0.8)
+    ty = lerp(470, 300, up)
+    s += f'<g opacity="{o:.2f}"><text x="960" y="{ty:.0f}" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="{lerp(130, 100, up):.0f}" fill="#f4efe3">दो वक़्त, एक रात</text>'
+    s += f'<text x="960" y="{ty + lerp(90, 70, up):.0f}" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="{lerp(54, 44, up):.0f}" fill="#ffd24a">समाप्त</text></g>'
+    if t > 68.6:
+        a = ease((t - 68.6) / 0.6)
+        clicked = t > 71.2
+        pop = 1 + 0.08 * math.sin(min(1, max(0, (t - 71.2) / 0.3)) * 3.14)
+        col, lab = ("#3a3a44", "SUBSCRIBED ✓") if clicked else ("#e01a2a", "SUBSCRIBE")
+        s += f'<g opacity="{a:.2f}" transform="translate(760,{560 + 30*(1-a):.0f}) scale({pop:.3f})">'
+        s += f'<rect x="-230" y="-60" width="460" height="120" rx="60" fill="{col}"/>'
+        s += f'<text x="0" y="16" text-anchor="middle" font-family="KalamL" font-weight="700" font-size="50" fill="#ffffff">{lab}</text></g>'
+        ring = math.sin((t - 71.6) * 18) * 18 * max(0, 1 - (t - 71.6) / 1.2) if t > 71.6 else 0
+        s += f'<g opacity="{a:.2f}" transform="translate(1080,{560 + 30*(1-a):.0f}) rotate({ring:.1f},0,-30)">'
+        s += '<path d="M-38,30 C-38,-10 -30,-48 0,-52 C30,-48 38,-10 38,30 L50,42 L-50,42 Z" fill="#f4efe3"/><circle cx="0" cy="52" r="12" fill="#f4efe3"/><circle cx="0" cy="-58" r="7" fill="#f4efe3"/></g>'
+        if t > 70.6 and t < 71.6:   # cursor clicks subscribe
+            u = ease((t - 70.6) / 0.6)
+            cx, cy = lerp(1400, 790, u), lerp(900, 590, u)
+            s += f'<path d="M{cx:.0f},{cy:.0f} l0,44 l12,-12 l10,22 l8,-4 l-10,-22 l18,0 Z" fill="#ffffff" stroke="#000" stroke-width="3"/>'
+        b = ease((t - 73.6) / 0.6)
+        s += f'<g opacity="{b:.2f}"><rect x="1170" y="510" width="620" height="100" rx="50" fill="none" stroke="#ff5d8f" stroke-width="5"/>'
+        s += '<text x="1480" y="574" text-anchor="middle" font-family="KalamL" font-weight="700" font-size="36" fill="#ff8fb0">FOLLOW @pannapalatkahani</text></g>'
+        c = ease((t - 75.2) / 0.8)
+        s += f'<g opacity="{c:.2f}"><text x="960" y="770" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="46" fill="#bff9ff">ऐसी और बहुत सारी कहानियाँ… हर दिन एक नया पन्ना 📖</text>'
+        s += '<text x="960" y="850" text-anchor="middle" font-family="Kalam" font-size="38" fill="#9aa6c4">क्या तुम अपने भविष्य को मिटा पाते? कमेंट में बताओ ❤️</text></g>'
+    s += black((t - 80.3) / 0.7) if t > 80.3 else ""
     return s
 
 

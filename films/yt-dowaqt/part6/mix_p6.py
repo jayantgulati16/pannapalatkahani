@@ -2,11 +2,11 @@
 no hiss (all noise low-passed), soft piano + warm strings for the emotion. -> mix.wav (Part 6)"""
 import numpy as np, wave, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
-SR = 48000; END = 74.0; N = int(SR * END)
+SR = 48000; END = 81.0; N = int(SR * END)
 t = np.arange(N) / SR
 rng = np.random.default_rng(11)
 VOX = np.zeros(N); MUS = np.zeros(N); SFX = np.zeros(N)
-VN = {"d1": 6.4, "d2": 12.9, "n1": 21.5, "d3": 35.4, "d4": 42.4}
+VN = {"d1": 6.4, "d2": 12.9, "n1": 21.5, "d3": 35.4, "d4": 42.4, "o1": 68.8}
 
 def load(f):
     w = wave.open(f); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
@@ -80,8 +80,11 @@ for k in range(14): put(SFX, lp(noise(0.12), 80) * env(int(0.12*SR), 0.02, 0.08)
 # terminal: keys, the final beep, then silence + end card chord
 for k in range(60): put(SFX, lp(noise(0.02), 4) * 0.08, 60.0 + k * 0.045 + (1.6 if k > 47 else 0))
 put(SFX, np.sin(2*np.pi*1200*np.arange(int(0.18*SR))/SR) * env(int(0.18*SR), 0.005, 0.08) * 0.08, 65.3)
-pad([NT["A2"], NT["E3"], NT["A3"], NT["C4"], NT["E4"]], 66.4, 7.6, 0.03, 1.2, 2.5)
-melody(["E5", None, "C5", None, "A4"], 67.0, 1.3, 0.05)
+pad([NT["A2"], NT["E3"], NT["A3"], NT["C4"], NT["E4"]], 66.4, 14.6, 0.022, 1.2, 2.5)
+melody(["E5", None, "C5", None, "A4"], 67.0, 1.3, 0.04)
+put(SFX, lp(noise(0.05), 4) * 0.3, 71.2)
+for k in range(6): put(SFX, pnote(1760 + 220*(k%2), 0.4, 0.02), 71.6 + k*0.12)
+melody(["C5", "E5", "G5", None, "E5", None, "C5"], 74.0, 0.7, 0.035)
 
 # ---------------- ducking: bed −11 dB under the voice
 ve = lp(np.abs(VOX), int(0.05*SR)); ve = np.maximum.accumulate(ve[::-1])[::-1] * 0 + ve

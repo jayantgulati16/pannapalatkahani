@@ -206,3 +206,9 @@ Write with db_write (read version first with db_get/db_list; every op on an exis
   (without out/, stills/, *.mp4, events.json), films/comic/*.mjs+json, STUDIO.md, LOG.md, SPONSORS.md into /home/claude/studio/films/,
   commit with the attribution lines and `git -C /home/claude/studio -c push.negotiate=true push origin studio`.
 - The repo is public: never put secrets in it.
+
+## Outro: subscribe / follow (Jayant 9 Dec: "last mein yeh toh bolte subscribe follow krna na bhule ese or bhaout saare kahani dekhne k leye")
+Every YouTube long video ends with the spoken outro + animated end card: voice films/yt-dowaqt/part6/voice/p_o1.wav (Charon, 9.1 s:
+"कहानी अच्छी लगी हो, तो चैनल को सब्सक्राइब और फ़ॉलो करना मत भूलना… ऐसी ही और बहुत सारी कहानियाँ आपका इंतज़ार कर रही हैं। मिलते हैं… अगले पन्ने पर।"),
+card = title + SUBSCRIBE button clicked → SUBSCRIBED ✓, bell rings, "FOLLOW @pannapalatkahani", "हर दिन एक नया पन्ना", comment question
+(code: films/yt-dowaqt/part6/film_p6.py endcard()). Reels/Shorts: ask Jayant before adding a (shorter) spoken outro there.

@@ -1,7 +1,7 @@
 """trim lead/tail silence, shorten pauses > 0.8 s to 0.6 s, level to rms 0.09 (v1 left loud) -> p_<id>.wav; prints durations"""
 import wave, numpy as np, json
 out = {}
-for f in ["d1","d2","n1","d3","d4"]:
+for f in ["d1","d2","n1","d3","d4","o1"]:
     w = wave.open(f + ".wav"); sr = w.getframerate()
     x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
     hop = sr // 100
