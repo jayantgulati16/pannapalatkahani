@@ -379,10 +379,10 @@ const SHOTS = [
   [38.7, 44.9, 'door', [20000, 2880, 1.0], [20000, 2980, 1.2]],
   [44.9, 54.0, 'wall', [23000, 2250, 0.85], [23000, 2150, 0.95]],
   [54.0, 61.6, 'coins', [26000, 2700, 1.15], [26000, 2600, 0.85]],
-  [61.6, 65.6, 'room', [790, 2840, 2.2], [690, 2180, 1.6]],       // Ansh's own small juttis by the bed → tilt up to his face
-  [65.6, 66.8, 'room', [690, 2160, 1.78], [690, 2155, 1.85]],     // tears
+  [61.6, 64.6, 'room', [785, 2975, 2.2], [785, 2965, 2.4]],       // Ansh's own small juttis by the bed — held, clear of the subtitles
+  [64.6, 66.8, 'room', [690, 2165, 1.72], [690, 2150, 1.9]],      // his face — tears
   [66.8, 69.6, 'room', [900, 2250, 0.95], [880, 2240, 1.0]],      // he gets out: "चलो"
-  [69.6, 71.6, 'room', [800, 2830, 2.0], [800, 2820, 2.1]],       // his feet go into the small juttis (rhymes with the door)
+  [69.6, 71.6, 'room', [800, 2870, 2.0], [800, 2860, 2.1]],       // his feet go into the small juttis (rhymes with the door)
   [71.6, 75.8, 'gurdwara', [29000, 2580, 0.85], [29000, 2620, 0.93]],
   [75.8, 80.3, 'room', [900, 2250, 0.92], [900, 2250, 0.94]],     // loop: the empty razai, no juttis + end card
 ];
@@ -736,7 +736,7 @@ function frameS(comp, t) {
   if (set === 'room') {
     const start = t < 10, cocoon = t < 66.8, up = t >= 66.8 && t < END, empty = t >= END, feetShot = t >= 69.6 && t < 71.6;
     drawRoom(t, { cocoon, empty: !cocoon });
-    if (t < T_WEAR && !feetShot) { jutti(FG, 770, 2900, 0.62, '#d9601e', 3000); jutti(FG, 800, 2926, 0.62, '#d9601e', 3010); }   // Ansh's own small juttis by the bed
+    if (t < T_WEAR && !feetShot) { jutti(FG, 765, 2900, 0.8, '#d9601e', 3000); jutti(FG, 805, 2930, 0.8, '#d9601e', 3010); }   // Ansh's own small juttis by the bed
     const ax = 640, ahy = 2150, ak = 1.0;
     if (cocoon) {   // Ansh in the razai cocoon
       const sp = (a, b) => talking(t, a, b) === 'open';
@@ -762,11 +762,11 @@ function frameS(comp, t) {
     }
     if (feetShot) {   // his feet come down into the small juttis — the same step as at the door
       const u = ei(pr(t, 69.8, 70.9));
-      for (const [k, fx, jy] of [[0, 770, 2900], [1, 800, 2926]]) {
+      for (const [k, fx, jy] of [[0, 765, 2900], [1, 805, 2930]]) {
         const fy = lerp(jy - 260, jy - 4, clamp(u * 1.15 - k * 0.15));
         part(FG, tube([[fx + 4, fy - 520], [fx + 4, fy - 30]], 46, 40), { col: '#2c3c5c', p: 1, seed: 3100 + k }, { w: 4, col: K.ink, seed: 3102 + k });
         part(FG, smooth([[fx - 34, fy - 30], [fx + 40, fy - 32], [fx + 56, fy - 6], [fx - 30, fy]], 3), { col: K.skinM, p: 1, seed: 3104 + k }, { w: 3.5, col: K.ink, seed: 3106 + k });
-        jutti(FG, fx, jy, 0.62, '#d9601e', 3110 + k * 10);
+        jutti(FG, fx, jy, 0.8, '#d9601e', 3110 + k * 10);
       }
     }
     if (t < 10 || (t >= 61.6 && t < 66.8)) tint('#0a1028', 0.18);
