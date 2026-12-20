@@ -353,16 +353,18 @@ export const SUBS = [
   { t0: 10.6, t1: 17.8, text: 'चमकौर की गढ़ी में… गुरु जी के दो बड़े साहिबज़ादे — अठारह और चौदह साल के — हज़ारों की फ़ौज के सामने उतर गए।', scr: 'चमकौर की गढ़ी… बड़े साहिबज़ादे, 18 और 14 साल के…|हज़ारों की फ़ौज के सामने उतर गए।', who: 'H', vo: 'h2', vt: 10.6 },
   { t0: 18.0, t1: 24.2, text: 'उधर दो छोटे साहिबज़ादे, दादी माँ गुजरी जी के साथ… सरहिंद के ठंडे बुर्ज में क़ैद थे।', scr: 'छोटे साहिबज़ादे, दादी माँ गुजरी जी के साथ…|सरहिंद के ठंडे बुर्ज में क़ैद।', who: 'H', vo: 'h3', vt: 18.0 },
   { t0: 24.4, t1: 31.0, text: 'न कंबल, न आग… बस बर्फ़ जैसी हवा। बाबा मोती राम मेहरा चुपके से उनके लिए गरम दूध लाए।', scr: 'न कंबल, न आग… बर्फ़ जैसी हवा।|बाबा मोती राम मेहरा चुपके से दूध लाए।', who: 'H', vo: 'h4', vt: 24.4 },
-  { t0: 31.2, t1: 37.4, text: 'अगले दिन दरबार में… सोना, जागीरें, सब कुछ दिया गया… शर्त एक थी — धर्म छोड़ दो।', scr: 'दरबार में सोना, जागीरें… सब कुछ दिया गया…|शर्त एक — धर्म छोड़ दो।', who: 'H', vo: 'h5', vt: 31.2 },
-  { t0: 37.6, t1: 43.6, text: 'दरवाज़ा छोटा रखा गया, ताकि सिर झुके… पर उन्होंने पहले पैर आगे रखे — सिर नहीं झुकाया।', scr: 'दरवाज़ा छोटा रखा, ताकि सिर झुके…|उन्होंने पहले पैर रखे — सिर नहीं झुका।', who: 'H', vo: 'h6', vt: 37.6 },
-  { t0: 43.8, t1: 50.4, text: 'उन्हें ज़िंदा दीवार में चिनवा दिया गया… वो सिर्फ़ नौ और छह साल के थे।', scr: 'उन्हें ज़िंदा दीवार में चिनवा दिया गया…|वो सिर्फ़ 9 और 6 साल के थे।', who: 'H', vo: 'h7', vt: 43.8 },
-  { t0: 50.8, t1: 58.0, text: 'उनके अंतिम संस्कार के लिए दीवान टोडर मल ने सोने की मोहरें खड़ी करके ज़मीन ख़रीदी — दुनिया की सबसे महँगी ज़मीन।', scr: 'दीवान टोडर मल ने सोने की मोहरें खड़ी करके|ज़मीन ख़रीदी — दुनिया की सबसे महँगी ज़मीन।', who: 'H', vo: 'h8', vt: 50.8 },
-  { t0: 59.2, t1: 61.8, text: 'दादाजी… चलो, गुरुद्वारे चलते हैं।', who: 'A', vo: 'a2', vt: 59.2 },
-  { t0: 66.3, t1: 70.4, text: 'अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!', scr: 'अगली कहानी देखने के लिए…|Subscribe और Follow करो!', who: 'N', vo: 'n1', vt: 66.3 },
+  { t0: 32.4, t1: 38.6, text: 'अगले दिन दरबार में… सोना, जागीरें, सब कुछ दिया गया… शर्त एक थी — धर्म छोड़ दो।', scr: 'दरबार में सोना, जागीरें… सब कुछ दिया गया…|शर्त एक — धर्म छोड़ दो।', who: 'H', vo: 'h5', vt: 32.4 },
+  { t0: 38.8, t1: 44.8, text: 'दरवाज़ा छोटा रखा गया, ताकि सिर झुके… पर उन्होंने पहले पैर आगे रखे — सिर नहीं झुकाया।', scr: 'दरवाज़ा छोटा रखा, ताकि सिर झुके…|उन्होंने पहले पैर रखे — सिर नहीं झुका।', who: 'H', vo: 'h6', vt: 38.8 },
+  { t0: 45.0, t1: 49.4, text: 'उन्हें ज़िंदा दीवार में चिनवा दिया गया…', who: 'H', vo: 'h7', vt: 45.0 },
+  { t0: 51.0, t1: 53.8, text: 'वो सिर्फ़ नौ और छह साल के थे।', scr: 'वो सिर्फ़ 9 और 6 साल के थे।', who: 'H', vo: 'h7b', vt: 51.0 },
+  { t0: 54.2, t1: 61.2, text: 'उनके अंतिम संस्कार के लिए दीवान टोडर मल ने सोने की मोहरें खड़ी करके ज़मीन ख़रीदी — दुनिया की सबसे महँगी ज़मीन।', scr: 'दीवान टोडर मल ने सोने की मोहरें खड़ी करके|ज़मीन ख़रीदी — दुनिया की सबसे महँगी ज़मीन।', who: 'H', vo: 'h8', vt: 54.2 },
+  { t0: 62.4, t1: 65.6, text: 'उनके जूते भी… बस इतने ही छोटे थे।', who: 'D', vo: 'd9', vt: 62.4 },
+  { t0: 66.8, t1: 69.4, text: 'दादाजी… चलो, गुरुद्वारे चलते हैं।', who: 'A', vo: 'a2', vt: 66.8 },
+  { t0: 76.1, t1: 80.2, text: 'अगली कहानी देखने के लिए… सब्सक्राइब और फ़ॉलो करो!', scr: 'अगली कहानी देखने के लिए…|Subscribe और Follow करो!', who: 'N', vo: 'n1', vt: 76.1 },
 ];
-export const DUR = 70.5;
+export const DUR = 80.3;
 function toStory(t) { return t; }
-const END = 66.0;
+const END = 75.8, T_LAST = 49.6, T_WEAR = 71.4;
 
 // ——— shots: [t0, t1, set, cam from, cam to] ———
 const SHOTS = [
@@ -371,18 +373,21 @@ const SHOTS = [
   [10.0, 18.0, 'chamkaur', [5200, 2320, 0.85], [5300, 2420, 1.05]],
   [18.0, 21.6, 'burj', [8200, 2100, 0.8], [8200, 1950, 0.95]],
   [21.6, 27.4, 'burjIn', [11000, 2500, 1.15], [11010, 2560, 1.6]],
-  [27.4, 31.1, 'milk', [14000, 2400, 1.0], [14000, 2400, 1.12]],
-  [31.1, 37.5, 'darbar', [17000, 2280, 0.85], [17000, 2450, 1.0]],
-  [37.5, 43.7, 'door', [20000, 2880, 1.0], [20000, 2980, 1.2]],
-  [43.7, 50.6, 'wall', [23000, 2250, 0.85], [23000, 2200, 0.9]],
-  [50.6, 58.0, 'coins', [26000, 2700, 1.15], [26000, 2600, 0.85]],
-  [58.0, 59.2, 'room', [690, 2160, 1.75], [690, 2150, 1.8]],      // Ansh — tears
-  [59.2, 61.8, 'room', [900, 2250, 0.95], [880, 2240, 1.0]],      // he gets up: "चलो"
-  [61.8, 66.0, 'gurdwara', [29000, 2580, 0.85], [29000, 2620, 0.93]],
-  [66.0, 70.5, 'room', [900, 2250, 0.92], [900, 2250, 0.94]],     // loop: the empty razai + end card
+  [27.4, 31.0, 'milk', [14000, 2400, 1.0], [14000, 2400, 1.12]],
+  [31.0, 32.3, 'room', [690, 2165, 1.7], [690, 2160, 1.78]],      // Ansh listening — worried
+  [32.3, 38.7, 'darbar', [17000, 2280, 0.85], [17000, 2450, 1.0]],
+  [38.7, 44.9, 'door', [20000, 2880, 1.0], [20000, 2980, 1.2]],
+  [44.9, 54.0, 'wall', [23000, 2250, 0.85], [23000, 2150, 0.95]],
+  [54.0, 61.6, 'coins', [26000, 2700, 1.15], [26000, 2600, 0.85]],
+  [61.6, 65.6, 'room', [790, 2840, 2.2], [690, 2180, 1.6]],       // Ansh's own small juttis by the bed → tilt up to his face
+  [65.6, 66.8, 'room', [690, 2160, 1.78], [690, 2155, 1.85]],     // tears
+  [66.8, 69.6, 'room', [900, 2250, 0.95], [880, 2240, 1.0]],      // he gets out: "चलो"
+  [69.6, 71.6, 'room', [800, 2830, 2.0], [800, 2820, 2.1]],       // his feet go into the small juttis (rhymes with the door)
+  [71.6, 75.8, 'gurdwara', [29000, 2580, 0.85], [29000, 2620, 0.93]],
+  [75.8, 80.3, 'room', [900, 2250, 0.92], [900, 2250, 0.94]],     // loop: the empty razai, no juttis + end card
 ];
 function shotAt(t) { return SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[SHOTS.length - 1]; }
-const HITS = [[46.0, 6], [49.6, 8]];
+const HITS = [[T_LAST, 10]];
 function shake(t) {
   let x = 0, y = 0;
   for (const [h, a] of HITS) { const d = t - h; if (d < 0 || d > 0.5) continue; const e = a * Math.exp(-d / 0.08); x += (hash(BOIL.step * 3.1 + h) - .5) * 2 * e; y += (hash(BOIL.step * 5.7 + h) - .5) * 2 * e; }
@@ -567,14 +572,14 @@ function drawDarbar(t) {
   part(PROP, smooth([[X0 - 200, 2900], [X0 - 200, 2100], [X0, 1880], [X0 + 200, 2100], [X0 + 200, 2900]], 4), { col: '#000000', p: 1, seed: 1332 }, null);
   sglow(X0, 1700, 500, '#e2a92f', 0.18, 1333);
   // trays of gold and jewels slide forward, toward the boys (off screen, where the camera stands)
-  const u = eo(pr(t, 31.6, 35.2));
+  const u = eo(pr(t, 32.8, 36.4));
   for (const [i, dx] of [[0, -330], [1, 330]]) {
     const x = X0 + dx * lerp(1, 0.75, u), y = lerp(2520, 2700, u), s = lerp(0.9, 1.2, u);
     part(FG, oval(x, y, 230 * s, 62 * s, 32), { col: K.gold, p: 1, seed: 1340 + i }, { w: 5, col: '#7a5410', seed: 1341 + i });
     for (let j = 0; j < 16; j++) dab(FG.l, x + (hash(j * 1.3 + i) - 0.5) * 300 * s, y - 20 * s - hash(j * 2.1 + i) * 50 * s, 18 * s, { col: j % 5 === 0 ? '#d8392f' : j % 7 === 0 ? '#3fae5a' : K.goldL, p: 1, seed: 1350 + j + i * 20 });
     const hx = x + (i ? 1 : -1) * 260 * s; part(FG, tube([[hx + (i ? 400 : -400), y + 200], [hx, y + 10]], 60 * s, 50 * s), { col: '#2f6a4a', p: 1, seed: 1380 + i }, { w: 4, col: K.ink, seed: 1382 + i });   // courtiers' sleeves
   }
-  if (t > 35.4) for (let i = 0; i < 12; i++) dab(FX, X0 - 400 + hash(i * 3.1) * 800, 2450 + hash(i * 1.7) * 300, 8, { col: K.goldL, p: 0.5 + 0.5 * Math.sin(t * 6 + i), seed: 1390 + i });
+  if (t > 36.6) for (let i = 0; i < 12; i++) dab(FX, X0 - 400 + hash(i * 3.1) * 800, 2450 + hash(i * 1.7) * 300, 8, { col: K.goldL, p: 0.5 + 0.5 * Math.sin(t * 6 + i), seed: 1390 + i });
 }
 
 // ——— SET: the low door — two pairs of small feet step through first ———
@@ -585,10 +590,10 @@ function drawDoor(t) {
   poly(B.f, rect(X0 - 1000, 2950, X0 + 1000, 3900), '#4a3e34', 1, { seed: 1520 });
   const door = smooth([[X0 - 170, 2950], [X0 - 170, 2620], [X0, 2520], [X0 + 170, 2620], [X0 + 170, 2950]], 4);
   bgPart(door, '#1a1210', '#3a2a1e', 8, 1530);
-  const glow = pr(t, 39.0, 41.0);
+  const glow = pr(t, 40.2, 42.2);
   sglow(X0, 2800, 320, KESRI_L, 0.25 + 0.45 * glow, 1532);
   // feet: out of the small door, toward us (juttis + white churidar up to the knee) — nothing above the knee is ever shown
-  const u = ei(pr(t, 39.2, 42.6));
+  const u = ei(pr(t, 40.4, 43.8));
   for (const [i, dx, col] of [[0, -70, '#d9601e'], [1, 80, '#2f5aa8']]) {
     const s = lerp(0.42, 1.0, u) * (i ? 0.9 : 1), y = lerp(2920, 3280, u), x = X0 + dx * lerp(0.7, 2.0, u);
     for (const [k, fx] of [[0, -46], [1, 46]]) {
@@ -603,21 +608,23 @@ function drawDoor(t) {
 function drawWall(t) {
   const B = BG, X0 = 23000;
   poly(B.f, rect(X0 - 1100, 900, X0 + 1100, 3700), '#1c1420', 1, { seed: 1800 });
-  const rise = pr(t, 44.0, 49.6), glow = 0.3 + 0.7 * pr(t, 45.0, 50.4);
+  const rise = pr(t, 45.2, T_LAST), out = t >= T_LAST, back = pr(t, 50.6, 52.0);
+  const glow = out ? 0.18 * back : 0.3 + 0.7 * pr(t, 46.0, T_LAST);
   sglow(X0, 1900, 900, KESRI_L, 0.6 * glow, 1801); sglow(X0, 1900, 500, '#fff2c8', 0.5 * glow, 1802);
-  for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + (i - 7.5) * 0.18; line(GLOW, [[X0, 1900], [X0 + Math.cos(a) * 1600, 1900 + Math.sin(a) * 1600]], { w: 40, col: KESRI_L, p: 0.12 * glow, seed: 1810 + i }); }
-  const rows = 15, top = 3150 - rows * 125, shown = rise * rows;
+  if (!out) for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + (i - 7.5) * 0.18; line(GLOW, [[X0, 1900], [X0 + Math.cos(a) * 1600, 1900 + Math.sin(a) * 1600]], { w: 40, col: KESRI_L, p: 0.12 * glow, seed: 1810 + i }); }
+  const rows = 15, shown = rise * rows;
   for (let r = 0; r < rows; r++) {
     const v = clamp(shown - r); if (v <= 0) break;
     const y = 3150 - (r + 1) * 125;
     for (let c = 0; c < 6; c++) {
       const x = X0 - 640 + c * 220 + (r % 2 ? 110 : 0); if (x > X0 + 620) continue;
       const dy = (1 - eo(v)) * -140;
-      part(PROP, rrect(x, y + dy, x + 205, y + 112 + dy, 8), { col: ['#b5603c', '#a8553a', '#c06a44'][(r + c) % 3], p: 1, seed: 1830 + r * 7 + c }, { w: 4, col: '#4a2014', seed: 1940 + r * 7 + c });
+      part(PROP, rrect(x, y + dy, x + 205, y + 112 + dy, 8), { col: out ? ['#5a3022', '#522c20', '#603424'][(r + c) % 3] : ['#b5603c', '#a8553a', '#c06a44'][(r + c) % 3], p: 1, seed: 1830 + r * 7 + c }, { w: 4, col: '#2a1008', seed: 1940 + r * 7 + c });
     }
   }
   poly(B.f, rect(X0 - 1100, 3150, X0 + 1100, 3700), '#2a2024', 1, { seed: 2050 });
-  if (t > 49.6) for (let i = 0; i < 24; i++) { const u = ((t - 49.6) * 0.5 + hash(i * 1.7)) % 1; dab(FX, X0 - 600 + hash(i * 2.9) * 1200, 1300 + 1600 * (1 - u), 7, { col: KESRI_L, p: 0.8 * (1 - u), seed: 2060 + i }); }   // sparks rising
+  if (out && back > 0) { line(FX, [[X0 - 640, 1270], [X0 + 640, 1270]], { w: 6, col: KESRI_L, p: 0.8 * back, seed: 2055 }); fxGlow(X0, 1260, 300, KESRI_L, 0.5 * back, 2056); }   // a thin line of light above the wall
+  if (out && back > 0) for (let i = 0; i < 14; i++) { const u = ((t - 50.6) * 0.3 + hash(i * 1.7)) % 1; dab(FX, X0 - 600 + hash(i * 2.9) * 1200, 1250 - 500 * u, 6, { col: KESRI_L, p: 0.7 * (1 - u) * back, seed: 2060 + i }); }
 }
 
 // ——— SET: Todar Mal's gold coins stood on the ground, row after row ———
@@ -633,9 +640,9 @@ function drawCoins(t) {
     for (let c = 0; c < n; c++) { const x = X0 - 1200 + c * (2400 / n) + (r % 2) * 30; if (r === LR && Math.abs(x - X0) < 60) continue; coin(r <= LR ? PROP : FG, x, y, s, 2200 + r * 40 + c, 0.6 + 0.4 * Math.sin(t * 3 + c + r)); }
   }
   // the last coin, set down by old hands (Todar Mal's) in the middle row
-  const lx = X0 + 20, ly = 2440 + LR * 150, u = eo(pr(t, 51.0, 53.6));
+  const lx = X0 + 20, ly = 2440 + LR * 150, u = eo(pr(t, 54.6, 57.2));
   coin(PROP, lx, lerp(ly - 240, ly, u), 0.9 * 1.25, 2600, 1);
-  if (u < 1 || t < 54.4) oldHands(PROP, lx - 55, lerp(ly - 270, ly - 30, u) - 80 * pr(t, 53.8, 54.6), 0.7, 2620, K.skinO, '#f2efe6');
+  if (u < 1 || t < 58.0) oldHands(PROP, lx - 55, lerp(ly - 270, ly - 30, u) - 80 * pr(t, 57.4, 58.2), 0.7, 2620, K.skinO, '#f2efe6');
   for (let i = 0; i < 18; i++) dab(FX, X0 - 1200 + hash(i * 2.1) * 2400, 2300 + hash(i * 3.3) * 1100, 10, { col: '#fff6c8', p: 0.5 + 0.5 * Math.sin(t * 5 + i), seed: 2700 + i });
 }
 // ——— SET: the gurdwara on a foggy morning; Ansh does seva with warm milk ———
@@ -677,8 +684,8 @@ function subTo(t) {
   lines.forEach((ln, i) => wtext(SUBT, ln, 540, SUBY + 24 + i * lh * sc, { screen: true, size, weight: 700, col: SUBCOL[S.who], outline: 9, reveal: pr(t, S.t0 + i * 0.3, S.t0 + i * 0.3 + 0.4), seed: 11 + S.t0 * 3 + i, tilt: 0 }));
 }
 export const TEXTS = t => { const S = SUBS.find(s => t >= s.t0 && t < s.t1); const tx = S && (S.scr ?? S.text); if (!tx) return []; const n = tx.split('|').length; return [{ id: 's' + S.t0, text: tx.replace(/\|/g, ' '), x0: 20, y0: SUBY - 110, x1: 1060, y1: SUBY + 60 + (n - 1) * 85 }]; };
-const CHIPS = [[12.4, 17.6, 'चमकौर की गढ़ी'], [18.3, 21.5, 'ठंडा बुर्ज · सरहिंद'], [27.8, 31.0, 'बाबा मोती राम मेहरा'], [31.5, 34.6, 'सरहिंद का दरबार'], [34.8, 37.4, 'शर्त: धर्म छोड़ दो'], [37.8, 40.6, 'छोटा दरवाज़ा — ताकि सिर झुके'], [41.4, 43.6, 'सिर नहीं झुका'],
-  [47.9, 50.5, '9 और 6 साल'], [51.0, 54.4, 'दीवान टोडर मल'], [54.6, 57.9, 'दुनिया की सबसे महँगी ज़मीन'], [62.2, 65.9, 'शहीदी सप्ताह · नमन']];
+const CHIPS = [[12.4, 17.6, 'चमकौर की गढ़ी'], [18.3, 21.5, 'ठंडा बुर्ज · सरहिंद'], [27.8, 31.0, 'बाबा मोती राम मेहरा'], [32.7, 35.8, 'सरहिंद का दरबार'], [36.0, 38.6, 'शर्त: धर्म छोड़ दो'], [39.0, 41.8, 'छोटा दरवाज़ा — ताकि सिर झुके'], [42.6, 44.8, 'सिर नहीं झुका'],
+  [51.4, 53.9, '9 और 6 साल'], [54.4, 57.8, 'दीवान टोडर मल'], [58.0, 61.5, 'दुनिया की सबसे महँगी ज़मीन'], [72.0, 75.7, 'शहीदी सप्ताह · नमन']];
 function chips(t) {
   const L = CHIPS.find(l => t >= l[0] && t < l[1]); if (!L) return;
   const g = SUBT.g; g.save(); g.font = '700 56px Kalam'; const w = g.measureText(L[2]).width; g.restore();
@@ -708,10 +715,10 @@ function endCard(t) {
 export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
 SUBS.forEach(S => { if (S.vo) ev(S.vt, 'voice', { id: S.vo, who: S.who }); });
-ev(0, 'room', { dur: 10.0 }); ev(10.0, 'whoosh'); ev(10.0, 'wind', { dur: 8.0 }); ev(18.0, 'wind', { dur: 13.1 }); ev(27.6, 'step'); ev(31.1, 'whoosh'); ev(32.0, 'slide'); ev(36.4, 'clink');
-ev(37.5, 'whoosh'); ev(39.6, 'step'); ev(40.6, 'step'); ev(41.6, 'step'); ev(43.7, 'whoosh'); for (let i = 0; i < 15; i++) ev(44.0 + i * 5.6 / 15, 'brick'); ev(49.6, 'gong'); ev(50.6, 'whoosh'); ev(53.6, 'coin');
-ev(58.0, 'silence', { dur: 1.2 }); ev(59.4, 'razai'); ev(61.8, 'whoosh'); ev(61.8, 'birds', { dur: 4.2 }); ev(END, 'write', { dur: 1.6 });
-[['A', 0], ['B', 3.3], ['C', 10.0], ['D', 18.0], ['E', 27.4], ['F', 31.1], ['G', 37.5], ['H', 43.7], ['I', 49.6], ['J', 50.6], ['K', 58.0], ['L', 61.8], ['Z', END]].forEach(([id, t]) => ev(t, 'cue', { id }));
+ev(0, 'room', { dur: 10.0 }); ev(10.0, 'whoosh'); ev(10.0, 'wind', { dur: 8.0 }); ev(18.0, 'wind', { dur: 13.0 }); ev(27.6, 'step'); ev(31.0, 'room', { dur: 1.3 }); ev(32.3, 'whoosh'); ev(33.2, 'slide'); ev(37.6, 'clink');
+ev(38.7, 'whoosh'); ev(40.8, 'step'); ev(41.8, 'step'); ev(42.8, 'step'); ev(44.9, 'whoosh'); for (let i = 0; i < 15; i++) ev(45.2 + i * (T_LAST - 45.2) / 15, 'brick'); ev(T_LAST, 'gong'); ev(T_LAST, 'silence', { dur: 1.2 }); ev(54.0, 'whoosh'); ev(57.2, 'coin');
+ev(61.6, 'room', { dur: 8.0 }); ev(65.6, 'silence', { dur: 1.1 }); ev(67.4, 'razai'); ev(70.2, 'step'); ev(70.8, 'step'); ev(71.6, 'whoosh'); ev(71.6, 'birds', { dur: 4.2 }); ev(END, 'write', { dur: 1.6 });
+[['A', 0], ['B', 3.3], ['C', 10.0], ['D', 18.0], ['E', 27.4], ['E2', 31.0], ['F', 32.3], ['G', 38.7], ['H', 44.9], ['I', T_LAST], ['I2', 51.0], ['J', 54.0], ['K', 61.6], ['K2', 65.6], ['K3', 66.8], ['L', 71.6], ['Z', END]].forEach(([id, t]) => ev(t, 'cue', { id }));
 
 // ——— one frame ———
 export function frame(comp, t) { return frameS(comp, toStory(t)); }
@@ -727,37 +734,50 @@ function frameS(comp, t) {
   const flash = (t0, d, col = '#ffffff', a0 = 0.6) => { if (t > t0 && t < t0 + d) tint(col, a0 * (1 - pr(t, t0, t0 + d))); };
   let vig = 0.45;
   if (set === 'room') {
-    const start = t < 10, up = t >= 59.2 && t < END, empty = t >= END;
-    drawRoom(t, { cocoon: t < 59.2, empty: up || empty });
+    const start = t < 10, cocoon = t < 66.8, up = t >= 66.8 && t < END, empty = t >= END, feetShot = t >= 69.6 && t < 71.6;
+    drawRoom(t, { cocoon, empty: !cocoon });
+    if (t < T_WEAR && !feetShot) { jutti(FG, 770, 2900, 0.62, '#d9601e', 3000); jutti(FG, 800, 2926, 0.62, '#d9601e', 3010); }   // Ansh's own small juttis by the bed
     const ax = 640, ahy = 2150, ak = 1.0;
-    if (t < 59.2) {   // Ansh in the razai cocoon
+    if (cocoon) {   // Ansh in the razai cocoon
       const sp = (a, b) => talking(t, a, b) === 'open';
-      const exp = t < 3.2 ? { eyes: 'squeeze', brows: 'angry', mouth: sp(0.2, 3.0) ? 'yell' : 'flat' }
-        : t < 7.0 ? { eyes: 'open', brows: 'flat', mouth: 'small' }
-        : t < 10 ? { eyes: 'open', brows: 'up', mouth: 'o' }
-        : { eyes: 'teary', brows: 'sad', mouth: 'sad' };
-      person3(PROP, bust('anshBed', ax + Math.sin(t * 40) * (t < 3.2 ? 1.5 : 0), ahy, ak, t, { L: 200, exp, look: t < 3.2 ? [0, 0] : [0.8, -0.2], tears: t >= 58, blush: t < 3.2 }), 100);
+      let exp, tears = false;
+      if (t < 3.2) exp = { eyes: 'squeeze', brows: 'angry', mouth: sp(0.2, 3.0) ? 'yell' : 'flat' };
+      else if (t < 7.0) exp = { eyes: 'open', brows: 'flat', mouth: 'small' };
+      else if (t < 10) exp = { eyes: 'open', brows: 'up', mouth: 'o' };
+      else if (t < 32.3) exp = { eyes: 'teary', brows: 'worried', mouth: 'small' };
+      else if (t < 65.6) exp = { eyes: 'teary', brows: 'sad', mouth: 'sad' }, tears = t > 63.6;
+      else exp = { eyes: 'squeeze', brows: 'sad', mouth: 'cry' }, tears = true;
+      person3(PROP, bust('anshBed', ax + Math.sin(t * 40) * (t < 3.2 ? 1.5 : 0), ahy, ak, t, { L: 200, exp, look: t < 3.2 ? [0, 0] : t >= 61.6 ? [0.3, 0.6] : [0.8, -0.2], tears, blush: t < 3.2 || t > 65.6 }), 100);
       razaiFront(t, ax, ahy, ak);
     }
     const dx = 1180, dgy = 2820, dk = 1.0, dhy = dgy - AH * dk;
-    if (start || up) {
+    if (start || up || empty) {
       const talkD = t >= 3.3 && t < 10.0, warm = up;
-      person3(PE, stand('dadaji', dx, dgy, dk, t, { exp: warm ? { eyes: 'teary', brows: 'up', mouth: 'smile' } : talkD ? { eyes: 'open', brows: 'calm', mouth: talking(t, 3.3, 10.0) } : { eyes: 'calm', brows: 'calm', mouth: 'smile' }, look: [-0.8, 0.2],
+      if (!empty) person3(PE, stand('dadaji', dx, dgy, dk, t, { exp: warm ? { eyes: 'teary', brows: 'up', mouth: 'smile' } : talkD ? { eyes: 'open', brows: 'calm', mouth: talking(t, 3.3, 10.0) } : { eyes: 'calm', brows: 'calm', mouth: 'smile' }, look: [-0.8, 0.2],
         pose: { L: 'open', R: talkD ? 'point' : 'open' }, hands: talkD ? { L: [dx - 70, dhy + 330], R: [dx - 150, dhy + 210] } : warm ? { L: [dx - 120, dhy + 250], R: [dx + 70, dhy + 330] } : undefined, tears: warm }), 300);
     }
-    if (up) {   // Ansh stands by the bed, wiping his eyes, ready to go
-      const kx = 760, kgy = 2820, khy = kgy - AH * 0.82 - 18 * 0.82;
-      person3(FG, stand('anshBed', kx, kgy, 0.82, t, { exp: { eyes: 'open', brows: 'flat', mouth: talking(t, 59.2, 61.6) }, look: [0.8, -0.3], tears: true, pose: { L: 'open', R: 'fist' }, hands: { L: [kx - 70, khy + 280], R: [kx + 40, khy + 70] } }), 500);
+    if (up && !feetShot) {   // Ansh stands by the bed, wiping his eyes, ready to go
+      const kx = 700, kgy = 2820, khy = kgy - AH * 0.82 - 18 * 0.82;
+      person3(FG, stand('anshBed', kx, kgy, 0.82, t, { exp: { eyes: 'open', brows: 'flat', mouth: talking(t, 66.8, 69.2) }, look: [0.8, -0.3], tears: true, pose: { L: 'open', R: 'fist' }, hands: { L: [kx - 70, khy + 280], R: [kx + 40, khy + 70] } }), 500);
     }
-    if (t < 10) tint('#0a1028', 0.18);
-    vig = empty ? 0.35 : 0.4;
+    if (feetShot) {   // his feet come down into the small juttis — the same step as at the door
+      const u = ei(pr(t, 69.8, 70.9));
+      for (const [k, fx, jy] of [[0, 770, 2900], [1, 800, 2926]]) {
+        const fy = lerp(jy - 260, jy - 4, clamp(u * 1.15 - k * 0.15));
+        part(FG, tube([[fx + 4, fy - 520], [fx + 4, fy - 30]], 46, 40), { col: '#2c3c5c', p: 1, seed: 3100 + k }, { w: 4, col: K.ink, seed: 3102 + k });
+        part(FG, smooth([[fx - 34, fy - 30], [fx + 40, fy - 32], [fx + 56, fy - 6], [fx - 30, fy]], 3), { col: K.skinM, p: 1, seed: 3104 + k }, { w: 3.5, col: K.ink, seed: 3106 + k });
+        jutti(FG, fx, jy, 0.62, '#d9601e', 3110 + k * 10);
+      }
+    }
+    if (t < 10 || (t >= 61.6 && t < 66.8)) tint('#0a1028', 0.18);
+    vig = empty ? 0.35 : t >= 61.6 && t < 66.8 ? 0.55 : 0.4;
   } else if (set === 'chamkaur') { drawChamkaur(t); vig = 0.6; }
   else if (set === 'burj') { drawBurj(t); vig = 0.6; }
   else if (set === 'burjIn') { drawBurjIn(t); tint('#0a1430', 0.12); vig = 0.6; }
   else if (set === 'milk') { drawMilk(t); vig = 0.6; }
   else if (set === 'darbar') { drawDarbar(t); vig = 0.6; }
   else if (set === 'door') { drawDoor(t); vig = 0.55; }
-  else if (set === 'wall') { drawWall(t); flash(49.6, 0.5, '#fff2c8', 0.5); vig = 0.6; }
+  else if (set === 'wall') { drawWall(t); if (t >= T_LAST && t < 50.6) tint('#000000', 0.85 * (1 - pr(t, 50.2, 50.6))); vig = 0.65; }
   else if (set === 'coins') { drawCoins(t); vig = 0.4; }
   else if (set === 'gurdwara') {
     drawGurdwara(t);
