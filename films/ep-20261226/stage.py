@@ -50,3 +50,8 @@ def cctv(src,dst,stamp):
     a[int(h*.71):int(h*.725)]=np.roll(a[int(h*.71):int(h*.725)],int(w*.06),1)
     o=Image.fromarray((np.clip(np.stack([a*.80,a,a*.86],-1),0,1)*255).astype('uint8')); d=ImageDraw.Draw(o); k=w/540
     f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf',int(24*k)); d.text((26*k,60*k),'CAM 02',font=f,fill=(235,255,240)); d.text((26*k,92*k),stamp,font=f,fill=(235,255,240)); d.ellipse((w-120*k,66*k,w-102*k,84*k),fill=(255,50,40)); d.text((w-92*k,60*k),'REC',font=f,fill=(255,235,230)); o.save(dst,quality=94)
+def leaf_notice():
+    bpy.context.view_layer.update(); return G.notice.matrix_world.translation.copy()
+def lamp(p,f):
+    bpy.context.view_layer.update(); H.lan.location=p; H.lan.rotation_euler=(0,0,.4); H.lamp.data.energy=26*f
+    for o in [H.lan]+list(H.lan.children): o.hide_render=False
