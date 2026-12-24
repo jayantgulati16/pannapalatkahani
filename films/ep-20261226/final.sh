@@ -7,6 +7,6 @@ python3 - "$FR" <<'P' > out/cmd.sh
 import json,sys
 L=json.load(open('ov/list.json')); inp=''.join(f' -loop 1 -framerate 24 -t 89.6 -i ov/{n}.png' for n,_,_ in L); f='[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,fps=24[v0];'
 for k,(n,a,b) in enumerate(L): f+=f'[v{k}][{k+2}:v]overlay=0:0:enable=\'between(t,{a},{b})\':eof_action=pass[v{k+1}];'
-print(f'ffmpeg -y -loglevel error -framerate 12 -i {sys.argv[1]}/%04d.png -i out/mixn.wav{inp} -filter_complex "{f[:-1]}" -map "[v{len(L)}]" -map 1:a -c:v libx264 -preset veryfast -crf 20 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -t 89.6 -movflags +faststart -use_editlist 0 out/kharmaas-ki-baraat.mp4')
+print(f'ffmpeg -y -loglevel error -framerate 12 -i {sys.argv[1]}/%04d.png -i out/mixn.wav{inp} -filter_complex "{f[:-1]}" -map "[v{len(L)}]" -map 1:a -c:v libx264 -preset veryfast -crf 21.5 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -t 89.6 -movflags +faststart -use_editlist 0 out/kharmaas-ki-baraat.mp4')
 P
 sh out/cmd.sh && ls -la out

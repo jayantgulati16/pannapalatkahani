@@ -102,7 +102,7 @@ for t in (70.0,70.25,70.5,70.8): add(fol,zap(.10,.12),t)
 add(fol,thump(.8,70),71.12); add(fol,nz(lp(noise(1.2),140)[:int(1.2*SR)]*np.exp(-tt(1.2)*3),.45),70.85)
 def scream(d,v):
     t=tt(d); f=(720+520*np.minimum(1,t/.25)-160*t/d)*(1+.035*np.sin(2*np.pi*27*t)+.02*np.sin(2*np.pi*71*t)); ph=2*np.pi*np.cumsum(f)/SR; x=sum(np.sin(h*ph+.3*h)*w for h,w in ((1,1),(2,.8),(3,.7),(4,.35),(5,.25))); x=np.tanh(1.8*x)+.9*bp(noise(d)[:len(t)],1800,6500)/1.0; return nz(x*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.12),v)
-add(fol,S.room(scream(1.6,.42),.6,.3).mean(1)*1.0,76.15)
+add(fol,S.room(scream(1.6,.95),.6,.3).mean(1)*1.0,76.15)
 # ---- voices
 mask=np.zeros(N,np.float32)
 for i,t0,cut,sp,_ in LINES:
@@ -112,12 +112,12 @@ for i,t0,cut,sp,_ in LINES:
     x=hp(resample_poly(x,SR,sr),85).astype(np.float32); act=np.abs(x)>.02; x=x/(np.sqrt((x[act]**2).mean())+1e-9)*.16; x=np.tanh(x*1.25)/1.25; f=int(.02*SR); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f)
     wet={'d1':.45,'b1':.40,'r1':.08,'r2':.08}.get(i,.05); y=np.concatenate([x,np.zeros(int(1.2*SR),np.float32)]); r=S.room(y,.75 if wet>.2 else .35,1.0)[:len(y)]; 
     if i=='d1': y=y+.5*np.concatenate([np.zeros(int(.021*SR)),lp(y,900)])[:len(y)]
-    if i=='b1': y=y*1.15
+    if i=='b1': y=y*1.35
     if i=='m1': y=bp(y,180,5200)
     out=(np.stack([y,y],1)*(1-wet*.4)+r*wet*1.6).astype(np.float32); a=int(t0*SR); out=out[:N-a]; vo[a:a+len(out)]+=out; mask[a:a+len(x)]=1
-k=int(.15*SR); sm_=np.convolve(mask,np.ones(k)/k,'same'); D=(1-.60*sm_)[:,None]
+k=int(.15*SR); sm_=np.convolve(mask,np.ones(k)/k,'same'); D=(1-.50*sm_)[:,None]
 def lvl(x): return x
-mixx=BND*1.15*D+mus*.95*(1-.45*sm_)[:,None]+amb*(1-.3*sm_)[:,None]+fol*.95*(1-.25*sm_)[:,None]+vo*1.55
+mixx=BND*2.7*D+mus*.95*(1-.45*sm_)[:,None]+amb*(1-.3*sm_)[:,None]+fol*.95*(1-.25*sm_)[:,None]+vo*1.55
 mixx=mixx[:int(END*SR)]; mixx=np.tanh(mixx*1.1)/1.1
-for nme,b in (('band',BND*1.15),('mus',mus*.95),('fol',fol),('amb',amb),('vo',vo*1.55)): print(nme,round(20*np.log10(np.sqrt((b**2).mean())+1e-9),1),'pk',round(float(np.abs(b).max()),2))
+for nme,b in (('band',BND*2.7),('mus',mus*.95),('fol',fol),('amb',amb),('vo',vo*1.55)): print(nme,round(20*np.log10(np.sqrt((b**2).mean())+1e-9),1),'pk',round(float(np.abs(b).max()),2))
 os.makedirs('out',exist_ok=True); sf.write('out/mix.wav',mixx/np.abs(mixx).max()*.9,SR)
