@@ -1,0 +1,9 @@
+# ज़मीन मत छूना — 5-part 3D horror series (story liked by Jayant 25 Dec 2026: "Yeh interested hai")
+Setup: `python3 -m venv v && v/bin/pip install bpy numpy pillow` in /home/claude/b3d, copy the .py files there, `mkdir out`.
+- kit.py = materials, meshes, lights, camera, grade (from ep-20261226) · people.py = Person('bittu'|'munni'|'maa'|'fake'|'papa'), everything root-local, so rot=(0,pi,0) puts someone on the ceiling · stilts.py = village set, deck, huts, bridges, lanterns · sheet.py <shots> <scale> <samples>: family bittu munni maa papa fake face shadow gaon.
+- Speed on 2 cores: 900x1000 at 44 samples about 90 s; half size at 14 samples about 8 s.
+## Rules of the look
+- Nakli = same face, but its SHADOW has 8 legs (shadow-only tubes, invisible to the camera). At night: black eyes, 4 small eyes on the forehead, long arms, many teeth. The bindi stays a normal bindi.
+- Munni's 8-leg shadow shows for a blink after Part 3.
+## Story: see LOG.md, 25 Dec. Change asked by Jayant: tell the clue to EVERYBODY
+Part 5 ending: drop on the cheek → Munni on the ceiling → cut back to the store room: the SMALL bundle moves, "Bhaiya… main yahan hoon." → replay of Munni's 8-leg shadow.
