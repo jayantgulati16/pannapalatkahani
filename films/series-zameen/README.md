@@ -7,3 +7,7 @@ Setup: `python3 -m venv v && v/bin/pip install bpy numpy pillow` in /home/claude
 - Munni's 8-leg shadow shows for a blink after Part 3.
 ## Story: see LOG.md, 25 Dec. Change asked by Jayant: tell the clue to EVERYBODY
 Part 5 ending: drop on the cheek → Munni on the ceiling → cut back to the store room: the SMALL bundle moves, "Bhaiya… main yahan hoon." → replay of Munni's 8-leg shadow.
+## Part 1 comic (Ep 24)
+rooms.py = interiors, hanging cot, pots, chappal, vines, clothesline, forest floor, dawn() · comic1.py <01..12> <scale> <samples> = the 12 key frames (9:16) · text in films/comic/ep24.json. New cast in people.VAR: gopi, kaka (Rassi Kaka), gmaa (Gopi's mother), v1, v2.
+Panel at 756x1344 / 32 samples: 70-150 s. The film needs about 900 poses per 75 s.
+make_comic.mjs here: import playwright through createRequire and set CHROME=/opt/pw-browsers/chromium-*/chrome-linux64/chrome.

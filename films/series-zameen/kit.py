@@ -151,14 +151,14 @@ class Hand:
     def __init__(s,name,side,skin,scale=1):
         s.e=empty(name); s.e.scale=(scale,)*3; s.side=side
         sphere(name+'p',(.066,.040,.072),(0,0,-.075),skin,s.e,n=24)
-        s.f=[Tube(f'{name}f{i}',6,.0205 if i<3 else .0175,skin,s.e,ru=6) for i in range(4)]; s.t=Tube(name+'t',5,.0225,skin,s.e,ru=6); s.curl(0.3)
+        s.f=[Tube(f'{name}f{i}',6,.0205 if i<3 else .0175,skin,s.e,ru=6) for i in range(4)]; s.t=Tube(name+'t',5,.0225,skin,s.e,ru=6); nm=mat('nail',(.72,.42,.32),.25,coat=.6); s.nl=[sphere('nl',(.012,.0045,.014),(0,0,0),nm,s.e,n=12) for _ in range(4)]; s.curl(0.3)
     def curl(s,c,spread=0):
         for i,f in enumerate(s.f):
             x=(-.047+.031*i)*-s.side; p=V((x,0,-.118)); pts=[p]; a=c*.35
             for k,l in enumerate((.052,.044,.036)):
                 a+=c*(.95 if k==0 else 1.1); l*=(.92,1.05,1,.8)[i]
                 p=p+V((x*spread*3*l/.05,-math.sin(a)*l,-math.cos(a)*l)); pts.append(p)
-            d=(pts[-1]-pts[-2]).normalized(); w=.0205 if i<3 else .0175; pts+=[p+d*w*.62,p+d*w*.92]; f.set(pts,[1.05,1.08,1,.90,.62,.08])
+            d=(pts[-1]-pts[-2]).normalized(); w=.0205 if i<3 else .0175; pts+=[p+d*w*.62,p+d*w*.92]; f.set(pts,[1.05,1.08,1,.90,.62,.08]); nl=s.nl[i]; nl.location=p+V((0,math.cos(a),-math.sin(a)))*w*.80+d*w*.05; nl.rotation_euler=(-a,0,0)
         x=s.side*.058
         P=[V((x,-.006,-.05)),V((x*(1.45-.5*c),-.035*c-.01,-.09)),V((x*(1.6-1.45*c),-.018-.062*c,-.125+.02*c))]; d=(P[2]-P[1]).normalized(); s.t.set(P+[P[2]+d*.014,P[2]+d*.021],[1.05,1.1,.95,.64,.08])
 # ---------- HERO
