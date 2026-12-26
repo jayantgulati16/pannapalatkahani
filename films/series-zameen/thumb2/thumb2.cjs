@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file:///home/claude/b3d/thumb2.html');await p.waitForTimeout(600);await (await p.$('#v')).screenshot({path:'/home/claude/outputs/Thumbnail_Part_2.jpg',type:'jpeg',quality:91});await b.close()})()

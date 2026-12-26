@@ -28,7 +28,7 @@ def box(t,notes,v=.13,beat=.45,det=0,end=1e9):
         m=S.midi(p)+12; sm('glockenspiel',t,m+det,1.6,v,.25); sm('kalimba',t+.012,m-12+det*2,1.2,v*.6,-.25); t+=l*beat
 A=AT
 # recap + hook
-sting(.02,.55); dread(0,A['02'],.15); clus(.6,5.6,.05); sting(A['01']+.05,.5); box(A['01']+2.6,LUL[:4],.07,.5,.3)
+sting(.02,.55); dread(0,A['02'],.15); clus(.6,5.6,.05); sting(A['01']+.02,.26); box(A['01']+2.6,LUL[:4],.07,.5,.3)
 dread(A['02'],A['03'],.12); box(A['02']+2.8,LUL[:6],.08,.50,-.25); clus(A['02']+4.2,2.8,.06,('E5','F5','B5'))
 dread(A['03'],A['04'],.09); box(A['03']+.3,LUL[:7],.08,.48); sting(A['03']+4.0,.55); clus(A['03']+4.1,2.4,.05)
 box(A['04']+.1,LUL,.09,.44,0,A['04']+2.8); dread(A['04']+2.9,A['05'],.13,'A1','Bb1'); clus(A['04']+3.0,3.2,.04,('E5','F5'))
@@ -77,12 +77,12 @@ ad(amb,birds(5.2,.035),A['12'],1,-.3)   # the birds stop when his mother turns r
 def gasp(v): d=.38; t=tt(d); return nz(bp(noise(d),900,5200)*np.sin(np.pi*t/d)**1.5*(.5+t/d),v)
 ad(fol,gasp(.15),A['08']+1.55); ad(fol,gasp(.20),A['10']+.15)
 def hiss(d,v): t=tt(d); return nz(bp(noise(d),2500,9000)*np.sin(np.pi*t/d)**.8*(.6+.4*np.sin(2*np.pi*14*t)),v)
-ad(fol,hiss(1.3,.12),A['11']+3.0); ad(fol,bang(),A['01']); ad(fol,bang(.75),A['10']); ad(fol,bang(),A['12']+5.3); ad(fol,bang(),FILM-.1)
+ad(fol,hiss(1.3,.12),A['11']+3.0); ad(fol,bang(.28),A['01']); ad(fol,bang(.75),A['10']); ad(fol,bang(),A['12']+5.3); ad(fol,bang(),FILM-.1)
 # voices
-mask=np.zeros(N,np.float32); WET={'m11':.40,'m1':.12,'u5':.06,'n3b':.14,'cta':.10,'n10a':.10}
+mask=np.zeros(N,np.float32); WET={'m11':.40,'m1':.06,'u5':.06,'n3b':.14,'cta':.10,'n10a':.10}
 for l in LN:
     i=l['id']; x,sr=sf.read(f'/home/claude/b3d/v2/{i}.wav',dtype='float32'); x=hp(resample_poly(x,SR,sr),90).astype(np.float32); act=np.abs(x)>.02; x=x/(np.sqrt((x[act]**2).mean())+1e-9)*.16; x=np.tanh(x*1.25)/1.25
-    g={'n10a':1.1,'n10b':1.15,'n8b':1.1,'n2':1.1,'m11':1.25,'cta':1.05,'u5':1.05}.get(i,1); w=WET.get(i,.05); y=np.concatenate([x,np.zeros(int(1.3*SR),np.float32)]); r=S.room(y,.85 if w>.2 else .35,1.0)[:len(y)]; 
+    g={'m1':1.2,'n10a':1.1,'n10b':1.15,'n8b':1.1,'n2':1.1,'m11':1.25,'cta':1.05,'u5':1.05}.get(i,1); w=WET.get(i,.05); y=np.concatenate([x,np.zeros(int(1.3*SR),np.float32)]); r=S.room(y,.85 if w>.2 else .35,1.0)[:len(y)]; 
     if i=='m11': y=(y+.45*np.concatenate([np.zeros(int(.018*SR)),lp(y,1100)])[:len(y)]).astype(np.float32)
     o=((np.stack([y,y],1)*(1-w*.4)+r*w*1.6)*g).astype(np.float32); a=int(l['at']*SR); o=o[:N-a]; vo[a:a+len(o)]+=o; mask[a:a+len(x)]=1
 k=int(.15*SR); q=np.convolve(mask,np.ones(k)/k,'same')[:,None]; mix=mus*.95*(1-.42*q)+amb*(1-.3*q)+fol*.95*(1-.25*q)+vo*1.55
