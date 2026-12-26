@@ -223,6 +223,8 @@ class Person:
             g.rotation_euler=(-gaze[1]*.6,0,gaze[0]*.75)
             for c in g.children:
                 if c.name.startswith('pup'): c.scale=(pupil,1,pupil)
+            for c in up.parent.children:
+                if c.name.startswith('gl'): c.hide_render=lid<.42
             up.rotation_euler=(math.radians(20-78*lid),0,0); ll=lid if lidl is None else lidl; lo.rotation_euler=(math.radians(-12+58*ll),0,0); br.o.location=(sx*ex,-.300,.178+brow[0]*.045); br.o.rotation_euler=(0,sx*brow[1]*.45,0)
         op,w,sm=mouth; ww=.030+.080*w; hh=.0045+.080*op; s.ton.hide_render=op<.14 or s.F
         zf=lambda x,v: v*hh+sm*.040*(x/ww)**2
