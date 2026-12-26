@@ -11,3 +11,5 @@ Part 5 ending: drop on the cheek → Munni on the ceiling → cut back to the st
 rooms.py = interiors, hanging cot, pots, chappal, vines, clothesline, forest floor, dawn() · comic1.py <01..12> <scale> <samples> = the 12 key frames (9:16) · text in films/comic/ep24.json. New cast in people.VAR: gopi, kaka (Rassi Kaka), gmaa (Gopi's mother), v1, v2.
 Panel at 756x1344 / 32 samples: 70-150 s. The film needs about 900 poses per 75 s.
 make_comic.mjs here: import playwright through createRequire and set CHROME=/opt/pw-browsers/chromium-*/chrome-linux64/chrome.
+## Part 1 film
+make_voice.sh → voprep.py (cuts, vo.json, lines1.json) → film1.py via run_all.sh (720x1280, 10 samples, 12 poses/s, 20-46 s a frame, about 8 h, resumable) → mix1.py (lemo .venv python) → subs1.py → final1.sh. Check every raised finger and that feet stay on the legs (both went wrong once, fixed in people.py and film1.py: h.f[0] is the index finger).

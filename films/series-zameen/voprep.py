@@ -17,7 +17,7 @@ def cut(n,out,a=0,b=None,tempo=1,mx=.38):
     if tempo!=1: os.rename(O+out+'.wav',O+'_.wav'); subprocess.run(['ffmpeg','-y','-loglevel','error','-i',O+'_.wav','-af',f'rubberband=tempo={tempo}','-ar',str(SR),'-c:a','pcm_s16le',O+out+'.wav'],check=True)
     return len(rd(O+out+'.wav'))/SR
 # shot, id, source, a, b, tempo, start in shot, speaker, subtitle label, subtitle
-L=[('01','n1','n1',0,None,1,.15,'','','माँ कहती है… ज़मीन पर पैर मत रखना।|ज़मीन खा जाती है।'),
+L=[('01','n1','n1',0,None,1,.15,'','','माँ कहती है…|ज़मीन पर पैर मत रखना।|ज़मीन खा जाती है।'),
 ('02','n2','n2',0,None,1,.2,'','','जंगल के बीच, बाँसों पर|टँगा हमारा गाँव। यहाँ नीचे…|कोई नहीं उतरता'),
 ('03','n3a','n3',0,2.95,1,.1,'','','तीन साल पहले,|ज़मीन पापा को खा गई'),('03b','n3b','n3',3.2,5.6,1,.25,'','','बची तो बस…|उनकी टूटी चप्पल'),
 ('04','k4','k4',0,None,1.06,.8,'kaka','रस्सी काका','रस्सी पर चलो, बेटा।|रस्सी सबको… पकड़ के रखती है।'),

@@ -246,7 +246,7 @@ class Person:
             s.hand[i].curl(curl[i],spread[i])
             d=(wr-el).normalized()
             for j,b in enumerate(s.ban[i] if s.ban else []): b.o.location=wr-d*(.045+j*.026); b.o.rotation_mode='QUATERNION'; b.o.rotation_quaternion=d.to_track_quat('Z','Y')
-            fx,fy,fz,fr=feet[i]; an=V((fx,fy+.02,fz+.085)); hp=M@V((sx*.095,.0,s.hip)); kn,an2=ik(hp,an,l1,l2,V((sx*.15,-1,0))); s.leg[i].set([hp,hp.lerp(kn,.5),kn,kn.lerp(an2,.5),an2],[1.25,1.15,.98,.95,.72]); s.foot[i].location=(fx,fy,fz); s.foot[i].rotation_euler=(fr,0,sx*.20)
+            fx,fy,fz,fr=feet[i]; an=V((fx,fy+.02,fz+.085)); hp=M@V((sx*.095,.0,s.hip)); kn,an2=ik(hp,an,l1,l2,V((sx*.15,-1,0))); s.leg[i].set([hp,hp.lerp(kn,.5),kn,kn.lerp(an2,.5),an2],[1.25,1.15,.98,.95,.72]); s.foot[i].location=an2-V((0,.02,.085)); s.foot[i].rotation_euler=(fr,0,sx*.20)
             if s.sht: s.sht[i].set([hp+V((0,0,.02)),hp.lerp(kn,.55),hp.lerp(kn,1.02)],[1.1,1.05,1.12])
             if s.k in('maa','fake'): s.leg[i].o.hide_render=True
         bpy.context.view_layer.update(); W=s.root.matrix_world.inverted()

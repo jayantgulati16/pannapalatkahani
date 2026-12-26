@@ -12,6 +12,6 @@ f=f'[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,fps=24,format=yuv420p[a];
 for q,(n,a,b) in enumerate(L): f+=f"[v{q}][{q+3}:v]overlay=0:0:enable='between(t,{a},{b})':eof_action=pass[v{q+1}];"
 print(f'ffmpeg -y -loglevel error -framerate 12 -i seq1/%05d.png -loop 1 -framerate 24 -t {END-FILM:.3f} -i {last} -i out/mixn1.wav{inp} -filter_complex "{f[:-1]}" -map "[v{len(L)}]" -map 2:a -c:v libx264 -preset veryfast -crf 20 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -t {END} -movflags +faststart -use_editlist 0 out/zameen-p1.mp4')
 P
-J=$(ffmpeg -hide_banner -i out/mix1.wav -af loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p'); g(){ echo "$J" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
-ffmpeg -y -loglevel error -i out/mix1.wav -af "loudnorm=I=-14:TP=-1.2:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 out/mixn1.wav
+J=$(ffmpeg -hide_banner -i out/mix1.wav -af loudnorm=I=-14:TP=-2:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p'); g(){ echo "$J" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
+ffmpeg -y -loglevel error -i out/mix1.wav -af "loudnorm=I=-14:TP=-2:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 out/mixn1.wav
 sh out/cmd1.sh && ls -la out/zameen-p1.mp4
