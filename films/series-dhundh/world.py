@@ -107,7 +107,7 @@ def render(path):
         if not ou or not ou[0].inputs[0].links: continue
         src=ou[0].inputs[0].links[0].from_socket; g_=XN.new('ShaderNodeGroup'); g_.node_tree=gt; add=[g_]; s_out=g_.outputs[0]; pr=[q for q in XN if q.type=='BSDF_PRINCIPLED']
         if pr and pr[0].inputs['Alpha'].links: tr=XN.new('ShaderNodeBsdfTransparent'); mx=XN.new('ShaderNodeMixShader'); XL.new(pr[0].inputs['Alpha'].links[0].from_socket,mx.inputs[0]); XL.new(tr.outputs[0],mx.inputs[1]); XL.new(s_out,mx.inputs[2]); s_out=mx.outputs[0]; add+=[tr,mx]
-        elif pr and pr[0].inputs['Transmission Weight'].default_value>.5: tr=XN.new('ShaderNodeBsdfTransparent'); s_out=tr.outputs[0]; add+=[tr]
+        elif x_.name.startswith('beam') or (pr and pr[0].inputs['Transmission Weight'].default_value>.5) or x_.name.startswith('cgl'): tr=XN.new('ShaderNodeBsdfTransparent'); s_out=tr.outputs[0]; add+=[tr]
         XL.new(s_out,ou[0].inputs[0]); undo.append((x_,ou[0],src,add))
     v=bpy.context.view_layer; sp=s.cycles.samples; den=s.cycles.use_denoising; s.cycles.samples=10; s.cycles.use_denoising=False; dof=s.camera.data.dof.use_dof; s.camera.data.dof.use_dof=False; bg=s.world.node_tree.nodes['Background']; st=bg.inputs[1].default_value; bg.inputs[1].default_value=0; s.render.image_settings.file_format='OPEN_EXR'; s.render.image_settings.color_depth='32'; s.render.filepath=path[:-4]+'_d.exr'; lt=[(q,q.hide_render) for q in bpy.data.objects if q.type=='LIGHT']; [setattr(q,'hide_render',True) for q,_ in lt]; bpy.ops.render.render(write_still=True)
     for x_,ou_,src,add in undo: x_.node_tree.links.new(src,ou_.inputs[0]); [x_.node_tree.nodes.remove(q) for q in add]
