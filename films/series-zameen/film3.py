@@ -68,7 +68,7 @@ def build(n):
         def f(u):
             wk=ss(4.7,4.85,u)
             for i,(P,x,sc,yw) in enumerate(X): sw=.035*math.sin(u*1.3+i*.4); P.pose(pos=(x,.75,bz-.05),rot=(sw*.6,pi+sw,lp(yw,0,wk)),scale=sc,mouth=(0,lp(.62,.9,wk),lp(.3,1.7,wk)),lid=1,pupil=lp(.35,.28,wk),head=(.02,.06*(1-wk),0),gaze=(lp(.75*(1 if i<2 else -1),0,wk),lp(.6,.15,wk)),hr=(-.12,-.24,.92),hl=(.12,-.24,.94),curl=(.5,.5))
-            a=ss(.6,2.4,u); k=u/DUR[n]; aim(cam,(.02,-4.4+.5*k,lp(1.1,.10,a)),(.02,.7,lp(3.25,.52,a)),36,.0,focus=(0,.7,.4),f=8)
+            a=ss(.6,2.4,u); k=u/DUR[n]; aim(cam,(.02,-5.0+.35*k,lp(1.1,.10,a)),(.02,.7,lp(3.0,.45,a)),39,.0,focus=(0,.7,.4),f=8)
     if n=='11':
         T=Set(deck=(-3,3,-2.5,2.6),huts=False,jungle=False); interior(T,wy=1.5,props=False); webs(5,x=(-2.2,2.2),y=(-.4,1.3),seed=9); U=Person('munni'); bk=mat('sk8',(0,0,0),1); n0=set(bpy.data.objects); legs8(U,(0,.80),1.0,-.28,bk); LG=[o for o in bpy.data.objects if o not in n0]
         d=bpy.data.lights.new('sp','SPOT'); d.color=(1,.74,.44); d.energy=1000; d.shadow_soft_size=.02; d.spot_size=1.35; o=link(bpy.data.objects.new('sp',d)); o.location=(.15,-3.9,.35); o.rotation_euler=(V(o.location)-V((0,1.4,1.75))).to_track_quat('Z','Y').to_euler(); light('r',(1.8,.8,2.2),(0,-.4,1.1),COOL,60,.5)
