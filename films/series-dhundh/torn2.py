@@ -1,0 +1,4 @@
+from world import *
+
+from PIL import ImageDraw,ImageOps
+a=PI.open(O+'sp_f.png').convert('L').crop((150,70,602,599)).resize((752,880),PI.LANCZOS); a=ImageOps.autocontrast(a,2); a=ImageOps.colorize(a,(38,24,14),(222,204,166),(140,110,78)); W=PI.new('RGBA',(840,1080),(217,204,170,255)); W.paste(a,(44,48)); m=PI.open('/home/claude/h3d/signs/torn.png').resize((840,1080)); al=m.split()[3]; o=np.asarray(W).astype(float); n=nz2(840,1080,160,4)*.4+nz2(840,1080,3,5)*.25+.18; o[...,:3]*=(.72+.45*n)[...,None]; o=PI.fromarray(np.clip(o,0,255).astype('uint8')); d=ImageDraw.Draw(o); [d.line(l,fill=(236,226,200,255),width=3) for l in((120,0,280,1080),(0,400,840,520))]; from PIL import ImageFont; d.text((420,1005),'14.10.1998',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',54),fill=(90,42,24,255),anchor='mm'); o.putalpha(al); o.save('/home/claude/h3d/signs/torn.png')

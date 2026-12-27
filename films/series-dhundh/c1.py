@@ -1,0 +1,6 @@
+from world import *; import time
+q=float(sys.argv[1]); spp=int(sys.argv[2]); t=time.time(); s=setup(int(1080*q),int(1350*q),spp,amb=(.045,.085,.12),amb_e=.55)
+road=lambda y:(.35*math.sin(y*.16)+.10*y*.4,1.25); g=terrain(ph('forrest_ground_03',1,sc=.55,wet=.75,tint=(.80,.72,.62)),road=road); z=zat(g); T_=forest(z,road,n=60,near=[(-1.75,3.2,.27),(2.5,2.0,.22),(-2.9,1.2,.30)],clear=.7)
+h=rohan(pose={**STAND,'reach.R':((-.105,-.30,1.165),(-.7,.35,-.7),(.15,-.75,.55),(1,.1,0),(48,18)),'reach.L':((.135,-.32,1.10),(.7,.35,-.7),(-.35,-.8,.35),(-.4,0,1),(38,10)),'head':(2,0,-10),'neck01':(4,0,-6)}); h.root.location=(0,0,z(0,0)); h.root.rotation_euler=(0,0,math.radians(8)); stone44((1.10,1.15),z(1.10,1.15)+.02,yaw=math.radians(-14))
+area((-1.6,-2.4,2.6),(0,0,1.4),(1,.80,.58),60,.7); area((2.2,2.2,3.0),(0,0,1.4),(.45,.75,1),230,.8); area((-2.6,1.6,2.4),(0,0,1.4),(.45,.75,1),90,.8); spot((.9,14,1.0),(0,-2,.9),(1,.86,.62),2600,60,.2); area((1.2,-1.6,1.5),(1.0,1,.4),(1,.85,.65),16,.4)
+hh=h.H.top; camera((-.10,-2.55,1.46),(.20,0,1.17),50,4,(0,-.1,hh-.15)); render('/home/claude/h3d/out/c1.png'); comp('/home/claude/h3d/out/c1.png','/home/claude/h3d/s.png',fog=(.055,.10,.125),dens=.075,start=2.6,low=.06,glows=[(.62,.47,.30,(1,.82,.55),.55)],rain=1); print(time.time()-t)

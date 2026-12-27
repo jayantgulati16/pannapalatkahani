@@ -1,0 +1,4 @@
+# धुंध का घर (7 parts, realistic Blender look). STATUS: character cards sent 28 Dec, waiting for Jayant's OK. Nothing rendered. Starts only after ज़मीन मत छूना parts 4-5.
+Data (all CC0, not in this repo; put under /home/claude/h3d/lib): npm `ara3d-data` 1.4.0 assets -> lib/ara (MakeHuman bodies, skins, clothes) · npm `aframe-enviropacks` 0.10.0 asset -> lib/env (Poly Haven / ambientCG) · npm `@threenative/procedural-environment` scans -> lib/scans · npm `@dgreenheck/ez-tree` (MIT) bark, leaves, dirt -> lib/ez.
+human.py bodies, armature, hand reach · hair.py strand hair, brows, beard · cloth.py kurta, shawl, dupatta with cloth simulation · cast.py the characters · props.py camera, lantern · vehicles.py car, truck, bus · world.py forest, milestone, bungalow, hall, fog, rain · cards.py <name> <scale> <spp> · cards.cjs card layout.
+Gemini wrote the first 8-part script; ending kept as Gemini wrote it (Jayant's wish), Meera moved to the 1998 night so the photo fits.
