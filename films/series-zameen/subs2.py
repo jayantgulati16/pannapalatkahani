@@ -17,6 +17,6 @@ with sync_playwright() as p:
         z=min(l['at']+l['d']+.25, X[i+1]['at']-.02 if i+1<len(X) else END)
         if l['id']=='cta': continue
         shot(l['id'],f"<div class=fade></div><div class=s>{'<div class=t>'+l['lab']+'</div>' if l['lab'] else ''}{l['tx'].replace('|','<br>')}</div>",l['at'],z)
-    shot('end',"<div style='position:absolute;inset:0;background:rgba(3,12,17,.45)'></div><div class=h style='top:420px;font-size:76px;line-height:110px;color:#fff'>मुन्नी को पहले से<br>कैसे पता था?</div><div class=h style='top:760px;font-size:150px;line-height:190px;color:#ffd9a0'>भाग 3</div><div class=h style='top:950px;font-size:74px;line-height:100px;color:#ffd9a0'>कल शाम 7:30</div><div class=h style='top:1180px;font-size:60px;line-height:88px;color:#fff'>Follow &amp; Subscribe करो<br>@pannapalatkahani</div>",FILM+.12,END)
+    shot('end',"<div style='position:absolute;inset:0;background:rgba(3,12,17,.45)'></div><div class=h style='top:420px;font-size:76px;line-height:110px;color:#fff'>मुन्नी को पहले से<br>कैसे पता था?</div><div class=h style='top:760px;font-size:150px;line-height:190px;color:#ffd9a0'>भाग 3</div><div class=h style='top:985px;font-size:70px;line-height:104px;color:#fff'>देखने के लिए Follow करो<br>@pannapalatkahani</div>",FILM+.12,END)
     b.close()
 json.dump(L,open(O+'/list.json','w'))
