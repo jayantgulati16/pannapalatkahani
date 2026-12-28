@@ -197,3 +197,9 @@ def teeth(b=1.5):   # keep the smile readable in the dark
             p=[q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED'][0]; k=p.inputs['Base Color'].links
             if k: m.node_tree.links.new(k[0].from_socket,p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=.10*b
 O='/home/claude/h3d/out/'
+
+def sparks(p,n=70,seed=4,area_=(.12,.98,.25,.98)):   # embers drifting off the body
+    from PIL import ImageDraw
+    I=PI.open(p).convert('RGB'); W,H_=I.size; r=np.random.default_rng(seed); a=(np.asarray(I).astype(float)/255)**2.2; ly=PI.new('L',(W,H_)); d=ImageDraw.Draw(ly)
+    for _ in range(n): x=W*r.normal(.5,.17); y=H_*r.uniform(area_[2],area_[3]); q=r.uniform(.8,3.0)*W/1080*(1+1.2*(r.random()<.08)); dx,dy=r.uniform(-4,4)*W/1080,-r.uniform(2,11)*W/1080; d.line((x,y,x+dx,y+dy),fill=int(r.uniform(90,255)),width=max(1,round(q)))
+    c=np.asarray(ly.filter(ImageFilter.GaussianBlur(W/1300))).astype(float)[...,None]/255; g=np.asarray(ly.filter(ImageFilter.GaussianBlur(W/110))).astype(float)[...,None]/255; a=a+c*np.array([1.5,.42,.07])+g*np.array([.6,.10,.01]); PI.fromarray((np.clip(a,0,1)**(1/2.2)*255).astype('uint8')).save(p)

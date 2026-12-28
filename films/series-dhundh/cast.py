@@ -120,12 +120,44 @@ def charred(heat=1.0):   # burnt wood, embers still alive in the cracks: it was 
         v=N.new('ShaderNodeTexVoronoi'); v.feature='DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value=sc_; L.new(mx.outputs[2],v.inputs[0]); r=N.new('ShaderNodeMapRange'); r.inputs[1].default_value=0; r.inputs[2].default_value=w_; r.inputs[3].default_value=k_; r.inputs[4].default_value=0; L.new(v.outputs['Distance'],r.inputs[0]); H=r.outputs[0] if H is None else (lambda q:(setattr(q,'operation','MAXIMUM'),L.new(H,q.inputs[0]),L.new(r.outputs[0],q.inputs[1]),q.outputs[0])[-1])(N.new('ShaderNodeMath'))
     b=N.new('ShaderNodeBump'); b.inputs['Strength'].default_value=1; b.inputs['Distance'].default_value=.012; b.invert=True; L.new(H,b.inputs['Height']); L.new(b.outputs[0],p.inputs['Normal']); p.inputs['Base Color'].default_value=(.0035,.0035,.0045,1); p.inputs['Roughness'].default_value=.62; p.inputs['Specular IOR Level'].default_value=.35
     n2=N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=3.2; n2.inputs['Detail'].default_value=3; L.new(tc.outputs['Object'],n2.inputs[0]); r2=N.new('ShaderNodeMapRange'); r2.inputs[1].default_value=.50; r2.inputs[2].default_value=.72; L.new(n2.outputs[0],r2.inputs[0]); q=N.new('ShaderNodeMath'); q.operation='MULTIPLY'; L.new(H,q.inputs[0]); L.new(r2.outputs[0],q.inputs[1]); pw=N.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.2; L.new(q.outputs[0],pw.inputs[0]); s_=N.new('ShaderNodeMath'); s_.operation='MULTIPLY'; s_.inputs[1].default_value=5.5*heat; x_=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'],x_.inputs[0]); r3=N.new('ShaderNodeMapRange'); r3.inputs[1].default_value=1.52; r3.inputs[2].default_value=1.66; r3.inputs[3].default_value=1; r3.inputs[4].default_value=.10; L.new(x_.outputs[2],r3.inputs[0]); q3=N.new('ShaderNodeMath'); q3.operation='MULTIPLY'; L.new(pw.outputs[0],q3.inputs[0]); L.new(r3.outputs[0],q3.inputs[1]); L.new(q3.outputs[0],s_.inputs[0]); p.inputs['Emission Color'].default_value=(1,.16,.018,1); L.new(s_.outputs[0],p.inputs['Emission Strength']); return m
-def saaya(pose=None,smile=True,**kw):   # eight feet, arms down to the ground, wearing his smile
-    h,H,C=base('saaya',brow=None,lash=None,gender=1,age=.72,muscle=.10,weight=.02,height=1.0,race=(.7,.1,.2),tint=(.004,.004,.005),skin='skin_old_caucasian_male.jpg',extra={'mouth/mouth-scale-horiz-incr':1.0,'head/head-oval':1,'cheek/*-cheek-inner-decr':1,'cheek/*-cheek-bones-incr':.8,'chin/chin-height-incr':.8,'nose/nose-volume-decr':1,'neck/neck-scale-vert-incr':1,'ears/*-ear-scale-decr':1.0,'head/head-scale-vert-incr':1.0,'head/head-scale-horiz-decr':.7,'nose/nose-scale-depth-decr':1.0,'nose/nose-scale-horiz-decr':1.0,'torso/torso-scale-horiz-decr':.6,'stomach/stomach-tone-incr':1 if 'stomach/stomach-tone-incr' in T else 0},**kw); m=charred(); h.body.data.materials[0]=m; e=mat('hole',(.0,.0,.0),.05,coat=1); [o.data.materials.clear() or o.data.materials.append(e) for o in h.obs if o.name.startswith('high-poly')]; h.grip={'L':.55,'R':.55}
-    if smile: h.face(mouth_corner_puller=1.7,mouth_retraction=.8,mouth_parling=1.3,mouth_open=.18,eyebrows_LR_down=.8)
+def saaya(pose=None,smile=True,horror=True,**kw):   # eight feet, arms down to the ground, wearing his smile
+    h,H,C=base('saaya',brow=None,lash=None,gender=1,age=.72,muscle=.10,weight=.02,height=1.0,race=(.7,.1,.2),tint=(.004,.004,.005),skin='skin_old_caucasian_male.jpg',extra={'mouth/mouth-scale-horiz-incr':1.0,'head/head-oval':1,'cheek/*-cheek-inner-decr':1,'cheek/*-cheek-bones-incr':.8,'chin/chin-height-incr':.8,'nose/nose-volume-decr':1,'neck/neck-scale-vert-incr':1,'ears/*-ear-scale-decr':1.0,'head/head-scale-vert-incr':.45,'head/head-scale-horiz-decr':.45,'nose/nose-scale-depth-decr':1.0,'nose/nose-scale-horiz-decr':1.0,'torso/torso-scale-horiz-decr':.6,'stomach/stomach-tone-incr':1 if 'stomach/stomach-tone-incr' in T else 0},**kw); m=charred(); h.body.data.materials[0]=m; e=mat('hole',(.0,.0,.0),.05,coat=1); [o.data.materials.clear() or o.data.materials.append(e) for o in h.obs if o.name.startswith('high-poly')]; h.grip={'L':.55,'R':.55}
+    if horror: grin(h); redeyes(h); ribs(h)
+    if smile and not horror: h.face(mouth_corner_puller=1.7,mouth_retraction=.8,mouth_parling=1.3,mouth_open=.18,eyebrows_LR_down=.8)
     h.done(); bend(h,pose or {'upperarm01.L':(10,40,0),'upperarm01.R':(10,-40,0),'lowerarm01.L':(-10,6,0),'lowerarm01.R':(-10,-6,0),'spine03':(14,0,0),'spine02':(12,0,0),'spine01':(10,0,0),'neck01':(-8,0,0),'head':(-22,9,0)})
     for sd in 'LR':
         for b in('upperarm01','upperarm02','lowerarm01','lowerarm02'): h.B[f'{b}.{sd}'].scale=(1,1.38,1)
         for f in range(1,6):
             for j in(1,2,3): b=h.B.get(f'finger{f}-{j}.{sd}'); b and setattr(b,'scale',(.95,1.5,.95))
-    h.B['head'].scale=(1.0,1.16,1.0); h.root.scale=(1.22,)*3; bpy.context.view_layer.update(); return h
+    h.B['head'].scale=(1.0,1.04,1.0); h.root.scale=(1.22,)*3; bpy.context.view_layer.update(); return h
+
+def grin(h,w=78,hh=.034,rise=.060,n=17,open_=1.0,seed=2,drop=.072,white=1.15):   # ear-to-ear mouth cut across the face, full of needle teeth
+    H=h.H; P=H.P[:13380]; e=H.eye[2]; zm=e-drop; r=np.random.default_rng(seed); cy=H.c[1]-.012
+    def on(th,z,off): d=V((math.sin(th),-math.cos(th),0)); l,nn,_,_=H.bvh.ray_cast(V((0,cy,z))+d*.4,-d,.5); return (l if l else V((0,cy,z))+d*.07)+d*off
+    W=math.radians(w); mid=lambda u: zm+rise*abs(u)**2.2; op=lambda u: hh*open_*max(0,1-abs(u)**2.6)**.55+.0012; up=lambda u: mid(u)+op(u)*.55; lo=lambda u: mid(u)-op(u)*1.0
+    dk,N,L,p=newmat('maw'); p.inputs['Base Color'].default_value=(.006,.0,.0,1); p.inputs['Roughness'].default_value=.35; p.inputs['Emission Color'].default_value=(1,.03,.005,1); p.inputs['Emission Strength'].default_value=.10
+    k=61; m=7; V_=[on(W*(2*i/(k-1)-1),lo(2*i/(k-1)-1)+(up(2*i/(k-1)-1)-lo(2*i/(k-1)-1))*j/(m-1),.0022) for j in range(m) for i in range(k)]; bone(h,meshob('maw',V_,[(j*k+i,j*k+i+1,j*k+k+i+1,j*k+k+i) for j in range(m-1) for i in range(k-1)],dk),'head')
+    lipm=charred(.0); lipm.name='xlip'
+    for f,s_ in((up,1),(lo,-1)): bone(h,tube([on(W*u,f(u)+s_*.0030,.0050) for u in np.linspace(-1,1,31)],.0052,lipm,rad=[.5]+[1+.25*math.sin(i*2.1) for i in range(29)]+[.5],res=3,ru=4),'head')
+    tm,N,L,p=newmat('fang'); p.inputs['Base Color'].default_value=(.92,.90,.84,1); p.inputs['Roughness'].default_value=.18; p.inputs['Coat Weight'].default_value=1; p.inputs['Emission Color'].default_value=(1,.96,.88,1); p.inputs['Emission Strength'].default_value=white
+    vs=[];fs=[]
+    for row,f,s_,cnt in(('u',up,-1,n),('l',lo,1,n-1)):
+        for i in range(cnt):
+            u=(2*(i+.5)/cnt-1)*.93+r.uniform(-.008,.008); H_=(up(u)-lo(u))*r.uniform(.50,.74)*(1.28 if i%3==1 else 1); wd=.93/cnt*r.uniform(.86,1.0); z0=f(u)-s_*.001; b=len(vs); ln=r.uniform(-.10,.10)/cnt; R=5
+            for j in range(R): q=j/(R-1); c=wd*(1-q)**.95; z=z0+s_*H_*q; vs+=[on(W*(u-c+ln*q),z,.0030),on(W*(u+ln*q),z,.0030+.0052*(1-q)**.5+.0014),on(W*(u+c+ln*q),z,.0030)]
+            for j in range(R-1): a=b+3*j; fs+=[(a,a+1,a+4,a+3),(a+1,a+2,a+5,a+4)]
+    o=meshob('fangs',vs,fs,tm); bone(h,o,'head'); return o
+def redeyes(h,size=1.15,e=2.0,slant=30):   # burning red, slanted, sunk in black sockets
+    H=h.H; J=lambda k:H.P[BM['joints'][k]].mean(0); mk=mat('eyr',(1,.002,.001),.2,emit=e); co=mat('eyc',(.0,.0,.0),.2); bs=mat('sock',(.0,.0,.0),.9)
+    for sx,b_ in((1,'eye.L____head'),(-1,'eye.R____head')):
+        c=V(J(b_)); y=c.y-.0175; R=(0,math.radians(sx*slant),math.radians(sx*14))
+        def ball(n_,m,s_,dy): o=lathe([(-math.cos(a),math.sin(a)) for a in np.linspace(0,math.pi,17)],m,None,n=28); o.scale=[q*size for q in s_]; o.rotation_euler=R; o.location=(c.x*1.04,y+dy,c.z); bpy.context.view_layer.update(); return bone(h,o,'head')
+        ball('s',bs,(.0225,.0050,.0175),-.0005); ball('e',mk,(.0170,.0060,.0074),-.0035); ball('c',co,(.0022,.0060,.0062),-.0042); m_=charred(.4); m_.name='brow_'; bone(h,tube([(c.x*1.04+sx*x_,y+dy_,c.z+z_) for x_,dy_,z_ in((-.022,-.006,-.001),(-.008,-.0125,.0055),(.010,-.0115,.0135),(.026,-.001,.0215))],.0060,m_,rad=[.7,1.2,1.1,.4],res=4),'head')
+def ribs(h,n=6):   # bones pushing through burnt skin
+    H=h.H; T_=H.top; m=charred(.5); m.name='rib'; 
+    for i in range(n):
+        z0=T_*(.735-.024*i)
+        for sx in(-1,1):
+            pts=[]
+            for q in np.linspace(0,1,12): th=math.radians(8+92*q)*sx; z=z0-.045*q**.8*(1-.55*q)*T_/1.75-.012*i*q; d=V((math.sin(th),-math.cos(th),0)); l,nn,_,_=H.bvh.ray_cast(V((0,.0,z))+d*.25,-d,.3); pts.append((l if l and abs(l.x)<.17 else V((0,0,z))+d*.10)+d*.001)
+            bone(h,tube(pts,.0062,m,rad=[.35,.8]+[1]*8+[.8,.4],res=3,ru=4),'spine02')
