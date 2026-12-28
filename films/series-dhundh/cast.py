@@ -161,3 +161,64 @@ def ribs(h,n=6):   # bones pushing through burnt skin
             pts=[]
             for q in np.linspace(0,1,12): th=math.radians(8+92*q)*sx; z=z0-.045*q**.8*(1-.55*q)*T_/1.75-.012*i*q; d=V((math.sin(th),-math.cos(th),0)); l,nn,_,_=H.bvh.ray_cast(V((0,.0,z))+d*.25,-d,.3); pts.append((l if l and abs(l.x)<.17 else V((0,0,z))+d*.10)+d*.001)
             bone(h,tube(pts,.0062,m,rad=[.35,.8]+[1]*8+[.8,.4],res=3,ru=4),'spine02')
+
+def deadface(h,seed=3,pale=(.34,.33,.27)):   # it wears a dead man's face: pale skin stretched over the burnt head, ragged at the edge
+    H=h.H; n=len(h.body.data.vertices); P=H.P[:n]; e=H.eye[2]; r=np.random.default_rng(seed); x=P[:,0]; z=P[:,2]-e; th=np.degrees(np.arctan2(np.abs(x),-(P[:,1]-H.c[1]+.012)))
+    rg=noise3(P,75,seed)[:,0]*.5+noise3(P,190,seed+1)[:,0]*.35+noise3(P,420,seed+2)[:,0]*.2; d=np.minimum(np.minimum((82-th)/82*.11,(.098-z)*.9),(z+.118)*.9)+rg*.012; wj=np.array(h.B['wrist.L'].bone.head_local); wd=np.array(h.B['finger3-1.L'].bone.head_local)-wj; wd/=np.linalg.norm(wd); q_=P.copy(); q_[:,0]=np.abs(x); al=(q_-wj)@wd; d=np.where(np.linalg.norm(q_-wj,axis=1)<.30,np.maximum(d,(al+.012)*.8+rg*.012),d); at=h.body.data.attributes.new('mask','FLOAT','POINT'); at.data.foreach_set('value',d.astype(np.float32))
+    m=charred(.55); m.name='deadface'; N,L=m.node_tree.nodes,m.node_tree.links; p=[q for q in N if q.type=='BSDF_PRINCIPLED'][0]; o=[q for q in N if q.type=='OUTPUT_MATERIAL'][0]; s=skinmat('skin_old_caucasian_male.jpg',(.62,.56,.50),rough=.5,sss=.08,pale=(*pale,.30),wet=.12); SN=s.node_tree.nodes; mp={}
+    for q in SN:
+        if q.type=='OUTPUT_MATERIAL': continue
+        w=N.new(q.bl_idname); mp[q.name]=w
+        for a in('image','blend_type','data_type','operation'):
+            if hasattr(q,a):
+                try: setattr(w,a,getattr(q,a))
+                except Exception: pass
+        for i_,s_ in enumerate(q.inputs):
+            if hasattr(s_,'default_value'):
+                try: w.inputs[i_].default_value=s_.default_value
+                except Exception: pass
+    for l in s.node_tree.links:
+        if l.to_node.name in mp: L.new(mp[l.from_node.name].outputs[list(l.from_node.outputs).index(l.from_socket)],mp[l.to_node.name].inputs[list(l.to_node.inputs).index(l.to_socket)])
+    sp=[w for k,w in mp.items() if w.type=='BSDF_PRINCIPLED'][0]; A_=N.new('ShaderNodeAttribute'); A_.attribute_name='mask'; r1=N.new('ShaderNodeMapRange'); r1.inputs[1].default_value=-.0008; r1.inputs[2].default_value=.0012; L.new(A_.outputs['Fac'],r1.inputs[0]); r2=N.new('ShaderNodeMapRange'); r2.inputs[1].default_value=.0; r2.inputs[2].default_value=.016; r2.inputs[3].default_value=1; r2.inputs[4].default_value=0; L.new(A_.outputs['Fac'],r2.inputs[0])
+    src=sp.inputs['Base Color'].links[0].from_socket; mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; L.new(r2.outputs[0],mx.inputs[0]); L.new(src,mx.inputs[6]); mx.inputs[7].default_value=(.045,.006,.004,1); vo=N.new('ShaderNodeTexNoise'); vo.inputs['Scale'].default_value=16; vo.inputs['Detail'].default_value=7; tc=N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'],vo.inputs[0]); r3=N.new('ShaderNodeMapRange'); r3.inputs[1].default_value=.52; r3.inputs[2].default_value=.72; r3.inputs[4].default_value=.80; L.new(vo.outputs[0],r3.inputs[0]); m2=N.new('ShaderNodeMix'); m2.data_type='RGBA'; L.new(r3.outputs[0],m2.inputs[0]); L.new(mx.outputs[2],m2.inputs[6]); m2.inputs[7].default_value=(.10,.085,.07,1); P_=H.P[:n]; Nn=np.zeros_like(P_); np.add.at(Nn,H.F.ravel(),np.repeat(H.N,4,0)); dv=np.clip(np.maximum(eyering(H,1.75)(P_,Nn)*.96,hollow(H)(P_,Nn)*.75),0,1); a2=h.body.data.attributes.new('dkk','FLOAT','POINT'); a2.data.foreach_set('value',dv.astype(np.float32)); A2=N.new('ShaderNodeAttribute'); A2.attribute_name='dkk'; m3=N.new('ShaderNodeMix'); m3.data_type='RGBA'; L.new(A2.outputs['Fac'],m3.inputs[0]); hs=N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.38; hs.inputs['Value'].default_value=.80; L.new(m2.outputs[2],hs.inputs['Color']); L.new(hs.outputs[0],m3.inputs[6]); m3.inputs[7].default_value=(.018,.007,.006,1); L.new(m3.outputs[2],sp.inputs['Base Color'])
+    ms=N.new('ShaderNodeMixShader'); L.new(r1.outputs[0],ms.inputs[0]); L.new(p.outputs[0],ms.inputs[1]); L.new(sp.outputs[0],ms.inputs[2]); L.new(ms.outputs[0],o.inputs[0]); h.body.data.materials[0]=m; bpy.data.materials.remove(s); return m
+def humangrin(h,w=70,hh=.0215,rise=.066,n=20,drop=.0945,seed=6,white=.10):   # far too wide, and the teeth are a man's teeth: that is what is wrong with it
+    H=h.H; e=H.eye[2]; zm=e-drop; r=np.random.default_rng(seed); cy=H.c[1]-.012; W=math.radians(w)
+    def on(th,z,off): d=V((math.sin(th),-math.cos(th),0)); l,nn,_,_=H.bvh.ray_cast(V((0,cy,z))+d*.4,-d,.5); return (l if l else V((0,cy,z))+d*.07)+d*off
+    mid=lambda u: zm+rise*abs(u)**2.0; op=lambda u: hh*max(0,1-abs(u)**3)**.6+.0008; up=lambda u: mid(u)+op(u)*.62; lo=lambda u: mid(u)-op(u)*.90
+    dk,N,L,p=newmat('maw'); p.inputs['Base Color'].default_value=(.012,.0015,.001,1); p.inputs['Roughness'].default_value=.25; k=61; m=7; V_=[on(W*(2*i/(k-1)-1),lo(2*i/(k-1)-1)+(up(2*i/(k-1)-1)-lo(2*i/(k-1)-1))*j/(m-1),.0012) for j in range(m) for i in range(k)]; bone(h,meshob('maw',V_,[(j*k+i,j*k+i+1,j*k+k+i+1,j*k+k+i) for j in range(m-1) for i in range(k-1)],dk),'head')
+    gm=mat('gum',(.115,.012,.012),.22,coat=.8,bump=(120,.4,.0008)); lp_=mat('lipd',(.10,.030,.026),.38,coat=.4,bump=(260,.8,.0012))
+    for f,s_ in((up,1),(lo,-1)):
+        bone(h,tube([on(W*u*.97,f(u*.97)-s_*.0016,.0012) for u in np.linspace(-1,1,31)],.0026,gm,rad=[.3]+[1]*29+[.3],res=3,ru=4),'head'); bone(h,tube([on(W*u,f(u)+s_*.0022,.0016) for u in np.linspace(-1,1,41)],.0030,lp_,rad=[.25]+[.8+.35*r.random() for _ in range(39)]+[.25],res=3,ru=4),'head')
+    tm,N,L,p=newmat('tooth'); p.inputs['Base Color'].default_value=(.90,.875,.80,1); p.inputs['Roughness'].default_value=.16; p.inputs['Coat Weight'].default_value=1; p.inputs['Subsurface Weight'].default_value=.15; p.inputs['Subsurface Scale'].default_value=.003; p.inputs['Emission Color'].default_value=(1,.95,.86,1); p.inputs['Emission Strength'].default_value=white
+    vs=[];fs=[]; pr=((0,.74),(.12,.92),(.35,1.0),(.62,1.0),(.84,.96),(.95,.84),(1.0,.62))
+    for f,s_,cnt,Lk in((up,-1,n,.60),(lo,1,n+2,.52)):
+        for i in range(cnt):
+            u=(2*(i+.5)/cnt-1)*.955; H_=(up(u)-lo(u))*Lk*r.uniform(.90,1.08); wd=.955/cnt*r.uniform(.93,1.0); ln=r.uniform(-.05,.05)/cnt; b=len(vs); X=7; of=r.uniform(-.0006,.0006)
+            for q,c in pr:
+                for a in range(X): v=2*a/(X-1)-1; vs.append(on(W*(u+wd*c*v+ln*q),f(u+wd*c*v*.9)-s_*(-.0)+s_*(H_*q-.0004),.0016+of+.0026*(1-abs(v)**2.6)**.5*(1-.35*q**4)))
+            for j in range(len(pr)-1):
+                for a in range(X-1): c_=b+j*X+a; fs.append((c_,c_+1,c_+X+1,c_+X))
+    o=meshob('teethx',vs,fs,tm,sub=1); return bone(h,o,'head')
+def bloodeyes(h,glow=.16):   # wide open, wet, blood red; a pin of light where the pupil should be
+    m,N,L,p=newmat('beye'); at=N.new('ShaderNodeAttribute'); at.attribute_name='pr'; r=N.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=0; e[0].color=(1,.16,.06,1); e[1].position=1; e[1].color=(.16,.004,.003,1)
+    for q,c in((.07,(1,.10,.03,1)),(.095,(.0,.0,.0,1)),(.20,(.0,.0,.0,1)),(.25,(.42,.003,.0015,1)),(.42,(.24,.003,.002,1)),(.47,(.05,.001,.001,1)),(.54,(.30,.010,.007,1))): x=e.new(q); x.color=c
+    L.new(at.outputs['Fac'],r.inputs[0]); L.new(r.outputs[0],p.inputs['Base Color']); p.inputs['Roughness'].default_value=.1; p.inputs['Coat Weight'].default_value=1; p.inputs['Coat Roughness'].default_value=.02; L.new(r.outputs[0],p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=glow
+    for o in h.obs:
+        if not o.name.startswith('high-poly'): continue
+        v=np.array([q.co for q in o.data.vertices]); d=np.zeros(len(v))
+        for sx in(-1,1): k=v[:,0]*sx>0; c=(v[k].max(0)+v[k].min(0))/2; f=v[k][:,1].min(); R=(v[k][:,0].max()-v[k][:,0].min())/2; d[k]=np.where(v[k][:,1]<c[1],np.hypot(v[k][:,0]-c[0],v[k][:,2]-c[2])/R,1)
+        a=o.data.attributes.new('pr','FLOAT','POINT'); a.data.foreach_set('value',d.astype(np.float32)); o.data.materials.clear(); o.data.materials.append(m)
+def wisps(H,n=70,m=3,L=.44,seed=5):   # a few wet strands left on the skull
+    p,nn,_=H.sample(scalp(H,line=.80,burn=.2,nape=-.5),n,seed); r=np.random.default_rng(seed); sd=np.sign(p[:,0]+1e-6)
+    def f(q,N,t): k=np.clip((H.eye[2]+.06-q[:,2])/.06,0,1)[:,None]; a=np.stack([sd*.9,-.25+.0*sd,-.35-t*1.0+0*sd],1); return nrm(a*(1-k)+np.array([0,0,-1.])*k+noise3(q,18,seed)*.12)
+    G=grow(H,p,nn,f,L*r.uniform(.4,1.1,n),k=16,stiff=.4,lift=.1,grav=.08,off=.004); S=children(G,m,.0012,.8,seed,.0004); return strands(H.h,'hair',S,.00016,hairmat((.012,.010,.009),.2,.8,.2),'head')
+def saaya2(pose=None,arms=True,**kw):
+    h,H,C=base('saaya',brow=None,lash=None,gender=1,age=.92,muscle=.10,weight=.03,height=1.0,race=(.8,.05,.15),tint=(.5,.5,.5),skin='skin_old_caucasian_male.jpg',extra={'head/head-scale-vert-incr':.55,'head/head-scale-horiz-decr':.5,'head/head-age-incr':1.0,'cheek/*-cheek-inner-decr':1.0,'cheek/*-cheek-volume-decr':1.0,'cheek/*-cheek-bones-incr':1.0,'chin/chin-height-incr':.7,'nose/nose-hump-incr':.7,'nose/nose-scale-vert-incr':.5,'nose/nose-volume-decr':.6,'ears/*-ear-scale-decr':.8,'eyes/*-eye-scale-incr':.9,'eyes/*-eye-push1-in':.9,'eyes/*-eye-push2-in':.9,'eyes/*-eye-bag-incr':1.0,'eyebrows/eyebrows-trans-forward':.8,'forehead/forehead-temple-decr':1.0,'neck/neck-scale-vert-incr':1,'neck/neck-scale-horiz-decr':.8,'torso/torso-scale-horiz-decr':.6},**kw); h.under=(.006,.003,.003); h.face(eye_left_opened_up=1.6,eye_right_opened_up=1.6,eyebrows_LR_up=.9,eyebrows_LR_inner_up=.5); deadface(h); humangrin(h); bloodeyes(h); longhair(H,n=85,m=3,L=.50,wet=1,over=.42,seed=21,rad=.00016,spread=.0014); h.grip={'L':.5,'R':.5}; h.done(); bend(h,pose or {})
+    if arms:
+        for sd in 'LR':
+            for b in('upperarm01','upperarm02','lowerarm01','lowerarm02'): h.B[f'{b}.{sd}'].scale=(1,1.38,1)
+    for sd in 'LR':
+        for f in range(1,6):
+            for j in(1,2,3): b=h.B.get(f'finger{f}-{j}.{sd}'); b and setattr(b,'scale',(.88,1.55 if j<3 else 1.3,.88))
+    h.root.scale=(1.22,)*3; bpy.context.view_layer.update(); return h
