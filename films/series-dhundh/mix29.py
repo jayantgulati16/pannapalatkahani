@@ -98,6 +98,13 @@ lay(53.0,A['05']+1.40,A['04']+3.2,A['06a']+1.0,.55,.8,1.2)    # torch at the win
 lay(90.0,A['10']+3.60,A['10']+.1,A['10']+7.4,.62,.8,2.6)      # she stands before the car
 lay(83.0,A['12b']+4.45,A['12a']+.2,A['12b']+6.3,.42,1.5,1.6)  # the mirror turns
 lay(53.0,A['13']+12.82,A['13']+12.80,END-.05,.80,.005,1.6)    # after the voice at his ear
+# his second track (tribal, whispery): under the guard and under the forest, quiet, the score steps half aside
+def lay2(a,t0,t1,v,fi=.8,fo=1.0):
+    global mus
+    d=t1-t0; x=trk.piece(a,d,SR,trk.P2); x=np.tanh(x/(rms(x)+1e-9)*v/.35)*.35; n=len(x); g=np.ones(n); q=int(fi*SR); g[:q]=np.linspace(0,1,q); q=int(fo*SR); g[-q:]=np.linspace(1,0,q); i0=int(t0*SR); f=int(.4*SR); e=np.ones(N,np.float32); e[i0:i0+n]=.45; e=np.convolve(e,np.ones(f)/f,'same'); mus=mus*e[:,None]; m=min(n,N-i0); mus[i0:i0+m]+=(x*g[:,None])[:m].astype(np.float32)
+lay2(18.0,A['06b'],A['06e']+.6,.045)          # guard: the warning
+lay2(150.5,A['08'],A['09a']+.2,.050)          # the car on the forest road, fog closing
+lay2(44.0,A['11a']+.3,A['11c']+.7,.040)       # the hand print, up to the sting
 # voices
 mask=np.zeros(N,np.float32); WET={'n1':.05,'g1':.10,'g2':.10,'g3':.10,'m11':.32,'s14':.02,'cta':.10}
 for l in LN:
