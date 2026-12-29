@@ -411,3 +411,4 @@
 - 2026-12-29 13:34 IST: Jayant sent 5 real sounds for धुंध का घर (rain inside a car, wipers, knock on glass, engine from inside, tyre screech) → films/sounds + SOUNDS.md; thunder and heartbeat were already there. Still synthesised unless he sends them: radio static, boom, fog plate. Ep 29 comic approval still open (asked 4x, he answered with the sounds).
 - 2026-12-29 13:40 IST: Ep 27 = ज़मीन मत छूना भाग 4/5 POSTED: Instagram media 18256976788310600 · Facebook https://www.facebook.com/2422187185248983 · YouTube Short https://youtube.com/shorts/ELJhdr4pe94 (use this link in the भाग 5 description). Dashboard updated.
 - 2026-12-29 14:41 IST (Jayant: 'Approved'): Ep 29 = धुंध का घर भाग 1 comic APPROVED, video build started. New rule from him: nobody may learn how many parts there are; only 'भाग 1' anywhere public.
+- 2026-12-29 IST (Jayant): the label is 'Part 1' in English letters, not 'भाग 1' (from धुंध का घर on). Voice stays Hindi.
