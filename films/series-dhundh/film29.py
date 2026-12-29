@@ -1,9 +1,9 @@
 """धुंध का घर, Part 1. film29.py <shots> <W> <spp> [secs|all] [outdir] -> f1/<shot>/%04d.png (cartoon look, 12 fps). Only 'Part 1' may ever be shown."""
-from onepass import *; import time,wave,json
+from hq import *; import wave,json
 from mathutils import noise as mnoise
 from bpy_extras.object_utils import world_to_camera_view as wc
 from edit1 import E as ED,FPS,V as VL
-R=math.radians; DUR=dict(ED); s=None; CAMO=None
+FST=[None]; R=math.radians; DUR=dict(ED); s=None; CAMO=None
 src=open('/home/claude/h3d/dcomic.py').read(); i_=src.index('AF=dict('); j_=src.index("if w=='01'"); q=1.; spp=8; exec(src[i_:j_])
 gi=src.index('def guardwin('); exec(src[gi:src.index("if w in('05','06','07')")])
 def ss(a,b,x): x=min(1,max(0,(x-a)/(b-a))); return x*x*(3-2*x)
@@ -17,7 +17,7 @@ def talk(i,u):   # loudness of a voice at shot time u, 0..1
         w_=wave.open(f'/home/claude/h3d/vo/{i}.wav'); a=np.frombuffer(w_.readframes(w_.getnframes()),'<i2').astype(float)/32768; k=w_.getframerate()//100; r=np.array([np.sqrt((a[x*k:x*k+k]**2).mean()) for x in range(len(a)//k)]); ENV_[i]=np.convolve(np.minimum(1,r/(np.percentile(r,92)+1e-6)),np.ones(7)/7,'same')
     t0=[t for n,_,t in VL if n==i][0]; x=int((u-t0)*100)+3; e=ENV_[i]; return float(e[x]) if 0<=x<len(e) else 0
 def cam(lens,f=None):
-    global CAMO; CAMO=camera((0,0,0),(0,1,0),lens,f,(0,1,0) if f else None); return CAMO
+    global CAMO; FST[0]=f; CAMO=camera((0,0,0),(0,1,0),lens,f,(0,1,0) if f else None); return CAMO
 def aim(p,t,roll=0,focus=None,lens=None):
     p,t=V(p),V(t); z=(p-t).to_track_quat('Z','Y'); CAMO.location=p; CAMO.rotation_euler=(z@Quaternion((0,0,1),roll)).to_euler()
     if focus is not None: CAMO.data.dof.focus_distance=(V(focus)-p).length
@@ -151,7 +151,7 @@ def build(n):
         s=V9_(); e,wet=cabin(); dark(e); H=Rohan(e); spill(e,1.8); area((-.90,-.5,1.45),(-.36,.0,1.46),(.60,.86,1),12,.18); area((.1,-.55,1.62),(-.34,0,1.5),(1,.76,.48),3.2,.10); area((.5,.9,1.6),(-.3,.1,1.5),(.40,.68,1),16,.3); lights0(); cam(50,4)
         def f(u):
             k=u/DUR[n]
-            if n=='11b': tk=talk('r11',u); H.set(u,breath=2.5,head=(-5+1.2*jit(u,7,9),0,-42),neck=(-3,0,-14),face=dict(eyebrows_LR_up=.9,eye_left_opened_up=1.8,eye_right_opened_up=1.8),mouth=.12+.6*tk,blink=blk(u,1.5)); aim(lv((-.93,-.66,1.45),(-.90,-.60,1.46),k),(-.36,.0,1.435),.03,focus=(-.36,-.08,1.45))
+            if n=='11b': tk=talk('r11',u); H.set(u,breath=2.5,head=(-5+1.2*jit(u,7,9),0,-42),neck=(-3,0,-14),face=dict(eyebrows_LR_up=.9,eye_left_opened_up=1.8,eye_right_opened_up=1.8),mouth=.12+.42*tk,blink=blk(u,1.5)); aim(lv((-.93,-.66,1.45),(-.90,-.60,1.46),k),(-.36,.0,1.435),.03,focus=(-.36,-.08,1.45))
             else: t=ss(.9,1.9,u); H.set(u,breath=1.6,head=(-2,0,lp(-30,4,t)),neck=(0,0,lp(-10,2,t)),face=dict(eyebrows_LR_inner_up=1.4,mouth_open=.14),mouth=.14,blink=blk(u,.7,2.2),gaze=(10*ss(1.7,2.3,u),-9*ss(1.7,2.3,u))); aim(lv((-.27,-.92,1.44),(-.31,-.76,1.46),k),(-.36,.0,1.45),-.02,focus=(-.36,-.08,1.45))
             return dict(fog=(.03,.055,.10),dens=.03,start=3,rain=.35,far=1.0,vig=.7)
     if n=='12b':   # only in the mirror
@@ -167,31 +167,30 @@ def build(n):
         s=V9_(amb_e=.85); e,wet=cabin(); drops(wet,e,1300,lambda u,v:WIPE(u,v) or (.38<u<.72 and v<.95)); H=Rohan(e); a0=set(bpy.data.objects); k=saaya2({},arms=False); k.root.scale=(.95,)*3; KO=[o for o in set(bpy.data.objects)-a0]; KP={'spine03':(10,0,0),'spine02':(10,0,0),'spine01':(8,0,0),'upperleg01.L':(-82,0,0),'upperleg01.R':(-82,0,0)}
         bend(k,{**KP,'neck01':(6,-16,0),'head':(-22,-20,10)}); seat(k,e,(.065,.42,1.44)); L0=k.root.location.copy(); spill(e,3.0); area((-1.7,-.6,1.6),(-.36,.1,1.4),(.38,.62,1),34,.4); area((.9,-2.4,1.5),(-.3,.1,1.40),(1,.74,.46),24,.4); KL=[area((.60,1.10,1.62),(-.1,.4,1.5),(.40,.62,1),8,.12),area((.10,.02,1.15),(.06,.40,1.50),(1,.74,.55),6.0,.08)]; tu=[]
         nr=V((0,-.555,-.48)).normalized(); fq=lambda u,v:V((-.70+1.40*u,-1.035+.48*v,1.10+.555*v))+V((0,.555,-.48)).normalized()*-.012; c=(.575,.40); HP=[]
-        def bl_(cu,cv,a,b,rot=0,m_=26): return [(cu+a*math.cos(t)*math.cos(rot)-b*math.sin(t)*math.sin(rot),cv+(a*math.cos(t)*math.sin(rot)+b*math.sin(t)*math.cos(rot))*1.9) for t in [2*math.pi*i/m_ for i in range(m_)]]
-        for i,(cu,cv,a,b,ro) in enumerate(((c[0],c[1],.030,.027,0),(c[0]-.047,c[1]+.02,.008,.024,.95),(c[0]-.032,c[1]+.098,.0072,.029,.28),(c[0]-.011,c[1]+.128,.0076,.034,.08),(c[0]+.012,c[1]+.126,.0076,.033,-.08),(c[0]+.034,c[1]+.098,.0068,.026,-.28))):
+        def bl_(cu,cv,a,b,rot=0,m_=64):
+            g_=lambda t:(1+.10*mnoise.noise(V((math.cos(t)*1.7+cu*31,math.sin(t)*1.7,cv*17)))+.05*mnoise.noise(V((math.cos(t)*5,math.sin(t)*5+cu*50,2)))); w_=lambda t:(1+.16*math.sin(t)) if a>.02 else 1   # palms are wider under the fingers, edges are never clean
+            return [(cu+a*g_(t)*w_(t)*math.cos(t)*math.cos(rot)-b*g_(t)*math.sin(t)*math.sin(rot),cv+(a*g_(t)*math.cos(t)*math.sin(rot)+b*g_(t)*math.sin(t)*math.cos(rot))*1.9) for t in [2*math.pi*i/m_ for i in range(m_)]]
+        for i,(cu,cv,a,b,ro) in enumerate(((c[0],c[1],.027,.021,0),(c[0]-.040,c[1]+.012,.0068,.020,.95),(c[0]-.027,c[1]+.080,.0062,.025,.22),(c[0]-.009,c[1]+.103,.0066,.030,.06),(c[0]+.010,c[1]+.101,.0066,.029,-.08),(c[0]+.028,c[1]+.078,.0058,.022,-.26))):
             mm=bpy.data.materials.new(f'beam_hp{i}'); mm.use_nodes=True; N_=mm.node_tree.nodes; N_.clear(); L_=mm.node_tree.links; ou=N_.new('ShaderNodeOutputMaterial'); em=N_.new('ShaderNodeEmission'); em.inputs[0].default_value=(.55,.72,.85,1); tr=N_.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.8,.8,.8,1); ad=N_.new('ShaderNodeAddShader'); L_.new(em.outputs[0],ad.inputs[0]); L_.new(tr.outputs[0],ad.inputs[1]); L_.new(ad.outputs[0],ou.inputs[0]); al=em.inputs[1]; al.default_value=0; P=[fq(*x) for x in bl_(cu,cv,a,b,ro)]; o=meshob('hp',P,[tuple(range(len(P)))],mm,e,smooth=False); o.visible_shadow=False; HP.append((o,al))
         lights0(); cam(39,5.6)
         def f(u):
             tk=talk('r13',u); la=ss(1.3,2.0,u)*(1-ss(6.4,7.4,u)); fz=ss(7.9,8.5,u); ex=ss(.2,1.3,u)*(1-ss(1.3,1.8,u)); H.set(u,breath=lp(2.2,.2,fz),head=(lp(-6,-2,fz)+5*ex+4*la*math.sin(u*6)*.3,0,lp(4,2,fz)),neck=(-2+3*ex,0,1),face=dict(mouth_corner_puller=.9*la,eyebrows_LR_inner_up=lp(1.0,1.5,fz),eyebrows_LR_up=.9*fz,eye_left_opened_up=lp(.2,1.9,fz),eye_right_opened_up=lp(.2,1.9,fz),mouth_retraction=.3,mouth_depression=.5*fz,mouth_open=.1),mouth=.06+.10*ex+.55*tk+.20*la*(u<6)+.14*fz,blink=max(blk(u,.5,3.0,5.9,7.2),.35*la),gaze=(16*ss(9.2,9.5,u)*(1-0),0))
-            for i,(o,al) in enumerate(HP): t0=5.2+.26*i if i else 6.9; al.default_value=.16*ss(t0,t0+.18,u)*(1-ss(8.4,9.0,u)); o.hide_render=u<t0 or u>9.0
+            for i,(o,al) in enumerate(HP): t0=5.2+.26*i if i else 6.9; al.default_value=.105*ss(t0,t0+.18,u)*(1-ss(8.4,9.0,u)); o.hide_render=u<t0 or u>9.0
             ey=ss(8.7,9.1,u); fc=ss(9.3,10.4,u); on=u>8.9; [setattr(o,'hide_render',not on) for o in KO]; dim(1,KL); dim(.10*ey+.0,[KL[0]]) if False else None; ou=ss(8.40,8.52,u)*(1-ss(9.55,10.3,u)); ou=ou*(1 if u>8.95 or int(u*12)%2 else .55); dim(1-.86*ou); KL[0].data.energy=8*fc; KL[1].data.energy=6.0*fc; rs=ss(8.6,10.2,u); tl_=ss(9.8,11.2,u); lean_=ss(11.0,12.6,u)
             if on: bend(k,{**KP,'neck01':(6,-16*tl_,0),'head':(-22+3*jit(u,4),-20*tl_-4*lean_,10-4*lean_)}); k.root.location=L0+V((.085*lean_,-.12*lean_,-.05*(1-rs)))
             z_=ss(8.0,12.9,u); aim(lv((.13,-1.34,1.44),(.165,-1.24,1.445),z_),(-.125+.012*z_,.0,1.375+.02*z_),-.05,focus=lv((-.36,0,1.45),(.03,.33,1.47),.8*ss(9.6,10.8,u))); bpy.context.view_layer.update(); bk=1-ss(12.85,12.95,u); return dict(fog=(.030,.055,.10),dens=.03,start=3,rain=.55,seed=8,vig=.65,grade=(bk,)*3,glows=[(*P_(k.root.matrix_world@k.B['eye.'+sd].head),.012+.012*(1-fc),(1,.02,.01),2.4*ey*(1-.7*fc)) for sd in 'LR'] if on else [])
     return f
-def post(p,W2,k,i):   # upscale, then ink and paint at 720
-    I=cv2.imread(p+'.png'); H2=W2*16//9
-    if I.shape[1]!=W2:
-        cv2.imwrite(p+'.png',cv2.resize(I,(W2,H2),interpolation=cv2.INTER_CUBIC))
-        for x in('_d','_n'): a=np.load(p+x+'.npy'); nz_=cv2.resize(a,(W2,H2),interpolation=cv2.INTER_NEAREST); ln=cv2.resize(a,(W2,H2),interpolation=cv2.INTER_LINEAR) if x=='_n' else nz_; x=='_n' and ln.__setitem__(abs(nz_[...,2]-.06)<.004,(.5,.5,.06)); np.save(p+x+'.npy',ln)
-    g=k.pop('grade',(1,1,1)); sd=k.pop('seed',1); RS[0]=i; cartoon(p+'.png',p+'_t.png',seed=sd,grade=g,**k); [os.remove(p+x) for x in('.png','_d.npy','_n.npy')]
-RS=[0]; _rf=rainfall
-def _rain(L,amt,seed,k): return _rf(L,amt,1000+RS[0],k)
-import toon as _t; _t.rainfall=_rain
+def dofk():
+    if not FST[0]: return None
+    d=CAMO.data; F=d.dof.focus_distance; L=d.lens/1000; return (F,min(60,L*L/(FST[0]*max(.05,F-L))/.036*1920))
 if __name__=='__main__':
-    W=int(sys.argv[2]); spp_=int(sys.argv[3]); sel=sys.argv[4] if len(sys.argv)>4 else 'all'; out=sys.argv[5] if len(sys.argv)>5 else '/home/claude/h3d/f1'
+    CW=int(sys.argv[2]); spp_=int(sys.argv[3]); sel=sys.argv[4] if len(sys.argv)>4 else 'all'; out=sys.argv[5] if len(sys.argv)>5 else '/home/claude/h3d/f1'
     for n in sys.argv[1].split(','):
         N=round(DUR[n]*FPS)+1; os.makedirs(f'{out}/{n}',exist_ok=True); fr=range(N) if sel=='all' else [min(N-1,int(float(x)*FPS)) for x in sel.split(',')]; fr=[i for i in fr if sel!='all' or not os.path.exists(f'{out}/{n}/{i:04d}.png')]
         if not fr: continue
-        t=time.time(); f=build(n); f(0); prep_aov(); s.render.use_persistent_data=True; s.render.resolution_x=W; s.render.resolution_y=W*16//9; s.cycles.samples=spp_; s.cycles.seed=0; s.cycles.max_bounces=4; s.cycles.denoising_quality='BALANCED'; print('BUILT',n,round(time.time()-t),flush=True)
+        t=time.time(); f=build(n); f(0); prep(); s.render.use_persistent_data=True; s.cycles.seed=0; s.cycles.denoising_quality='BALANCED'
+        for o in bpy.data.objects:
+            if o.type=='MESH': o.shadow_terminator_geometry_offset=.15; o.shadow_terminator_shading_offset=.10
+        print('BUILT',n,round(time.time()-t),flush=True)
         for i in fr:
-            t=time.time(); k=f(i/FPS); bpy.context.view_layer.update(); p=f'{out}/{n}/_{i:04d}'; frame(p); post(p,720 if W>400 else W,k,i); os.replace(p+'_t.png',f'{out}/{n}/{i:04d}.png'); print('FR',n,i,round(time.time()-t,1),flush=True)
+            t=time.time(); k=f(i/FPS); bpy.context.view_layer.update(); p=f'{out}/{n}/_{i:04d}'; I,nn,D,Z,hm,T=shots(p,CW,spp_,1080,5); k['dof']=dofk(); ink(lift(I,nn,D),nn,D,Z,p+'_t.png',rseed=i,**k); os.replace(p+'_t.png',f'{out}/{n}/{i:04d}.png'); print('FR',n,i,round(time.time()-t,1),flush=True)
