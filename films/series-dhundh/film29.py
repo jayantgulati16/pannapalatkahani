@@ -175,11 +175,12 @@ def build(n):
         lights0(); cam(39,5.6)
         def f(u):
             tk=talk('r13',u); la=ss(1.3,2.0,u)*(1-ss(6.4,7.4,u)); fz=ss(7.9,8.5,u); ex=ss(.2,1.3,u)*(1-ss(1.3,1.8,u)); H.set(u,breath=lp(2.2,.2,fz),head=(lp(-6,-2,fz)+5*ex+4*la*math.sin(u*6)*.3,0,lp(4,2,fz)),neck=(-2+3*ex,0,1),face=dict(mouth_corner_puller=.9*la,eyebrows_LR_inner_up=lp(1.0,1.5,fz),eyebrows_LR_up=.9*fz,eye_left_opened_up=lp(.2,1.9,fz),eye_right_opened_up=lp(.2,1.9,fz),mouth_retraction=.3,mouth_depression=.5*fz,mouth_open=.1),mouth=.06+.10*ex+.55*tk+.20*la*(u<6)+.14*fz,blink=max(blk(u,.5,3.0,5.9,7.2),.35*la),gaze=(16*ss(9.2,9.5,u)*(1-0),0))
-            for i,(o,al) in enumerate(HP): t0=5.2+.26*i if i else 6.9; al.default_value=.105*ss(t0,t0+.18,u)*(1-ss(8.4,9.0,u)); o.hide_render=u<t0 or u>9.0
+            [setattr(o,'hide_render',True) for o,_ in HP]; fp=[ss(5.42+.26*a,5.56+.26*a,u) for a in range(5)]; pp_=ss(6.9,7.15,u); QU=lambda:[P_(e.matrix_world@fq(a,b)) for a,b in((.486,.600),(.614,.600),(.614,.262),(.486,.262))]
             ey=ss(8.7,9.1,u); fc=ss(9.3,10.4,u); on=u>8.9; [setattr(o,'hide_render',not on) for o in KO]; dim(1,KL); dim(.10*ey+.0,[KL[0]]) if False else None; ou=ss(8.40,8.52,u)*(1-ss(9.55,10.3,u)); ou=ou*(1 if u>8.95 or int(u*12)%2 else .55); dim(1-.86*ou); KL[0].data.energy=8*fc; KL[1].data.energy=6.0*fc; rs=ss(8.6,10.2,u); tl_=ss(9.8,11.2,u); lean_=ss(11.0,12.6,u)
             if on: bend(k,{**KP,'neck01':(6,-16*tl_,0),'head':(-22+3*jit(u,4),-20*tl_-4*lean_,10-4*lean_)}); k.root.location=L0+V((.085*lean_,-.12*lean_,-.05*(1-rs)))
-            z_=ss(8.0,12.9,u); aim(lv((.13,-1.34,1.44),(.165,-1.24,1.445),z_),(-.125+.012*z_,.0,1.375+.02*z_),-.05,focus=lv((-.36,0,1.45),(.03,.33,1.47),.8*ss(9.6,10.8,u))); bpy.context.view_layer.update(); bk=1-ss(12.85,12.95,u); return dict(fog=(.030,.055,.10),dens=.03,start=3,rain=.55,seed=8,vig=.65,grade=(bk,)*3,glows=[(*P_(k.root.matrix_world@k.B['eye.'+sd].head),.012+.012*(1-fc),(1,.02,.01),2.4*ey*(1-.7*fc)) for sd in 'LR'] if on else [])
+            z_=ss(8.0,12.9,u); aim(lv((.13,-1.34,1.44),(.165,-1.24,1.445),z_),(-.125+.012*z_,.0,1.375+.02*z_),-.05,focus=lv((-.36,0,1.45),(.03,.33,1.47),.8*ss(9.6,10.8,u))); bpy.context.view_layer.update(); bk=1-ss(12.85,12.95,u); return dict(fog=(.030,.055,.10),dens=.03,start=3,rain=.55,seed=8,vig=.65,grade=(bk,)*3,hand=(QU(),fp,pp_,ss(7.2,10.5,u),.52*(1-.85*ss(8.6,9.3,u))) if u>5.4 else None,glows=[(*P_(k.root.matrix_world@k.B['eye.'+sd].head),.012+.012*(1-fc),(1,.02,.01),2.4*ey*(1-.7*fc)) for sd in 'LR'] if on else [])
     return f
+def HL(p,qu,fp,pp,dr,al): import handprint as hp; I=cv2.cvtColor(cv2.imread(p),cv2.COLOR_BGR2RGB); H_,W_=I.shape[:2]; cv2.imwrite(p,cv2.cvtColor(hp.lay(I,[(x*W_,y*H_) for x,y in qu],hp.mask(fp,pp,dr),al),cv2.COLOR_RGB2BGR))
 def dofk():
     if not FST[0]: return None
     d=CAMO.data; F=d.dof.focus_distance; L=d.lens/1000; return (F,min(60,L*L/(FST[0]*max(.05,F-L))/.036*1920))
@@ -193,4 +194,4 @@ if __name__=='__main__':
             if o.type=='MESH': o.shadow_terminator_geometry_offset=.15; o.shadow_terminator_shading_offset=.10
         print('BUILT',n,round(time.time()-t),flush=True)
         for i in fr:
-            t=time.time(); k=f(i/FPS); bpy.context.view_layer.update(); p=f'{out}/{n}/_{i:04d}'; I,nn,D,Z,hm,T=shots(p,CW,spp_,1080,5); k['dof']=dofk(); ink(lift(I,nn,D),nn,D,Z,p+'_t.png',rseed=i,**k); os.replace(p+'_t.png',f'{out}/{n}/{i:04d}.png'); print('FR',n,i,round(time.time()-t,1),flush=True)
+            t=time.time(); k=f(i/FPS); bpy.context.view_layer.update(); p=f'{out}/{n}/_{i:04d}'; I,nn,D,Z,hm,T=shots(p,CW,spp_,1080,5); k['dof']=dofk(); hd=k.pop('hand',None); ink(lift(I,nn,D),nn,D,Z,p+'_t.png',rseed=i,**k); hd and HL(p+'_t.png',*hd); os.replace(p+'_t.png',f'{out}/{n}/{i:04d}.png'); print('FR',n,i,round(time.time()-t,1),flush=True)

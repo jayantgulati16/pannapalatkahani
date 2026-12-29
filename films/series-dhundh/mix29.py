@@ -56,7 +56,7 @@ while t<A['10']+5.8: ad(fol,breath(.5,.09),t); ad(fol,breath(.6,.06),t+.55); t+=
 def fogclose(d,v): t=tt(d); return nz(lp(noise(d),300)*np.sin(np.pi*t/d)**2,v)
 ad(fol,fogclose(1.8,.35),A['08']+4.6); ad(fol,nz(np.sin(2*np.pi*np.cumsum(46+60*np.exp(-tt(1.2)*9))/SR)*np.exp(-tt(1.2)*4),.55),A['08']+5.9)
 def boom(v): d=2.6; t=tt(d); x=np.sin(2*np.pi*np.cumsum(34+90*np.exp(-t*12))/SR)*np.exp(-t*2.0)+.35*lp(noise(d),500)*np.exp(-t*7); return nz(S.room(x.astype(np.float32),.9,.5).mean(1),v)
-for t_,v in((A['05']+1.40,.55),(A['10']+3.60,.75),(A['11c']+.9,.40),(A['13']+8.45,.45),(A['13']+12.82,.95)): ad(fol,boom(v),t_)
+for t_,v in((A['02a']+.13,.70),(A['05']+1.40,.55),(A['10']+3.60,.75),(A['11c']+.9,.40),(A['13']+8.45,.45),(A['13']+12.82,.95)): ad(fol,boom(v),t_)
 def hb(a,b,v,sp=1.0):   # real heart, faster and faster
     t=a; x0=HB[:int(.62*SR)]
     while t<b: q=(t-a)/(b-a); ad(fol,nz(lp(x0,700).astype(np.float32),v*(.6+.4*q)),t); t+=.95/sp*(1-.35*q)
@@ -77,7 +77,7 @@ def tune(t,v=.10,beat=.62,end=1e9,up=12):
         if t>end: break
         m=S.midi(p)+up; sm('glockenspiel',t,m,1.8,v,.25); sm('kalimba',t+.015,m-12,1.5,v*.7,-.25); t+=l*beat
 dread(0,A['02a']-.3,.15,'A1','Bb1'); clus(1.2,4.6,.05)
-dread(A['02a'],A['04'],.11,'A1','E2'); tune(A['02a']+1.0,.075,.70,A['03a']); sm('cellos',A['03b'],'C3',3.6,.10,.1,.9,.9)
+sting(A['02a']+.13,.55); dread(A['02a'],A['04'],.11,'A1','E2'); tune(A['02a']+1.0,.075,.70,A['03a']); sm('cellos',A['03b'],'C3',3.6,.10,.1,.9,.9)
 clus(A['04']+.8,1.2,.05); sting(A['04']+1.95,.55); dread(A['04']+2.9,A['05']+1.3,.09)
 sting(A['05']+1.42,1.0); clus(A['05']+1.5,1.8,.08); dread(A['06a'],A['06e'],.10,'A1','E2'); clus(A['06c']+1.1,2.2,.05,('E5','F5')); dread(A['06e'],A['06e']+5.0,.14,'A1','Bb1'); clus(A['06e']+2.4,2.5,.07); sm('contrabass',A['06e']+6.05,'A1',4.6,.18,0,.6,1.0)
 dread(A['07'],A['08'],.15,'A1','Eb2'); clus(A['07']+2.7,3.6,.08,('E5','F5','B5')); tune(A['07']+3.4,.06,.62,A['08']-.2)
