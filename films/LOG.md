@@ -402,3 +402,4 @@
 - 2026-12-28 22:47 IST: Ep 27 = भाग 4/5 VIDEO READY and sent (76.3 s, -14.0 LUFS, peak -1.8), hosted reel-ep27 (reel.mp4 + cover.jpg, both 200). NOT scheduled: asked again for 29 Dec 13:38 on Instagram + Facebook + YouTube, waiting for his yes. Ep 28 render running (run5.sh, log render5.log, order 10 04 01 12 11 02 03 05 06 07 08 09).
 - 2026-12-29 00:50 IST (Jayant: 'Han krdo'): Ep 27 = भाग 4 SCHEDULED for 29 Dec 13:38 on Instagram + Facebook + YouTube (send_later into session_01HULGcaaBeA87zDk8M6UBDV, captions inside).
 - 2026-12-29 08:10 IST: Ep 28 = भाग 5/5 VIDEO READY (82.3 s, -14.0 LUFS, peak -1.1, speech transcribed OK, frames viewed), hosted reel-ep28 (reel.mp4 + cover.jpg). Thumbnail 'ऊपर मत देखना!' = Bittu with the drop (NOT Munni on the ceiling: no spoiler). Not sent yet (nothing before 9:30), post time to ask.
+- 2026-12-29 08:25 IST: Look_3 (car, back seat) re-rendered with the approved Saaya (look.py front uses saaya2).
