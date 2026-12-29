@@ -3,7 +3,7 @@ from hq import *; import wave,json
 from mathutils import noise as mnoise
 from bpy_extras.object_utils import world_to_camera_view as wc
 from edit1 import E as ED,FPS,V as VL
-FST=[None]; R=math.radians; DUR=dict(ED); s=None; CAMO=None
+FST=[None]; R=math.radians; DUR={**dict(ED),'T':8.0}; s=None; CAMO=None
 src=open('/home/claude/h3d/dcomic.py').read(); i_=src.index('AF=dict('); j_=src.index("if w=='01'"); q=1.; spp=8; exec(src[i_:j_])
 gi=src.index('def guardwin('); exec(src[gi:src.index("if w in('05','06','07')")])
 def ss(a,b,x): x=min(1,max(0,(x-a)/(b-a))); return x*x*(3-2*x)
@@ -58,6 +58,18 @@ def build(n):
         area((-10,30,26),(0,24,0),(.42,.68,1),9000,8); lights0(); cam(30)
         def f(u):
             y=17+4.6*u; x=rd(y)[0]; dx=(rd(y+.5)[0]-rd(y-.5)[0]); e.location=(x,y,z(x,y)); e.rotation_euler=(0,0,math.pi-math.atan(dx)); fl=flash(u,2.2,2.45); aim((2.6-.6*u,y-3.5,23-1.2*u),(lp(x,0,.5),y+2.4,0),.10*math.sin(u*.4)); return dict(fog=(.050+.10*fl,.095+.13*fl,.17+.16*fl),dens=.020,start=9,rain=1.3,seed=4,glows=[(*P_(e.matrix_world@V((0,-4.5,.4))),.20,(1,.80,.52),.9)],vig=.6,grade=(1+1.0*fl,)*3)
+    if n=='T':   # teaser: the car comes out of the thick forest, seen from the sky
+        s=V9_(amb=(.07,.12,.24),amb_e=1.15); rd=lambda y:(3.2*math.sin(y*.16),1.75); z=woods(road=rd,n=300,clear=.55,seed=11,y=(-6,60),ferns=60,spread=.30); e=car((0,0,0),math.pi,True); bpy.context.view_layer.update()
+        with Since(e): heads(e,2300,10); [point(e.matrix_world@V((sx*.68,1.96,.80)),(1,.05,.02),40,.08) for sx in(-1,1)]
+        tb_=ph('bark_brown_02',1,sc=1,wet=.4,tint=(.55,.42,.34))
+        for o in list(bpy.data.objects):   # close the tops of the trunks with a tapering tip
+            if o.type in('MESH','CURVE') and o.dimensions.z>12.5 and o.dimensions.x<5:
+                M_=o.matrix_world; B_=[M_@V(b) for b in o.bound_box]; zt=max(b.z for b in B_); vs=[M_@v.co for v in o.data.vertices if (M_@v.co).z>zt-.12] if o.type=='MESH' else []
+                if vs: c=sum(vs,V())/len(vs); rr_=max((v-c).length for v in vs); lathe([(0,rr_*1.06),(.9,rr_*.62),(2.0,rr_*.16),(2.3,0)],tb_,None,tuple(c),n=14)
+        area((-10,46,28),(0,34,0),(.42,.68,1),13000,10); area((8,16,24),(0,24,0),(.35,.6,1),5000,8); lights0(); cam(30)
+        def f(u):
+            y=6+3.0*u; x=rd(y)[0]; dx=(rd(y+.5)[0]-rd(y-.5)[0]); e.location=(x,y,z(x,y)); e.rotation_euler=(0,0,math.pi-math.atan(dx)); fl=flash(u,1.9,2.15,5.3); k=u/8; aim((lp(1.8,-1.2,k),y-lp(5.0,2.2,k),lp(26,21,k)),(x*.55,y+lp(2.2,3.0,k),0),.08*math.sin(u*.5)); bpy.context.view_layer.update()
+            return dict(fog=(.050+.12*fl,.095+.15*fl,.17+.18*fl),dens=.019,start=10,rain=1.4,seed=4,glows=[(*P_(e.matrix_world@V((0,-4.5,.4))),.22,(1,.80,.52),1.0)],vig=.65,grade=(1.12+1.1*fl,)*3)
     if n=='02b':
         s=V9_(amb=(.07,.12,.24),amb_e=1.0); z=road(74,near=[(-3.0,4.2,.30),(3.2,6.4,.28),(-3.4,9.5,.26)]); e=car((.25,5.6,z(.25,5.6)),0,True); bpy.context.view_layer.update()
         with Since(e): heads(e,900,9,sc=1.0)
@@ -187,7 +199,7 @@ def dofk():
 if __name__=='__main__':
     CW=int(sys.argv[2]); spp_=int(sys.argv[3]); sel=sys.argv[4] if len(sys.argv)>4 else 'all'; out=sys.argv[5] if len(sys.argv)>5 else '/home/claude/h3d/f1'
     for n in sys.argv[1].split(','):
-        N=round(DUR[n]*FPS)+1; os.makedirs(f'{out}/{n}',exist_ok=True); fr=range(N) if sel=='all' else [min(N-1,int(float(x)*FPS)) for x in sel.split(',')]; fr=[i for i in fr if sel!='all' or not os.path.exists(f'{out}/{n}/{i:04d}.png')]
+        N=round(DUR[n]*FPS)+(n!='T'); os.makedirs(f'{out}/{n}',exist_ok=True); fr=range(N) if sel=='all' else [min(N-1,int(float(x)*FPS)) for x in sel.split(',')]; fr=[i for i in fr if sel!='all' or not os.path.exists(f'{out}/{n}/{i:04d}.png')]
         if not fr: continue
         t=time.time(); f=build(n); f(0); prep(); s.render.use_persistent_data=True; s.cycles.seed=0; s.cycles.denoising_quality='BALANCED'
         for o in bpy.data.objects:

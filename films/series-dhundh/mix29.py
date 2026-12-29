@@ -88,6 +88,16 @@ dread(A['12a'],A['12b']+4.4,.15,'A1','Eb2'); clus(A['12a']+1.5,7.6,.07);
 sm('cellos',A['13']+.6,'A2',4.0,.10,-.1,1.0,1.2); sm('cellos',A['13']+.6,'C#3',4.0,.08,.1,1.0,1.2); clus(A['13']+5.3,3.0,.08,('E5','F5')); sm('contrabass',A['13']+5.2,'A1',3.2,.18,0,1.0,.15)
 # from the dark on: no music, only the voice at his ear
 sting(A['13']+12.82,1.25); tune(FILM+.35,.10,.52,END-.5); dread(FILM+.2,END,.08)
+# Jayant's track: a hit of the record lands exactly on each scare; the synthesised score steps aside there
+import trk
+def lay(near,at,t0,t1,v,fi=.4,fo=.8):   # the hit near `near` falls on `at`; plays from t0 to t1
+    global mus
+    h=trk.hit(near); a=h-(at-t0); d=t1-t0; assert a>=0,(near,a); x=trk.piece(a,d,SR); x=x/(np.abs(x).max()+1e-9)*v; n=len(x); g=np.ones(n); q=int(fi*SR); g[:q]=np.linspace(0,1,q); q=int(fo*SR); g[-q:]=np.linspace(1,0,q); i0=int(t0*SR); f=int(.25*SR); e=np.ones(N,np.float32); e[i0:i0+n]=.12; e=np.convolve(e,np.ones(f)/f,'same'); mus=mus*e[:,None]; m=min(n,N-i0); mus[i0:i0+m]+=(x*g[:,None])[:m].astype(np.float32)
+lay(30.9,A['02a']+.13,.02,A['02b']+1.2,.50,.6,2.2)            # hook -> title card
+lay(53.0,A['05']+1.40,A['04']+3.2,A['06a']+1.0,.55,.8,1.2)    # torch at the window
+lay(90.0,A['10']+3.60,A['10']+.1,A['10']+7.4,.62,.8,2.6)      # she stands before the car
+lay(83.0,A['12b']+4.45,A['12a']+.2,A['12b']+6.3,.42,1.5,1.6)  # the mirror turns
+lay(53.0,A['13']+12.82,A['13']+12.80,END-.05,.80,.005,1.6)    # after the voice at his ear
 # voices
 mask=np.zeros(N,np.float32); WET={'n1':.05,'g1':.10,'g2':.10,'g3':.10,'m11':.32,'s14':.02,'cta':.10}
 for l in LN:
@@ -98,7 +108,7 @@ for l in LN:
     else: o=np.stack([y,y],1)*(1-w*.4)+r*w*1.6
     o=(o*g).astype(np.float32); a=int(l['at']*SR); o=o[:N-a]; vo[a:a+len(o)]+=o; mask[a:a+len(x)]=1
 def gate(b,a,c,f=.02): i,j,n=int(a*SR),int(c*SR),int(f*SR); e=np.ones(N,np.float32); e[i:j]=0; e[i-n:i]=np.linspace(1,0,n); e[j:j+n]=np.linspace(0,1,n); return b*e[:,None]
-S0=A['13']+9.35; S1=A['13']+12.80; mus=gate(mus,S0,S1,.4); amb=gate(amb,A['13']+8.45,FILM); fol=gate(fol,S0+.9,S1,.1); mus=gate(mus,R0,R1-.05,.05); fol=gate(fol,R0,R1-.05,.05)
+S0=A['13']+9.35; S1=A['13']+12.80; mus=gate(mus,S0,A['13']+12.79,.01 if False else .02); amb=gate(amb,A['13']+8.45,FILM); fol=gate(fol,S0+.9,S1,.1); mus=gate(mus,R0,R1-.05,.05); fol=gate(fol,R0,R1-.05,.05)
 kk=int(.15*SR); q=np.convolve(mask,np.ones(kk)/kk,'same')[:,None]; mix=mus*.95*(1-.45*q)+amb*.82*(1-.45*q)+fol*.95*(1-.30*q)+vo*1.55; mix=mix[:int(END*SR)]; mix=np.tanh(mix*1.1)/1.1
 for n_,b in(('mus',mus),('fol',fol),('amb',amb),('vo',vo*1.55)): print(n_,round(20*np.log10(rms(b)+1e-9),1),'pk',round(float(np.abs(b).max()),2))
 sf.write('/home/claude/h3d/out29/mix.wav',mix/np.abs(mix).max()*.9,SR); print('ok',len(mix)/SR)
