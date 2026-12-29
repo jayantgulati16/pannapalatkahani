@@ -68,7 +68,7 @@ def forest(z,road=None,n=70,seed=1,y=(1,40),spread=.55,clear=1.2,keep=None,near=
         for q in range(rr.integers(6,10)): a=rr.uniform(0,6.28); fe.add((xx,yy,zz),(math.cos(a),math.sin(a),rr.uniform(.5,1.1)),(0,0,1),k*rr.uniform(.8,1.2),k*.42,.45)
     for i in range(ferns*22):
         yy=rr.uniform(y[0]-3.5,y[0]+9); xx=rr.uniform(-1,1)*(2.2+yy*.55); c,w=road(yy) if road else (0,.4)
-        if abs(xx-c)<w+.05 and rr.random()<.93: continue
+        if abs(xx-c)<w+.05 and (road or rr.random()<.93): continue
         a=rr.uniform(0,6.28); gr.add((xx,yy,z(xx,yy)-.02),(math.cos(a)*.35,math.sin(a)*.35,1),(math.sin(a),-math.cos(a),0),rr.uniform(.12,.36),.012,.18)
     [q.done() for q in(sp,fe,gr) if q.v]; return T_
 def paint(n,col,dirt=(.10,.085,.06),rough=.6,sc=3.2,lo=.50,hi=.72,wet=.3):   # old paint: chips, moss, rain streaks
