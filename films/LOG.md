@@ -420,3 +420,4 @@
 - 29 Dec 2026, 21:13 IST: Milestone 44 teaser POSTED on Instagram only (media 18027307007951807, branch reel-m44-teaser) on Jayant's yes. Not on Facebook/YouTube.
 - 29 Dec 2026, 21:30 IST: teaser POSTED on Facebook too (video 1915641539595565) on Jayant's 'han'. YouTube upload via Zapier returned 429 three times (nothing uploaded, checked the uploads list); retry later. Milestone 44 Part 1 = 31 Dec 13:38 IST on all three, schedule only after he has seen the video.
 - 30 Dec 2026, 00:40 IST: channel logo made on Jayant's ask (a page that turns over and becomes a P; films/brand/, build.py). Sent; waiting for his word before using it anywhere.
+- 30 Dec 2026, 02:25 IST: second logo on his ask: PPK in one mark (three pages turning over each other; films/brand/ppk.py, mark_ppk.png). Sent; he picks.
