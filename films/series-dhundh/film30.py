@@ -31,7 +31,7 @@ class Man:   # Rohan on his own feet
 def gait(p,run=1.0):   # legs and arms of a run at phase p
     s1,s2=math.sin(p),math.sin(p+math.pi); L=lambda q,sn:(-12*run-34*run*sn,0,0); K=lambda q:(18+58*run*max(0,math.sin(q+2.0))**1.2,0,0)
     return {'upperleg01.L':L(p,s1),'upperleg01.R':L(p,s2),'lowerleg01.L':K(p+math.pi*.0),'lowerleg01.R':K(p+math.pi),'reach.L':((.25,-.10-.26*run*s2,1.10+.12*run*max(0,s2)),(.6,.7,-.4),(-.15,-.6,.75),(-1,0,0),(56,28)),'reach.R':((-.25,-.10-.26*run*s1,1.10+.12*run*max(0,s1)),(-.6,.7,-.4),(.15,-.6,.75),(1,0,0),(56,28)),'spine01':(9*run,0,0),'spine02':(6*run,0,0)}
-HUD=[None]
+HUD=[None]; SUB=[None]   # SUB: something that travels with the camera, for the in-betweens: (place, kind)
 def pendulum(e):   # the clock's bob and rod, so it can swing
     k=empty(e,(0,-.070,-.12)); upd()
     for o in list(e.children):
@@ -53,7 +53,7 @@ def splash(h,n=6,m_=1000):   # rain breaking on a body nobody can see: n differe
     [setattr(o,'hide_render',True) for o in [h.root]+list(h.root.children_recursive)]; return O_
 def build(n):
     global s
-    HUD[0]=None; WND.clear()
+    HUD[0]=None; SUB[0]=None; WND.clear()
     if n in('01a','01b'):   # he pours tea for an empty chair
         s=V9_(amb=(.07,.12,.24),amb_e=1.0); z,c,t,k=yard(cx=.92,kp={'reach.R':((-.06,-.50,1.03),(-.8,.3,-.5),(.92,-.30,-.18),(0,.05,-1),(84,36)),'reach.L':((.24,-.22,.98),(.8,.4,-.4),(-.4,-.8,.2),(-.3,0,-1),(30,16))}); g=k.palmpt('R'); q_=kettle(None,(g.x+.004,g.y,g.z-.080),(0,R(30),0)); upd(); sp_=q_.matrix_world@V((.158,0,-.030)); t.location.x=sp_.x+.040+.09; t.location.y=sp_.y-.04; upd(); zc=z(0,0)+.595; hf=sp_.z-zc; st_=[tube([sp_+V((-.004,0,-.001)),sp_+V((.010,0,-.004)),sp_+V((.022+.001*j,.0006*(j-1),-.13*hf-.004)),sp_+V((.031+.001*j,.001*(j-1),-.36*hf)),V((sp_.x+.036+.001*(j-1),sp_.y+.001*(j-1),zc+.32*hf)),V((sp_.x+.0375+.0015*(j-1),sp_.y,zc))],.0030,mat('teaf',(.34,.13,.035),.06,emit=.12,coat=1),None,rad=[1.35,1.25,1.0,.85,.66+.12*(j%2),.60]) for j in range(3)]; flutter(k); Hh=head_(k).copy(); cp=V((sp_.x+.04,sp_.y,z(0,0)+.60))
         area((-2.6,2.2,3.4),(-.2,0,1.1),(.42,.70,1),420,.9); area((2.6,2.0,3.2),(.4,0,.8),(.42,.70,1),360,.9); lt=area((0,-2.4,1.0),(-.2,0,1.0),(1,.70,.40),26,.5); point((-1.8,7.4,2.0),(1,.55,.22),60,.3); area((0,1.5,6),(0,8,3),(.42,.70,1),900,3); fk=area((.35,-.35,1.15),Hh,(1,.60,.30),7,.12); lights0(); cam(34,2.8); cz=c.rotation_euler.copy(); c0=c.location.copy()
@@ -74,7 +74,7 @@ def build(n):
             fl=flash(u,.9,1.1) if n=='01c' else flash(u,2.6,2.85); ho=1-.7*(abs(jit(u,12,3))>.62)
             if n=='01c': a=ss(-.4,3.8,u); aim(lv((1.9,3.4,7.4),(.45,7.6,4.3),a),lv((.3,19,2.0),(.3,19,3.2),a),.07-.05*a,lens=28)
             else:   # low behind him, then the crane lifts and he becomes small
-                y=3.2+1.75*u+.04*u*u; x=rd(y)[0]+.10*math.sin(u*1.1); p=u*2*math.pi*1.45; b=abs(math.sin(p))*.045; M.set(u,breath=0,head=(4,0,10*math.sin(u*2)),**gait(p,.92)); M.at((x,y,z(x,y)+b),180+4*math.sin(p)); a=ss(1.7,6.0,u); c_=V((x-.55*(1-a)-.2,y-2.35-.55*a,lp(.55,3.3,a)+z(x,y-2)))+hh(u,.018*(1-a)+.004,2.4); aim(c_,lv((x+.05,y+1.0,1.25),(.35,19,2.4),a),-.04+.05*a,lens=lp(27,31,a)); [setattr(o,'location',V(o0)+V((x-.2,y-4.1,0))) for o,o0 in zip(fo_,((-2.0,6.4,3.2),(2.2,5.6,2.8)))]
+                y=3.2+1.75*u+.04*u*u; x=rd(y)[0]+.10*math.sin(u*1.1); p=u*2*math.pi*1.45; b=abs(math.sin(p))*.045; M.set(u,breath=0,head=(4,0,10*math.sin(u*2)),**gait(p,.92)); M.at((x,y,z(x,y)+b),180+4*math.sin(p)); SUB[0]=((x,y,z(x,y)+b),1); a=ss(1.7,6.0,u); c_=V((x-.55*(1-a)-.2,y-2.35-.55*a,lp(.55,3.3,a)+z(x,y-2)))+hh(u,.018*(1-a)+.004,2.4); aim(c_,lv((x+.05,y+1.0,1.25),(.35,19,2.4),a),-.04+.05*a,lens=lp(27,31,a)); [setattr(o,'location',V(o0)+V((x-.2,y-4.1,0))) for o,o0 in zip(fo_,((-2.0,6.4,3.2),(2.2,5.6,2.8)))]
             return dict(RAIN,dens=.045,start=6,low=.12,seed=11,fog=(.055+.12*fl,.10+.15*fl,.17+.18*fl),glows=[(*P_((-1.45,18.6,2.0)),.16,(1,.58,.22),1.1*ho)],grade=(1+1.0*fl,)*3)
     if n=='02a':   # black; breath; the voice at his ear
         s=V9_(amb_e=.55); e,wet=cabin(); drops(wet,e,1300,lambda u,v:.12<u<.62); H=Rohan(e,k=1.10); a0=set(bpy.data.objects); k=saaya2({},arms=False); k.root.scale=(.95,)*3; KO=[o for o in set(bpy.data.objects)-a0]; KP={'spine03':(14,0,0),'spine02':(14,0,0),'spine01':(10,0,0),'upperleg01.L':(-82,0,0),'upperleg01.R':(-82,0,0)}; bend(k,{**KP,'neck01':(8,-10,0),'head':(-26,-8,24)}); upd(); seat(k,e,(-.115,.225,1.465)); L0=k.root.location.copy()
@@ -89,7 +89,7 @@ def build(n):
         with Since(e): hl=[spot(C(sx*.49,-2.6,.9),C(sx*.25,-9,1.15),(1,.88,.66),2400,60,.05,.7) for sx in(-1,1)]
         tl=area((-1.2,T_-2.4,3.6),(.05,T_-.4,2.4),(.60,.78,1),130,.5); spill(e,1.2); lights0(); cam(26)
         def f(u):
-            on=0 if u<.33 else (1 if u>.42 or int(u*24)%2 else .2); dim(on,hl); dim(on,[tl]); v=8.6; y=v*u; hit=(T_-.62-2.62)/v; y=min(y,T_-.62-2.62); im=ss(hit-.02,hit+.05,u); e.location=(0,y,.02*jit(u,3,14)); e.rotation_euler=(R(-3)*im,0,math.pi); upd(); wipe_(-40+88*(.5-.5*math.cos(2*math.pi*u/1.6))); sh=.012+.10*im*math.exp(-max(0,u-hit)*5); a=ss(.4,hit,u)
+            on=0 if u<.33 else (1 if u>.42 or int(u*24)%2 else .2); dim(on,hl); dim(on,[tl]); v=8.6; y=v*u; hit=(T_-.62-2.62)/v; y=min(y,T_-.62-2.62); im=ss(hit-.02,hit+.05,u); e.location=(0,y,.02*jit(u,3,14)); SUB[0]=((0,y,.02*jit(u,3,14)),0); e.rotation_euler=(R(-3)*im,0,math.pi); upd(); wipe_(-40+88*(.5-.5*math.cos(2*math.pi*u/1.6))); sh=.012+.10*im*math.exp(-max(0,u-hit)*5); a=ss(.4,hit,u)
             aim(C(-.24+sh*jit(u,1,18),.10-.34*im,1.46+sh*jit(u,2,18)),C(-.12,-3,1.40-.10*im),.02+.16*a,lens=lp(31,21,a)); g=[(*P_((.08,min(T_-.7,y+6),1.3)),.34,(1,.86,.60),.9*on)]; return dict(fog=(.08,.12,.17),dens=.075,start=4.5,low=.05,rain=1.5,far=2.0,seed=3,vig=.6,glows=g,grade=(lp(1,0,ss(hit+.05,hit+.10,u)),)*3)
     if n=='04':   # the crash, and the open back door
         s=V9_(amb=(.07,.12,.24),amb_e=1.0); z=road(60,near=[(3.2,8.4,.30),(-3.6,9.2,.28)]); bk=scan('knotted_pine_bark',sc=1.1,wet=.5,bright=1.0); trunk(.30,6.35,z(.3,6.3),.50,10,bk,3,lean=.02); e=car((.05,3.45,z(.05,3.4)),R(176),True); C=lambda *p:e.matrix_world@V(p); upd(); [point(C(sx*.68,2.0,.80),(1,.05,.02),46,.08) for sx in(-1,1)]; a0=set(bpy.data.objects); heads(e,520,2.2); hl=[o for o in set(bpy.data.objects)-a0 if o.type=='LIGHT']
@@ -106,7 +106,7 @@ def build(n):
         def f(u):
             fl=0; g=[]
             if n=='05a':   # he walks into the lens; the second pair of steps stops late
-                go=min(u,2.95); y=5.2-1.05*go+.0; w_=1-ss(2.7,3.05,u); p=go*2*math.pi*.85; b=.022*abs(math.sin(p)); lk=ss(3.35,3.8,u); M.set(u,breath=1.8,head=(2+4*lk,0,14*math.sin(go*1.2)*w_),neck=(4,0,0),face=dict(eye_left_opened_up=1.0+.8*lk,eye_right_opened_up=1.0+.8*lk),mouth=.12+.12*lk,blink=blk(u,1.1,2.9),gaze=(-20*lk,0),**{'reach.L':((.17,-.44,1.20+.02*math.sin(p)),(.8,.4,-.6),(-.10,-1,.02),(-.9,.1,-.3),(66,30)),'reach.R':((-.27,-.06-.12*math.sin(p),.98),(-.8,.6,-.2),(0,-.3,-1),(1,0,0),(34,18)),'spine01':(4,0,3*math.sin(p))}); x=.10*math.sin(go*.9); M.at((x,y,z(x,y)+b),2*math.sin(p)); c_=V((x+.10,y-1.75+.32*ss(2.9,4.4,u),1.42+z(x,y)))+hh(u,.010*w_+.003,2.0); [setattr(o,'hide_render',True) for o in [dc]+list(dc.children_recursive)]; aim(c_,(x-.02,y,1.53+z(x,y)),.02+.05*lk,focus=(x,y-.08,1.5),lens=lp(39,46,ss(2.9,4.4,u)))
+                go=min(u,2.95); y=5.2-1.05*go+.0; w_=1-ss(2.7,3.05,u); p=go*2*math.pi*.85; b=.022*abs(math.sin(p)); lk=ss(3.35,3.8,u); M.set(u,breath=1.8,head=(2+4*lk,0,14*math.sin(go*1.2)*w_),neck=(4,0,0),face=dict(eye_left_opened_up=1.0+.8*lk,eye_right_opened_up=1.0+.8*lk),mouth=.12+.12*lk,blink=blk(u,1.1,2.9),gaze=(-20*lk,0),**{'reach.L':((.17,-.44,1.20+.02*math.sin(p)),(.8,.4,-.6),(-.10,-1,.02),(-.9,.1,-.3),(66,30)),'reach.R':((-.27,-.06-.12*math.sin(p),.98),(-.8,.6,-.2),(0,-.3,-1),(1,0,0),(34,18)),'spine01':(4,0,3*math.sin(p))}); x=.10*math.sin(go*.9); M.at((x,y,z(x,y)+b),2*math.sin(p)); SUB[0]=((x,y,z(x,y)+b),1); c_=V((x+.10,y-1.75+.32*ss(2.9,4.4,u),1.42+z(x,y)))+hh(u,.010*w_+.003,2.0); [setattr(o,'hide_render',True) for o in [dc]+list(dc.children_recursive)]; aim(c_,(x-.02,y,1.53+z(x,y)),.02+.05*lk,focus=(x,y-.08,1.5),lens=lp(39,46,ss(2.9,4.4,u)))
             else:
                 y=0; cl=2.15 if n=='05b' else 1.0; up_=ss(.35,1.5,u) if n=='05b' else 1; fl=math.exp(-max(0,u-cl)*9)*(u>=cl); ps=ss(1.5,1.9,u) if n=='05b' else 1; M.set(u,breath=2.4,head=(0+2*fl,0,-8*up_),neck=(6,0,-4*up_),face=dict(eye_left_opened_up=1.6,eye_right_opened_up=1.6),mouth=.18+.10*jit(u,6,2),blink=max(blk(u,.3),.55*fl),gaze=(-22*ps*(1-fl),0),**{'reach.R':(C0((-.20,-.24,1.16),(-.27,-.02,1.56),up_),C0((-.8,.35,-.6),(-.9,.2,-.3),up_),C0((.42,-.55,.70),(.05,.15,1),up_),C0((1,-.2,-.1),(.2,1,.1),up_),(44,18)),'reach.L':((.19,-.40,1.10),(.8,.4,-.6),(-.05,-1,.05),(-.9,.1,-.3),(66,30))}); M.at((0,0,z(0,0)),6); a=ss(0,3.4,u)
                 if n=='05b': aim(lv((.24,-1.62,1.30),(.08,-1.16,1.47),a)+hh(u,.005),lv((-.04,0,1.42),(-.09,0,1.56),a),.02+.05*a,focus=(0,-.1,1.6),lens=36)
@@ -235,4 +235,4 @@ if __name__=='__main__':
         print('BUILT',n,round(time.time()-t),flush=True)
         for i in fr:
             t=time.time(); k=f(i/FPS); upd(); p=f'{out}/{n}/_{i:04d}'; soft=k.pop('soft',0); I,nn,D,Z,hm,T=shots(p,CW,spp_,GW,5); k['dof']=dofk(); ink(lift(I,nn,D),nn,D,Z,p+'_t.png',rseed=i,**k); HUD[0] and hud_draw(p+'_t.png',HUD[0],soft)
-            M=np.array(CAMO.matrix_world); np.savez(f'{out}/{n}/c{i:04d}.npz',d=np.clip(D[::4,::4],0,200).astype(np.float16),M=M,l=CAMO.data.lens); os.replace(p+'_t.png',f'{out}/{n}/{i:04d}.png'); print('FR',n,i,round(time.time()-t,1),flush=True)
+            M=np.array(CAMO.matrix_world); np.savez(f'{out}/{n}/c{i:04d}.npz',d=np.clip(D[::4,::4],0,200).astype(np.float16),M=M,l=CAMO.data.lens,s=np.array([*SUB[0][0],SUB[0][1]] if SUB[0] else [0,0,0,-1.])); os.replace(p+'_t.png',f'{out}/{n}/{i:04d}.png'); print('FR',n,i,round(time.time()-t,1),flush=True)
