@@ -1,4 +1,4 @@
-# Milestone 44, Part 2 "Khaali Kursi Se Baatein" (draft sent 30 Dec 2026, waiting for Jayant's OK). About 2:10. Private: never publish.
+# Milestone 44, Part 2 "Khaali Kursi Se Baatein" (APPROVED by Jayant 30 Dec 2026, "Okay"). About 2:10. Private: never publish.
 0. Hook: courtyard, heavy rain, Hari Kaka pours chai before an empty chair. ROHAN VO: उस रात मैंने एक आदमी को ख़ाली कुर्सी से बातें करते देखा। …और कुर्सी ने जवाब दिया। TITLE.
 1. Car (engine had stalled in Part 1), pitch dark, breath at his ear; he does not turn. He turns the key, third try starts, he floors it with no lights. SAAYA: आगे देख… घर आ गया। Lights come back: a tree. Crash. Cracked mirror: empty wet back seat, back door open. VO: वो दरवाज़ा मैंने नहीं खोला था।
 2. Forest, phone torch (phone works, No Service). Steps behind him stop when he stops. He may not turn, so he holds the camera over his shoulder and clicks. Screen, photo 1: far back between the trees two red eyes. Photo 2: right behind his shoulder. He runs for the one lit window.

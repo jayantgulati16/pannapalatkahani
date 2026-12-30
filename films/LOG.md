@@ -425,3 +425,4 @@
 - 30 Dec 2026, 10:58 IST: Milestone 44 Part 1 (Ep 29) finished: 129.4 s, 1080x1920, -14.0 LUFS, 75 MB; no subtitles, badge 'Part 1'; 02a now uses the teaser's top view; wipers hidden in 05. Hosted on reel-ep29. Sent to Jayant; waiting for his yes to schedule 31 Dec 13:38.
 - 30 Dec 2026, 11:15 IST: Jayant approved Milestone 44 Part 1. SCHEDULED for 31 Dec: Instagram 13:38 (trig_01XDjCwNeZDxvPWZoVBiD9Q4), YouTube 18:30 (trig_013LLjjQQjEPShmodXSytYPi). Facebook: HE uploads it himself, never post Ep 29 there.
 - 30 Dec 2026, ~11:40 IST: Jayant: 'Part 2 or better chahiye'. Part 2 script written (series-dhundh/script2.md) and sent; waiting for his OK, then the comic. IG views 7 d: ज़मीन P1 172,356, P2 63,169, P3 24,975, P4 22,538; teaser 3,489.
+- 30 Dec 2026, ~11:55 IST: Part 2 script approved ('Okay'); comic in progress (dcomic2.py).
