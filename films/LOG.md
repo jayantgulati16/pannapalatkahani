@@ -428,3 +428,4 @@
 - 30 Dec 2026, ~11:55 IST: Part 2 script approved ('Okay'); comic in progress (dcomic2.py).
 - 30 Dec 2026, 12:37 IST: Milestone 44 Part 2 comic (Ep 30, 16 panels, dcomic2.py, series-dhundh/comic2) SENT; waiting for approval, nothing rendered.
 - 30 Dec 2026, 13:18 IST (Jayant): Part 5 (Ep 28): HE uploads to Facebook and YouTube himself today; we post ONLY on Instagram at 13:38 (trigger changed).
+- 30 Dec 2026, 13:40 IST: Ep 28 = Part 5 POSTED on Instagram (media 18028467467983294, https://www.instagram.com/reel/DhkML72KFPb/). Facebook + YouTube: Jayant himself. 5 replies to the next-part askers on Part 4. Milestone 44 Part 2 comic still waiting for his OK.
