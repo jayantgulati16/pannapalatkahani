@@ -23,7 +23,7 @@ def splat(d,M,l,Mt,lt,H,W,S,St):   # distances of view M thrown into view t, nea
     for m in(k&~ri.ravel(),k&ri.ravel()): o=np.full(h*w,1e9,np.float32); np.minimum.at(o,y[m]*w+x[m],r[m]); O_.append(o.reshape(h,w))
     return O_
 def between(A,B,da,db,Ma,la,Mb,lb,Sa,Sb):   # the picture half way: near edges carry a thin rim along, what one frame hides the other one shows
-    H,W=A.shape[:2]; h,w=da.shape; Mt,lt=mid(Ma,Mb,.5),(la+lb)/2; St=(Sa[:3]+Sb[:3])/2; X_,Y_=splat(da,Ma,la,Mt,lt,H,W,Sa,St),splat(db,Mb,lb,Mt,lt,H,W,Sb,St); e3=np.ones((3,3),np.uint8); D0,D1=cv2.erode(np.minimum(X_[0],Y_[0]),e3),cv2.erode(np.minimum(X_[1],Y_[1]),e3); ri=(D1<D0).astype(np.float32); D=np.minimum(D0,D1)
+    H,W=A.shape[:2]; h,w=da.shape; Mt,lt=mid(Ma,Mb,.5),(la+lb)/2; St=(Sa[:3]+Sb[:3])/2; X_,Y_=splat(da,Ma,la,Mt,lt,H,W,Sa,St),splat(db,Mb,lb,Mt,lt,H,W,Sb,St); e3=np.ones((3,3),np.uint8); ho=cv2.erode(np.minimum(*X_),e3)>1e8; D0,D1=[cv2.erode(np.where(ho,q,p),e3) for p,q in zip(X_,Y_)]; ri=(D1<D0).astype(np.float32); D=np.minimum(D0,D1)
     if (D>1e8).any(): D=np.where(D>1e8,cv2.erode(D,np.ones((9,9),np.uint8)),D); D=np.where(D>1e8,200,D).astype(np.float32)
     D=np.exp(cv2.resize(np.log(D),(W,H),interpolation=cv2.INTER_LINEAR)); P=Mt[:3,3].astype(np.float32)+rays(H,W,H,W,Mt,lt)*D[...,None]; ri=(cv2.resize(ri,(W,H),interpolation=cv2.INTER_LINEAR)>.5)[...,None]; R=[]
     for I,d,M,l,S in((A,da,Ma,la,Sa),(B,db,Mb,lb,Sb)):

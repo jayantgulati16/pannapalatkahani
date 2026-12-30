@@ -434,3 +434,4 @@
 - 30 Dec 2026, ~16:15 IST: Part 2 (Ep 30) RENDER STARTED: film30.py via run2.sh -> f2/ (about 1,555 frames, ~15 h, resumable), 24 fps in-betweens by tween.py, voices voice2/ -> vo2/. Next: mix30.py, badge 'Part 2', end card 'Part 3', final30.sh, thumbnail KHAALI KURSI.
 - 30 Dec 2026, 16:22 IST: Part 2 mix (mix30.py), badge/end card (ov30.py), final30.sh ready; render running in f2/ (ETA about 31 Dec 07-08h). After ALLDONE: tween.py all shots -> f24, final30.sh -> out30/m44-2.mp4, thumbnail, QA, send (not before 9:30), ask post time.
 - 30 Dec 2026, 17:40 IST: 12 s preview of Part 2 (01a-01c, 24 fps in-betweens with depth, tween.py) SENT; asked whether the camera style is right. Render going on.
+- 30 Dec 2026, 20:46 IST (Jayant asked again: 'mast attractive logo'): third logo = 3D open book with the night story standing out of it, gold name, red KAHANI ribbon (films/brand/book.py + series-dhundh/logo3.py). SENT, his choice open.
