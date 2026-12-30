@@ -426,3 +426,4 @@
 - 30 Dec 2026, 11:15 IST: Jayant approved Milestone 44 Part 1. SCHEDULED for 31 Dec: Instagram 13:38 (trig_01XDjCwNeZDxvPWZoVBiD9Q4), YouTube 18:30 (trig_013LLjjQQjEPShmodXSytYPi). Facebook: HE uploads it himself, never post Ep 29 there.
 - 30 Dec 2026, ~11:40 IST: Jayant: 'Part 2 or better chahiye'. Part 2 script written (series-dhundh/script2.md) and sent; waiting for his OK, then the comic. IG views 7 d: ज़मीन P1 172,356, P2 63,169, P3 24,975, P4 22,538; teaser 3,489.
 - 30 Dec 2026, ~11:55 IST: Part 2 script approved ('Okay'); comic in progress (dcomic2.py).
+- 30 Dec 2026, 12:37 IST: Milestone 44 Part 2 comic (Ep 30, 16 panels, dcomic2.py, series-dhundh/comic2) SENT; waiting for approval, nothing rendered.
