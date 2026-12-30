@@ -427,3 +427,4 @@
 - 30 Dec 2026, ~11:40 IST: Jayant: 'Part 2 or better chahiye'. Part 2 script written (series-dhundh/script2.md) and sent; waiting for his OK, then the comic. IG views 7 d: ज़मीन P1 172,356, P2 63,169, P3 24,975, P4 22,538; teaser 3,489.
 - 30 Dec 2026, ~11:55 IST: Part 2 script approved ('Okay'); comic in progress (dcomic2.py).
 - 30 Dec 2026, 12:37 IST: Milestone 44 Part 2 comic (Ep 30, 16 panels, dcomic2.py, series-dhundh/comic2) SENT; waiting for approval, nothing rendered.
+- 30 Dec 2026, 13:18 IST (Jayant): Part 5 (Ep 28): HE uploads to Facebook and YouTube himself today; we post ONLY on Instagram at 13:38 (trigger changed).
