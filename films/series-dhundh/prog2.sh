@@ -1,0 +1,1 @@
+cd /home/claude/h3d/f2; for d in *; do echo $d $(ls $d | grep -c '^[0-9].*png'); done | tr '\n' ' '; ls */[0-9]*.png | wc -l; TZ=Asia/Kolkata date +%H:%M; pgrep -f run2.sh | wc -l; tail -2 ../run2.err 2>/dev/null
