@@ -1,4 +1,4 @@
-# Milestone 44, Part 3 "1998 Ki Diary Aur No Service" (DRAFT sent 31 Dec 2026, waiting for Jayant's OK). About 2:10. Private: never publish.
+# Milestone 44, Part 3 "1998 Ki Diary Aur No Service" (script sent again 31 Dec; he said 'Part 3 ready kro' and sent 8 sounds; comic sent 31 Dec 17:20, waiting for OK). About 1:35. Private: never publish.
 0. Hook: black, a phone lights up: No Service, yet a message, "Tumne diary padh li na?" ROHAN VO: फ़ोन में नेटवर्क नहीं था। फिर भी मैसेज आया… मेरे अपने नंबर से। TITLE.
 1. Window, 1:40. The camera has slipped from his hands and lies on the floor (it stays in the room: needed in Part 4). He looks down again: Kaka stands alone, and the rain now falls straight on the wood of the chair. VO: जो बैठा था… वो उठ चुका था।
 2. Twenty minutes to two. He goes down for the way out. Kaka is outside the front door, so he looks for another. The long bare wet footprints of Part 2 cross the hall and stop at a small door under the stairs.
@@ -14,3 +14,5 @@ LOGIC
 - Two Surajs in the photo: whoever meets a Suraj in Part 4 cannot know which one it is.
 - Before two o'clock Kaka may only watch; at two it is allowed to take the guest (Part 5: the bell).
 - For Part 4: the ceiling photo must be taken AFTER he left the room (nobody in the frame but the shadow) or the Saaya would be in two places. Decide then.
+
+CHANGES made in the comic: Kaka points up at the window (warning: it is in the house now). The 1998 evening is shown (dolly over five faces), then the photo has six. Suraj's last line: 'पर यहाँ सुबह… आती ही नहीं।' (inside the fog it is always that night). Friends: Suraj, Meera (sister), Kabir, Neha, Aman. On the third flicker the second Rohan is seen writing beside him, then black and only the pen.

@@ -1,0 +1,5 @@
+import cv2,numpy as np
+a=cv2.imread('/home/claude/h3d/p3t/grp/0000.png'); h=int(1080*150/118); a=a[250:250+h]; g=cv2.cvtColor(a,cv2.COLOR_BGR2GRAY).astype(np.float32)/255; g=np.clip((g-.08)/.80,0,1)**.82; r=np.random.default_rng(3); n=cv2.GaussianBlur(r.normal(0,1,g.shape).astype(np.float32),(0,0),1.1)*.05; b=cv2.resize(r.random((9,7)).astype(np.float32),(g.shape[1],g.shape[0]),interpolation=cv2.INTER_CUBIC); g=np.clip(g+n+.10*(b-.5),0,1)[...,None]
+d,m,l=[np.array(c,np.float32) for c in((16,26,42),(82,118,152),(176,212,232))]; o=np.where(g<.5,d+(m-d)*g*2,m+(l-m)*(g*2-1)); H,W=g.shape[:2]; Y,X=np.mgrid[0:H,0:W]; v=np.minimum(np.minimum(X,W-X),np.minimum(Y,H-Y)); o*=(1-.35*np.exp(-v/70))[...,None]
+pts=np.array([[int(W*.0),int(H*.71)],[int(W*.3),int(H*.70)],[int(W*.62),int(H*.735)],[W,int(H*.72)]]); cv2.polylines(o,[pts],False,(196,222,236),3,cv2.LINE_AA)
+bw=46; f=np.full((H+2*bw,W+2*bw,3),(170,204,222),np.float32); f[bw:-bw,bw:-bw]=o; cv2.imwrite('/home/claude/h3d/signs/grp.png',f.clip(0,255).astype('uint8')); cv2.imwrite('/tmp/g.png',cv2.resize(f,(700,870)))

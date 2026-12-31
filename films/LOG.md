@@ -444,3 +444,4 @@
 ## 31 Dec, skill
 - Jayant asked for a skill that teaches another Claude the whole way of working (render, camera, voices, sound, edit). Built skills/cinematic-3d-reels (engine + 4 demo shots + guide), tested from an empty folder through to a finished mp4, sent as cinematic-3d-reels.skill. No keys, account ids or series plans inside.
 - 31 Dec 14:20: Milestone 44 Part 1 (Ep 29) uploaded to YouTube now on Jayant's word (planned 18:30, that task deleted): https://www.youtube.com/watch?v=P7wNKWLTpH8
+- 31 Dec 17:20: Part 3 comic (20 frames, film31.py, frames come straight from the film shots) sent; next after OK: voices (voice3), full render, mix31, ov31. Eight new sounds in films/sounds.
