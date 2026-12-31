@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; [ -d f ] && ls f/*/ >/dev/null 2>&1 || { echo "nothing rendered yet"; exit 0; }; for d in f/*; do echo "$(basename $d) $(ls $d | grep -c '^[0-9].*png')"; done | tr '\n' ' '; echo "| $(ls f/*/[0-9]*.png 2>/dev/null | wc -l) frames"; tail -2 render.log
