@@ -42,12 +42,12 @@ The person decides at four points. A full render takes hours, so an unapproved s
 5. **Edit list.** Fill `edit.py` (shots, seconds, voice cues); `python3 edit.py` warns about overlaps.
 6. **Shots.** Write `build(n)` in `film.py`. Test every shot small at 3-4 moments (`432 4 0.3,1.5,3 t`), look at the sheet, fix, test again. Do this for all shots before any full render.
 7. **Full render.** `setsid nohup sh render_all.sh >/dev/null 2>&1 &`. It is resumable. Look at finished shots while others run.
-8. **In-betweens.** `v/bin/python tween.py <shot> ...` turns 12 drawn frames a second into 24.
+8. **Smoothness check.** Draw 24 real frames a second (`FPS=24` in `edit.py`). Viewers wrote "it lags" under a film drawn at 12. Only for a shot where just the camera moves may you use `FPS=12` and `tween.py`, which rebuilds the frame between from depth. Count distinct frames of the finished file with `mpdecimate`: it must be close to 24 a second.
 9. **Sound.** Write the cues in `mix.py`, run it.
 10. **Titles and assembly.** `python3 titles.py`, `python3 assemble.py` -> `out/film.mp4`.
 11. **Check** (list below), then send the film. **Post only after the person says yes** to this film, on this platform, at this time.
 
-Tell the person how long it will take: frames = seconds x 12, about 35 s a frame on 2 cores, so one minute of film is about 7 hours. Measure on your own machine with one final-quality frame first and use that number.
+Tell the person how long it will take: frames = seconds x 24, about 30 s a frame on 2 cores, so one minute of film is about 12 hours. Measure on your own machine with one final-quality frame first and use that number.
 
 If background jobs stop when your turn ends, keep the turn alive with waits under 10 minutes, one at a time. `render_all.sh` continues where it stopped.
 

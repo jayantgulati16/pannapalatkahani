@@ -1,6 +1,6 @@
 """The edit: shot list with seconds, voice cues inside each shot. Everything (render, mix, titles) reads its timing from here."""
 import json,os
-FPS=12                                   # drawn frames a second; tween.py makes 24
+FPS=24                                   # drawn frames a second. 24 = real smooth motion. 12 = half the render time, then tween.py fills in, but people move in steps
 E=[('chase',4.0),('behind',4.0),('zoom',4.0),('meet',4.0)]                 # (shot, seconds)
 V=[('v1','chase',.6),('v2','behind',.9),('v3','zoom',1.6)]     # (voice file in vo/, shot, seconds into the shot)
 HUDS=()                                  # shots with a burnt-in camera screen (no in-betweens there)

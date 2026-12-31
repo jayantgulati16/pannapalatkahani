@@ -28,7 +28,7 @@ Look keys: `fog` colour, `dens` fog thickness, `start` metres before fog begins,
 2. The same scene is rendered at 1080x1920 with free shaders that only write normals, object id and distance.
 3. The colour is lifted to full size along those exact edges. This is why it is sharp although it is fast.
 4. Ink lines, stepped tones, fog by distance, rain, glows, lens blur, grade are painted in 2D (`hq.ink`).
-5. Depth and camera are saved per frame; `tween.py` uses them to draw the frame in between: 12 -> 24 fps.
+5. Depth and camera are saved per frame. With `FPS=12`, `tween.py` uses them to rebuild the frame in between; the camera is then smooth, people are not. For people in motion render at `FPS=24`.
 
 ## 3 Sets
 
@@ -65,7 +65,7 @@ Give each character one shape you recognise in silhouette (hair, shoulders, shaw
 - `M.set(u, head=(nod,roll,turn), neck=, blink=, mouth=, gaze=(turn,up), breath=, face={...}, **bones)`, `M.at(place,yaw)`; yaw 180 looks along +y.
 - `face` keys: `eyebrows_LR_up/inner_up/down`, `eye_left_opened_up`, `eye_right_closure`, `mouth_open`, `mouth_corner_puller` (smile), `mouth_depression`, `mouth_retraction`, `mouth_compression`, `nose_left_dilatation` ... `LR` = both sides. 0.3 is subtle, 1 strong, over 1.8 breaks. `Man` starts from a frightened face (`AF`): set its keys to 0 for a calm one.
 - Hands: `'reach.R':(target, elbow_direction, fingers_direction, palm_direction, (finger_bend,thumb_bend))`, in the actor's own space (he looks to -y, so in front is negative y). Look at every hand in a big test frame.
-- Running or walking: `**gait(phase, strength)`, phase = `u*2*pi*steps_per_second/2`; speed must match (1.75 m/s and 1.45 cycles for the demo run) or he slides.
+- Running or walking: `**gait(phase, strength)`, phase = `u*2*pi*steps_per_second/2`; speed must match (1.75 m/s and 1.45 cycles a second for the demo run) or he slides.
 - Order in a reaction: eyes first (0.1 s), then the head (0.3 s), then the shoulders. Then hold still.
 - Wind: `flutter(h)` once, `wind(u)` each frame. Flicker: `dim(1+.14*jit(u,9,5),[lamp])`.
 
@@ -88,7 +88,7 @@ Judge light on the test sheet at phone size. If you do not see at once where to 
 - Quick test: `432 4 0.3,2,3.8 t` about 10-20 s a frame. Face or hand check: `648 6`.
 - Final: `864 4 all` (writes 1080x1920 to `f/`), about 30-40 s a frame on 2 cores, 2-4 GB memory. One render at a time.
 - `sh render_all.sh` for all shots, `sh render_all.sh "07 08"` for some, `sh progress.sh` to see where it is. To redo a shot, delete `f/<shot>` and `f24/<shot>`.
-- `v/bin/python tween.py 07` after the shot is complete.
+- `v/bin/python tween.py 07` only when the film is drawn at 12.
 - Faster: shorter shots, fewer hairs (`n=`), fewer trees out of view. Do not lower the 1080 pass.
 
 ## 8 Known traps
