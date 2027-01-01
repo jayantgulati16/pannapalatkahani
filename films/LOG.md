@@ -451,3 +451,4 @@
 - 1 Jan 13:39: Milestone 44 Part 2 (Ep 30, smooth) posted on Instagram: media 18129830302928753, https://www.instagram.com/reel/DhpVmXlMvzB/. ज़मीन Part 5: 68,136 views; Milestone 44 Part 1: 2,630 views after one day.
 - 1 Jan 14:50: Milestone 44 Part 2 uploaded to YouTube on Jayant's word (planned 18:30, task deleted): https://www.youtube.com/watch?v=IRKS1fpUPNI
 - 1 Jan 17:55: YouTube playlist 'Milestone 44 | Hindi Horror Series' PLeKG6qTF8v04 made (Part 1, 2; add each new part), descriptions cross-linked. Jayant sets 'Related video' himself.
+- 2 Jan 05:15: Milestone 44 Part 3 (Ep 31) finished: 96.5 s, 24 real frames, -14.6 LUFS, speech OK, all shots viewed. Hosted reel-ep31 (reel.mp4 + cover.jpg), sent to Jayant. NOT scheduled: waits for his yes (platforms + time). Title: Milestone 44 | Part 3: 1998 Ki Diary Aur No Service.
