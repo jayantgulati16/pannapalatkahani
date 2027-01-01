@@ -97,15 +97,15 @@ def build(n):
     global s
     HUD[0]=None; SUB[0]=None; WND.clear()
     if n in('01a','01b','10'):   # black; a phone wakes up on the floor
-        s=V9_(amb=(.02,.03,.05),amb_e=.10); S_=store(ajar=0,desk=n!='01a',gap=0); P=Phone(); M=None
-        if n=='01a': cover((-.62,1.05,0),20,'chair',3); cover((.75,1.3,0),-15,'tall',5); P.e.location=(.05,.0,.0095); P.e.rotation_euler=(0,0,R(14)); lights0(); cam(30,3.0)
+        s=V9_(amb=(.05,.07,.11),amb_e=.10 if n!='01a' else .55); S_=store(ajar=0,desk=n!='01a',gap=0); P=Phone(); M=None
+        if n=='01a': cover((-.62,1.05,0),20,'chair',3); cover((.75,1.3,0),-15,'tall',5); P.e.location=(.05,.0,.0095); P.e.rotation_euler=(0,0,R(14)); area((.9,.75,.20),(.05,0,0),(.45,.66,1),5,.25); area((-1.1,.5,.16),(.0,.0,0),(1,.50,.22),3.0,.2); lights0(); cam(30,3.0)
         else: M=Man(); lights0(); cam(50,2.6)
         def f(u):
             if n=='10': P.show(-1); aim((0,-1,1.5),(0,0,1.5)); return dict(IN,glows=[],grade=(0,)*3)
-            on=ss(.30,.42,u) if n=='01a' else 1; fl_=on*(1+.03*jit(u,4,9)); bz=(.30<u<1.9 or 2.5<u<4.1) if n=='01a' else False; P.show(1 if on>0 else -1,fl_,7.0 if n=='01a' else 5.0)
+            on=ss(-.08,.04,u) if n=='01a' else 1; fl_=on*(1+.03*jit(u,4,9)); bz=(u<1.5 or 2.1<u<3.7) if n=='01a' else False; P.show(1 if on>0 else -1,fl_,16.0 if n=='01a' else 5.0)
             if n=='01a':
-                P.e.rotation_euler=(0,0,R(14+4*ss(.3,1.8,u)+(.8*math.sin(u*150) if bz else 0))); P.e.location=(.05+.012*ss(.3,1.8,u)+(.0012*math.sin(u*170) if bz else 0),.0,.0095); a=ss(-.3,3.7,u)
-                aim(lv((-.42,-.80,.07),(.04,-.13,.235),a)+hh(u,.002),lv((.05,.10,.05),(.066,.012,.0),a),.10-.10*a,focus=(.05,0,.01),lens=lp(28,40,a)); return dict(IN,fog=(.03,.045,.07),dens=.06,start=1.2,glows=[(*P_((.05,0,.03)),.30,(.45,.68,1),.55*fl_)] if on>0 else [],vig=.8)
+                P.e.rotation_euler=(0,0,R(14+4*ss(0,1.5,u)+(.8*math.sin(u*150) if bz else 0))); P.e.location=(.05+.012*ss(0,1.5,u)+(.0012*math.sin(u*170) if bz else 0),.0,.0095); a=ss(-.5,3.2,u)
+                aim(lv((-.12,-.34,.085),(.05,-.115,.215),a)+hh(u,.0015),lv((.05,.06,.012),(.062,.020,.0),a),.10-.10*a,focus=(.05,0,.01),lens=lp(34,40,a)); return dict(IN,fog=(.02,.03,.05),dens=.05,start=1.0,glows=[(*P_((.05,0,.02)),.45,(.45,.68,1),.35*fl_)] if on>0 else [],vig=.8)
             M.set(u,breath=2.4,head=(16-3*ss(1.6,2.4,u),0,4*math.sin(u*1.1)),neck=(12,0,0),face=dict(eye_left_opened_up=1.0+.7*ss(1.4,1.8,u),eye_right_opened_up=1.0+.7*ss(1.4,1.8,u)),mouth=.12+.08*jit(u,6,2),blink=blk(u,.9,2.9),gaze=(0,-14),**{'reach.L':holdL(1.24,-.30,.06)}); M.at((0,0,0),0); g=M.h.palmpt('L'); P.e.location=(.02,-.40,1.24); P.e.rotation_euler=(R(40),0,R(180)); upd(); h=head_(M.h); a=ss(-.3,3.7,u); aim(lv((-.22,-1.02,1.40),(-.06,-.66,1.46),a)+hh(u,.004),lv((h.x,h.y,h.z-.02),(h.x+.01,h.y,h.z+.02),a),.05-.08*a,focus=(h.x,h.y-.09,h.z+.02),lens=lp(40,46,a)); return dict(IN,fog=(.03,.045,.07),dens=.03,start=2,glows=[],vig=.8)
     if n=='02a':   # the camera lies where it fell; he goes back to the window
         s=V9_(amb=(.05,.08,.14),amb_e=.5); room(); M=Man(); dc=dslr(None,(-.50,.55,.046),(0,0,R(155))); ck=[o for o in bpy.data.objects if o.type=='EMPTY' and o.parent is None and abs(o.location.x-.02)<.01 and abs(o.location.z-1.95)<.01][0]; pn=pendulum(ck)
