@@ -69,9 +69,9 @@ DZ=.8915   # top of the desk
 def tor(o,p,t): o.location=V(p); o.rotation_euler=(V(p)-V(t)).to_track_quat('Z','Y').to_euler()
 def torch(e=60,ang=50): o=spot((0,0,1),(0,1,1),(1,.93,.80),e,ang,.02,.55); return o
 def holdL(z_=1.20,y=-.30,x=.10): return ((x,y,z_),(.8,.4,-.6),(-.28,-.62,.72),(-.75,.55,.25),(50,34))
-def dustfall(n=70,seed=3,area_=((-.25,.25),(-.62,-.10)),z0=2.15,z1=.90):
+def dustfall(n=70,seed=3,area_=((-.25,.25),(-.62,-.10)),z0=2.15,z1=.90,k_=1):
     rr=np.random.default_rng(seed); m=mat('dustp',(.75,.62,.46),.9,emit=.25); O_=[]
-    for i in range(n): o=box((0,0,0),(1,1,1),m,None,0); r=rr.uniform(.0012,.0042); o.scale=(r,r,r*rr.uniform(.6,1.4)); o['a']=[rr.uniform(*area_[0]),rr.uniform(*area_[1]),rr.uniform(0,1),rr.uniform(.8,1.3)]; O_.append(o)
+    for i in range(n): o=box((0,0,0),(1,1,1),m,None,0); r=rr.uniform(.0012,.0042)*k_; o.scale=(r,r*rr.uniform(.4,1),r*rr.uniform(.3,1.2)); o.rotation_euler=tuple(rr.uniform(0,3,3)); o['a']=[rr.uniform(*area_[0]),rr.uniform(*area_[1]),rr.uniform(0,1),rr.uniform(.8,1.3)]; O_.append(o)
     def st(u,hits):
         for o in O_:
             x,y,q,v=o['a']; h_=hits[int(q*997)%len(hits)]; t=u-h_-q*.25; o.hide_render=t<0; o.location=(x+.03*math.sin(t*3+q*9),y+.02*math.sin(t*2+q*7),max(z1,z0-(v*t*.75+.45*t*t)))
@@ -137,9 +137,9 @@ def build(n):
             for i in range(9,-1,-1): PR.append(footpr(2.58+(-1)**i*.13,1.9-.27*i+.20,math.pi+.10*(-1)**i,wm,.10+.20*i+.027,.98))
             if 1: area((2.2,2.6,2.8),(2.6,.9,.8),(.62,.76,1),60,.5); area((1.2,2.9,1.6),(2.6,1.6,.5),(1,.62,.34),40,.5)
             for q,(x,y) in enumerate(((2.45,2.55),(2.15,2.75))): PR.append(footpr(x,y,math.pi/2*(.35+.4*q),wm,.004,.9))
-            sm_=mat('beam_sh',(.010,.006,.005),1); sh_=empty(None,(3.135,0,0),(0,0,R(90))); hf=[(.05,1.90),(.05,1.80),(.10,1.73),(.25,1.63),(.31,1.35),(.36,1.02),(.40,.72),(.46,.50),(.41,.56),(.43,.38),(.375,.52),(.36,.36),(.335,.54),(.30,.44),(.315,.72),(.27,1.02),(.21,1.32),(.17,1.05),(.18,.75),(.15,.40),(.12,.0)]
+            sm_=bpy.data.materials.new('beam_sh'); sm_.use_nodes=True; nn_=sm_.node_tree.nodes; nn_.clear(); oo=nn_.new('ShaderNodeOutputMaterial'); em=nn_.new('ShaderNodeEmission'); em.inputs[0].default_value=(.004,.002,.002,1); tr_=nn_.new('ShaderNodeBsdfTransparent'); mx=nn_.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.88; lk=sm_.node_tree.links; lk.new(tr_.outputs[0],mx.inputs[1]); lk.new(em.outputs[0],mx.inputs[2]); lk.new(mx.outputs[0],oo.inputs[0]); sh_=empty(None,(3.135,0,0),(0,0,R(90))); hf=[(.05,1.90),(.05,1.80),(.10,1.73),(.25,1.63),(.31,1.35),(.36,1.02),(.40,.72),(.46,.50),(.41,.56),(.43,.38),(.375,.52),(.36,.36),(.335,.54),(.30,.44),(.315,.72),(.27,1.02),(.21,1.32),(.17,1.05),(.18,.75),(.15,.40),(.12,.0)]
             for _ in range(2): hf=[hf[0]]+[q for a,b in zip(hf,hf[1:]) for q in((a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25),(a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75))]+[hf[-1]]
-            bod=hf+[(-x,z_) for x,z_ in hf[::-1]]; meshob('shd',[(x,0,z_) for x,z_ in bod],[tuple(range(len(bod)))],sm_,sh_,smooth=False); meshob('shh',[(.018+.115*math.cos(t)*(1-.22*(math.sin(t)<0)*abs(math.sin(t))),0,2.02+.20*math.sin(t)) for t in [2*math.pi*i/36 for i in range(36)]],[tuple(range(36))],sm_,sh_,smooth=False)
+            hd_=[(.020+.115*math.cos(t)*(1-.22*(math.sin(t)<0)*abs(math.sin(t))),2.02+.20*math.sin(t)) for t in [math.radians(-62+304*i/40) for i in range(41)]]; bod=hd_[::-1][:0]+[(-x,z_) for x,z_ in hf[::-1]]+hd_[::-1]+hf; meshob('shd',[(x,0,z_) for x,z_ in bod],[tuple(range(len(bod)))],sm_,sh_,smooth=False)
         lights0(); cam(28,3.6)
         def f(u):
             fk=1+.13*jit(u,9,5); dim(fk,[fo]); g=[(*P_((-.75,2.9,.4)),.26,(1,.45,.12),.6*fk)]
@@ -162,7 +162,7 @@ def build(n):
     if n in('05a','06a','08a','09b'):   # the diary, close
         s=V9_(amb=(.03,.045,.08),amb_e=.30); S_=store(ajar=9 if n!='09b' else 0,gap=40 if n!='09b' else 0); Q={'05a':('blank','dia1',None,None),'06a':('dia1','dia2',None,None),'08a':('dia2','dia3','blank','blank'),'09b':('dia2','dia4','dia3','blank')}[n]; B=Diary(*Q); B.e.location=(0,-.40,DZ); B.e.rotation_euler=(0,0,R(176)); M=Man(); tr=torch(15,58); tr.data.shadow_soft_size=.03; P=Phone(('scrb',)); P.show(-1); ph_=None
         if n=='06a': ph_=flat(None,'grp',.118,.150,rough=.35); bd=flat(None,'blank',.126,.158,rough=.5)
-        dr=meshob('drp',[(math.cos(t)*.0032,math.sin(t)*.0045,0) for t in [2*math.pi*i/18 for i in range(18)]],[tuple(range(18))],mat('wink',(.004,.004,.008),.02,coat=1),B.e,smooth=False); tl=meshob('drt',[(-.0009,0,0),(.0009,0,0),(.0009,1,0),(-.0009,1,0)],[(0,1,2,3)],mat('wink',(.004,.004,.008),.02,coat=1),B.e,smooth=False); dst=dustfall() if n=='08a' else None; lights0(); cam(50,3.4)
+        dr=meshob('drp',[(math.cos(t)*.0032,math.sin(t)*.0045,0) for t in [2*math.pi*i/18 for i in range(18)]],[tuple(range(18))],mat('wink',(.004,.004,.008),.02,coat=1),B.e,smooth=False); tl=meshob('drt',[(-.0009,0,0),(.0009,0,0),(.0009,1,0),(-.0009,1,0)],[(0,1,2,3)],mat('wink',(.004,.004,.008),.02,coat=1),B.e,smooth=False); dst=dustfall(90,3,((-.30,.25),(-.62,-.18)),1.14,.90,.36) if n=='08a' else None; lights0(); cam(50,3.4)
         def f(u):
             C=lambda *p:B.e.matrix_world@V(p); M.at((0,.02,0),0); dr.hide_render=tl.hide_render=n!='09b' or u<2.0; sx=.012*jit(u,5,2.5); tor(tr,V((.30+sx,-.42,DZ+.46)),C(.05+.5*sx,.0,0)); g=[]
             RH=lambda x,y,z_,gr=24:((x,y-.02,z_),(-.8,.5,-.3),(.25,-1,-.30),(.1,.25,-1),(gr,14)); hide=dict(hide=False)
